@@ -1,12 +1,12 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/navigation';
-import { services } from '@/content/services';
+import { listedServices } from '@/content/services';
 import { ServiceIcon } from './ui/ServiceIcon';
 
 export function ServiceCards() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {services.map((s) => (
+      {listedServices.map((s) => (
         <Link
           key={s.slug}
           href={`/sluzby/${s.slug}`}

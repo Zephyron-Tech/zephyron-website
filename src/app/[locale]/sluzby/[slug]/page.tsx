@@ -4,7 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Check } from 'lucide-react';
 import { Link } from '@/navigation';
 import { SITE } from '@/content/site';
-import { getService, services } from '@/content/services';
+import { getService, listedServices, services } from '@/content/services';
 import { caseStudies } from '@/content/case-studies';
 import { routing } from '@/i18n/routing';
 import { PageHero } from '@/components/PageHero';
@@ -44,7 +44,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   if (!s) notFound();
 
   const related = caseStudies.filter((c) => s.relatedCases.includes(c.slug));
-  const others = services.filter((o) => o.slug !== s.slug);
+  const others = listedServices.filter((o) => o.slug !== s.slug);
+  const local = s.localSlug ? getService(s.localSlug) : undefined;
+  const parent = s.parentSlug ? getService(s.parentSlug) : undefined;
   const terms = termsForService(s.slug);
   const solutionsHere = solutionsForService(s.slug);
 
@@ -108,6 +110,16 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             {s.intro.body.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            {local && (
+              <p>
+                Sídlíme v Plzni. <Link href={`/sluzby/${local.slug}`}>{local.title}</Link>: jak to vypadá pro firmy z Plzně a okolí.
+              </p>
+            )}
+            {parent && (
+              <p>
+                Obecný popis služby najdete na stránce <Link href={`/sluzby/${parent.slug}`}>{parent.title}</Link>.
+              </p>
+            )}
           </div>
         </div>
       </section>

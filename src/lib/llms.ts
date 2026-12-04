@@ -1,5 +1,5 @@
 import { SITE } from '@/content/site';
-import { services } from '@/content/services';
+import { listedServices, services } from '@/content/services';
 import { solutions } from '@/content/solutions';
 import { caseStudies } from '@/content/case-studies';
 import { glossary, termQuestion } from '@/content/glossary';
@@ -44,7 +44,10 @@ export function llmsTxt(): string {
     '',
     '## Služby',
     '',
-    ...services.map((s) => `- [${s.title}](${url(`/sluzby/${s.slug}`)}): ${oneLine(s.short)}`),
+    ...listedServices.map((s) => `- [${s.title}](${url(`/sluzby/${s.slug}`)}): ${oneLine(s.short)}`),
+    ...services
+      .filter((s) => s.unlisted)
+      .map((s) => `- [${s.title}](${url(`/sluzby/${s.slug}`)}): ${oneLine(s.short)}`),
     `- [Přehled služeb](${url('/sluzby')}): všechny služby na jedné stránce`,
     '',
     '## Řešení',

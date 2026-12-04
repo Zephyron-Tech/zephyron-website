@@ -34,9 +34,21 @@ export interface Service {
   pricing?: { title: string; price: string; note?: string }[];
   /** Last content change (ISO date), shown on the page and in the sitemap. */
   updated: string;
+  /**
+   * A page for a search people make with a place name. It has its own address,
+   * is in the sitemap and in llms.txt, but is not a fifth card next to the
+   * real services (see `listedServices`).
+   */
+  unlisted?: boolean;
+  /** On a general service page: the slug of its page for firms in Plzeň. */
+  localSlug?: string;
+  /** On a page for Plzeň: the slug of the general service page it belongs to. */
+  parentSlug?: string;
 }
 
 const UPDATED = '2026-11-05';
+// The pages for Plzeň were added after the Search Console review of December 2026.
+const REVISED = '2026-12-04';
 
 export const services: Service[] = [
   {
@@ -109,6 +121,7 @@ export const services: Service[] = [
     relatedCases: ['clearway', 'gridtime'],
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
+    localSlug: 'automatizace-procesu-plzen',
   },
   {
     slug: 'interni-systemy',
@@ -180,6 +193,7 @@ export const services: Service[] = [
     relatedCases: ['clearway'],
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
+    localSlug: 'software-na-zakazku-plzen',
   },
   {
     slug: 'it-podpora',
@@ -315,7 +329,148 @@ export const services: Service[] = [
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
   },
+  {
+    slug: 'automatizace-procesu-plzen',
+    title: 'Automatizace procesů v Plzni',
+    icon: 'workflow',
+    art: 'hourglass',
+    short:
+      'Automatizace firemních procesů pro firmy z Plzně a okolí. Sídlíme v Plzni, pracujeme pro celou ČR.',
+    metaTitle: 'Automatizace firemních procesů Plzeň',
+    metaDescription:
+      'Automatizace firemních procesů v Plzni: propojení účetnictví, e-shopu a CRM, vytěžování faktur a reporty bez ručního přepisování. Sídlíme v Plzni, konzultace zdarma.',
+    heroTitle: 'Automatizace procesů pro plzeňské firmy.',
+    heroLead:
+      'Jsme softwarové studio z Plzně. Najdeme ruční práci, kterou vaši lidé každý den dělají mezi e-mailem, Excelem a účetnictvím, a necháme ji běžet samu. Úvodní konzultace je zdarma.',
+    intro: {
+      title: 'Kdo vám v Plzni zautomatizuje firemní procesy?',
+      body: [
+        'Zephyron Tech je softwarové studio se sídlem v Plzni (Čermákova 2587/60). Automatizujeme opakovanou práci ve firmách: přepisování objednávek, párování plateb s fakturami, vytěžování údajů z faktur a e-mailů nebo skládání reportů z několika tabulek. Stavíme to nad nástroji, které už používáte, takže nemusíte měnit účetní program ani e-shop.',
+        'Pro firmy z Plzně a okolí je výhoda, že se s námi můžete domluvit rychle a bez prostředníka: mluvíte přímo s vývojáři, kteří automatizaci navrhnou i postaví. Pracujeme pro firmy z celé České republiky, sídlo v Plzni je hlavně to, odkud vás známe.',
+      ],
+    },
+    pains: [
+      'Data z účetnictví, e-shopu nebo CRM někdo ručně přepisuje do dalšího programu.',
+      'Faktury a objednávky přicházejí e-mailem a lidé z nich opisují údaje.',
+      'Report pro vedení se každý týden skládá z několika tabulek.',
+      'Kvůli jedné ruční činnosti se nechce měnit celý systém.',
+    ],
+    deliverables: [
+      {
+        title: 'Propojení systémů',
+        text: 'Napojíme účetnictví, CRM, e-shop, sklad nebo bankovní výpisy přes API. Kde API chybí, najdeme jinou cestu.',
+      },
+      {
+        title: 'Vytěžování faktur a dokumentů',
+        text: 'Údaje z faktur, objednávek a e-mailů se přečtou automaticky. Když si systém není jistý, pošle dokument člověku ke kontrole.',
+      },
+      {
+        title: 'Reporty, které se počítají samy',
+        text: 'Čísla pro vedení chodí e-mailem nebo jsou v přehledu. Vždy aktuální, bez ručního skládání.',
+      },
+      {
+        title: 'Hlídání chyb',
+        text: 'Každá automatizace zapisuje, co udělala, a při chybě pošle upozornění.',
+      },
+    ],
+    examples: [
+      'Objednávka přijde e-mailem, zapíše se do systému, vystaví se faktura a odejde zákazníkovi.',
+      'Bankovní výpis se každé ráno spáruje s fakturami. Na neuhrazené odejde upomínka.',
+      'Data ze skladu, e-shopu a účetnictví v jednom týdenním reportu.',
+    ],
+    faq: [
+      {
+        q: 'Pracujete jen pro firmy z Plzně?',
+        a: 'Ne. Sídlíme v Plzni, ale pracujeme pro firmy z celé České republiky.',
+      },
+      {
+        q: 'Musíme měnit programy, které používáme?',
+        a: 'Většinou ne. Automatizace stavíme nad tím, co už máte: účetní program, Microsoft 365 nebo Google Workspace, e-shop, CRM. Výměnu doporučíme jen tam, kde vás současný nástroj opravdu brzdí.',
+      },
+      {
+        q: 'Jak vypadá úvodní konzultace?',
+        a: 'Je zdarma. Popíšete, kde vaši lidé dnes dělají věci ručně, a my spolu spočítáme, kolik hodin měsíčně to stojí. Když se investice nevrátí v rozumném čase, řekneme vám to rovnou.',
+      },
+    ],
+    relatedCases: ['clearway', 'gridtime'],
+    pricing: [],
+    updated: REVISED,
+    unlisted: true,
+    parentSlug: 'automatizace-procesu',
+  },
+  {
+    slug: 'software-na-zakazku-plzen',
+    title: 'Software na zakázku v Plzni',
+    icon: 'system',
+    art: 'macintosh',
+    short:
+      'Interní systémy a firemní aplikace na zakázku pro firmy z Plzně a okolí. Sídlíme v Plzni, pracujeme pro celou ČR.',
+    metaTitle: 'Software na zakázku Plzeň',
+    metaDescription:
+      'Software na zakázku v Plzni: interní systémy, evidence zakázek, plánování a klientské portály pro firmy, které přerostly Excel. Po etapách, konzultace zdarma.',
+    heroTitle: 'Software na zakázku od plzeňského studia.',
+    heroLead:
+      'Stavíme interní systémy pro firmy, které přerostly tabulky, ale nepotřebují ERP za miliony. Sídlíme v Plzni a dodáváme po etapách, takže první část používáte za pár týdnů, ne za rok.',
+    intro: {
+      title: 'Kdo vám v Plzni vyvine software na zakázku?',
+      body: [
+        'Zephyron Tech je softwarové studio z Plzně (Čermákova 2587/60). Vyvíjíme software na zakázku: interní systémy pro evidenci zakázek, plánování kapacit, sklad nebo servis, klientské portály a webové aplikace. Postavíme ho podle toho, jak vaše firma opravdu pracuje, a napojíme na účetnictví, e-shop nebo banku.',
+        'V Plzni pracujeme i na projektech pro veřejnou správu a výzkum, například na analýze stavu silnic ClearWay pro město Plzeň, SIT Port a Západočeskou univerzitu. Pro firmy z celé České republiky dodáváme po etapách a cenu každé etapy znáte předem.',
+      ],
+    },
+    pains: [
+      'Firma běží na desítkách sdílených tabulek a nikdo neví, která verze platí.',
+      'Krabicový systém pokryje polovinu provozu, zbytek se obchází.',
+      'Stav zakázky zjistíte jen tak, že někomu zavoláte.',
+      'Velký dodavatel nabízí rok vývoje a rozpočet jako pro korporát.',
+    ],
+    deliverables: [
+      {
+        title: 'Analýza provozu',
+        text: 'Než napíšeme první řádek kódu, projdeme s vašimi lidmi, jak práce skutečně probíhá.',
+      },
+      {
+        title: 'Návrh obrazovek předem',
+        text: 'Hlavní obrazovky uvidíte a proklikáte dřív, než začne vývoj. Změny jsou v téhle fázi levné.',
+      },
+      {
+        title: 'Vývoj po etapách',
+        text: 'Nejdřív to, co ušetří nejvíc času. Každá etapa má vlastní cenu a termín.',
+      },
+      {
+        title: 'Provoz a rozvoj',
+        text: 'O systém se staráme i po spuštění. Opravy a nové funkce řešíte s týmem, který ho postavil.',
+      },
+    ],
+    examples: [
+      'Evidence zakázek od poptávky po fakturu, s přehledem, kdo na čem pracuje.',
+      'Plánování směn a kapacit pro výrobu nebo servis.',
+      'Klientský portál, kde zákazník vidí stav objednávky a dokumenty.',
+    ],
+    faq: [
+      {
+        q: 'Pracujete jen pro firmy z Plzně?',
+        a: 'Ne. Sídlíme v Plzni, ale pracujeme pro firmy z celé České republiky.',
+      },
+      {
+        q: 'Proč ne hotový software?',
+        a: 'Když existuje krabice, která vám sedí, doporučíme ji. Vlastní systém dává smysl ve chvíli, kdy kvůli krabici měníte způsob práce nebo platíte za moduly, které nepoužíváte.',
+      },
+      {
+        q: 'Kolik stojí software na zakázku?',
+        a: 'Záleží na rozsahu. Po úvodní konzultaci, která je zdarma, znáte orientační rozpočet, po analýze přesnou cenu první etapy.',
+      },
+    ],
+    relatedCases: ['clearway'],
+    pricing: [],
+    updated: REVISED,
+    unlisted: true,
+    parentSlug: 'interni-systemy',
+  },
 ];
+
+/** The services shown as cards, in menus and in the footer. */
+export const listedServices = services.filter((s) => !s.unlisted);
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);

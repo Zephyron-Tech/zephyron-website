@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/navigation';
 import { NAV, SITE } from '@/content/site';
-import { services } from '@/content/services';
+import { listedServices } from '@/content/services';
 import { solutions } from '@/content/solutions';
 import { Logo } from './ui/Logo';
 import { CopyLink } from './CopyLink';
@@ -30,7 +30,7 @@ export async function Footer() {
         <div>
           <h2 className={heading}>{t('services')}</h2>
           <ul className="mt-3 text-sm">
-            {services.map((s) => (
+            {listedServices.map((s) => (
               <li key={s.slug}>
                 <Link href={`/sluzby/${s.slug}`} className={link}>
                   {s.title}

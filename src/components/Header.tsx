@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { ArrowRight, Mail, Menu, Phone, X } from 'lucide-react';
 import { Link, usePathname } from '@/navigation';
 import { NAV, SITE } from '@/content/site';
-import { services } from '@/content/services';
+import { listedServices } from '@/content/services';
 import { Logo } from './ui/Logo';
 import { Button } from './ui/Button';
 import { ContactTile } from './ContactTile';
@@ -132,7 +132,7 @@ export function Header() {
                 </Link>
                 {item.href === '/sluzby' && (
                   <ul className="mb-2 grid grid-cols-2 gap-x-4">
-                    {services.map((sv) => (
+                    {listedServices.map((sv) => (
                       <li key={sv.slug}>
                         <Link
                           href={`/sluzby/${sv.slug}`}

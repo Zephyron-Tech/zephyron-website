@@ -19,6 +19,8 @@ export interface Term {
 }
 
 const UPDATED = '2026-10-22';
+// Terms rewritten after the Search Console review of December 2026.
+const REVISED = '2026-12-04';
 
 export const glossary: Term[] = [
   {
@@ -84,29 +86,36 @@ export const glossary: Term[] = [
   {
     slug: 'crm',
     term: 'CRM',
-    aka: ['Customer Relationship Management', 'správa vztahů se zákazníky'],
+    aka: ['CRM systém', 'Customer Relationship Management', 'správa vztahů se zákazníky', 'evidence zákazníků'],
     short:
-      'CRM je systém pro evidenci zákazníků, obchodních příležitostí a komunikace s nimi. Celá firma v něm vidí, kde který obchod je.',
+      'CRM je systém, který drží zákazníky, poptávky a obchody na jednom místě. Zjistěte, kdy stačí hotové řešení a kdy se vyplatí vlastní.',
     body: [
-      'CRM (Customer Relationship Management) shromažďuje na jednom místě kontakty, poptávky, nabídky, schůzky a e-maily se zákazníky. Obchodník v něm vidí, co je potřeba udělat, a vedení vidí, kolik obchodů je rozjednaných a v jaké fázi.',
+      'CRM je zkratka z anglického Customer Relationship Management, česky správa vztahů se zákazníky. Je to systém, který na jednom místě drží kontakty, poptávky, nabídky, schůzky a e-maily. Obchodník v něm vidí, co má udělat dál, a vedení vidí, kolik obchodů je rozjednaných a v jaké fázi.',
       'Hotových CRM je spousta a pro běžný obchod obvykle stačí některé z nich. Vlastní řešení dává smysl, když se prodej hodně prolíná s výrobou nebo servisem a hotové CRM by se muselo obcházet.',
+      'Než si CRM vyberete, ověřte tři věci. Jestli se do něj dají snadno dostat data, která už máte v tabulkách. Jestli se umí napojit na web, e-mail a fakturaci. A jestli ho lidé budou opravdu používat: CRM, do kterého nikdo nezapisuje, je jen další prázdná tabulka.',
       'Největší přínos přichází s napojením: poptávka z webu se v CRM objeví sama, a když se obchod uzavře, data přejdou do fakturace nebo plánování bez opisování.',
     ],
+    example: {
+      text: 'Stavíme napojení CRM na web, e-mail a fakturaci, aby se poptávky a obchody nemusely přepisovat.',
+      href: '/sluzby/automatizace-procesu',
+      label: 'Automatizace procesů',
+    },
     related: {
-      services: ['automatizace-procesu', 'interni-systemy', 'weby-a-aplikace'],
+      services: ['automatizace-procesu', 'interni-systemy', 'weby-a-aplikace', 'automatizace-procesu-plzen'],
       terms: ['erp', 'integrace-systemu', 'interni-system'],
     },
-    updated: UPDATED,
+    updated: REVISED,
   },
   {
     slug: 'erp',
     term: 'ERP',
-    aka: ['Enterprise Resource Planning', 'podnikový informační systém'],
+    aka: ['ERP systém', 'Enterprise Resource Planning', 'podnikový informační systém'],
     short:
-      'ERP je velký podnikový systém, který v jednom propojuje účetnictví, sklad, nákup, výrobu a personalistiku. Pro menší firmy bývá zbytečně těžký.',
+      'ERP je velký podnikový systém pro účetnictví, sklad, nákup i výrobu. Pro menší firmy bývá zbytečně těžký, často stačí menší systém na míru.',
     body: [
-      'ERP (Enterprise Resource Planning) je podnikový informační systém, který pokrývá většinu provozu: účetnictví, sklad, nákup, prodej, výrobu i mzdy. Všechna oddělení pracují nad stejnými daty.',
+      'ERP je zkratka z anglického Enterprise Resource Planning, česky podnikový informační systém. Pokrývá většinu provozu: účetnictví, sklad, nákup, prodej, výrobu i mzdy. Všechna oddělení pracují nad stejnými daty.',
       'Zavedení ERP je velký projekt. Trvá měsíce, stojí hodně peněz a firma se často musí přizpůsobit tomu, jak systém funguje. Pro velké podniky to dává smysl, menší a střední firmy z něj ale často využijí jen zlomek.',
+      'ERP se vyplatí, když potřebujete stejná data pro mnoho oddělení najednou a máte lidi, kteří systém zavedou a udrží. Menší řešení stačí, když vám v provozu vadí jedna nebo dvě věci, například evidence zakázek, plánování nebo sklad, a zbytek funguje.',
       'Alternativou je ponechat si účetní program, který funguje, a dostavět k němu menší interní systém přesně na to, co firma dělá jinak než ostatní. Propojení obou pak zajistí, že se data zadávají jen jednou.',
     ],
     example: {
@@ -115,10 +124,10 @@ export const glossary: Term[] = [
       label: 'Interní systémy a aplikace',
     },
     related: {
-      services: ['interni-systemy'],
+      services: ['interni-systemy', 'automatizace-procesu', 'software-na-zakazku-plzen'],
       terms: ['interni-system', 'crm', 'integrace-systemu'],
     },
-    updated: UPDATED,
+    updated: REVISED,
   },
   {
     slug: 'interni-system',
@@ -206,10 +215,11 @@ export const glossary: Term[] = [
     term: 'MVP',
     aka: ['Minimum Viable Product', 'minimální životaschopný produkt', 'první verze produktu'],
     short:
-      'MVP je nejmenší verze produktu, se kterou už mohou pracovat skuteční uživatelé. Ověří nápad dřív, než se do něj investuje víc.',
+      'MVP je první verze produktu s tím nejdůležitějším, která už funguje naostro. Ověří nápad na skutečných uživatelích, než se do něj investuje víc.',
     body: [
       'MVP (Minimum Viable Product) je první verze produktu, která obsahuje jen to nejdůležitější, ale funguje naostro. Cílem není hotový produkt, ale co nejdřív zjistit, jestli ho lidé opravdu použijí a za co jsou ochotni zaplatit.',
       'Dobré MVP je malé, ne odbyté. Musí být spolehlivé a příjemné na používání, jinak se z něj nedá nic poznat. Šetří se na rozsahu, ne na kvalitě.',
+      'Do první verze patří jedna věc, kvůli které si produkt lidé vezmou, a vše, co je nutné, aby fungovala: přihlášení, uložení dat, základní zobrazení. Počká všechno ostatní, třeba nastavení, hezké reporty nebo druhý typ uživatelů.',
       'Po spuštění přichází data a zpětná vazba. Podle nich se rozhoduje, co stavět dál, co změnit a co vynechat.',
     ],
     example: {
@@ -218,10 +228,11 @@ export const glossary: Term[] = [
       label: 'Startup Support',
     },
     related: {
+      services: ['weby-a-aplikace', 'interni-systemy'],
       cases: ['testamentist', 'inkluem'],
       terms: ['webova-aplikace', 'edtech'],
     },
-    updated: UPDATED,
+    updated: REVISED,
   },
   {
     slug: 'cms',
@@ -250,17 +261,23 @@ export const glossary: Term[] = [
     term: 'Technické SEO',
     aka: ['SEO', 'optimalizace pro vyhledávače'],
     short:
-      'Technické SEO je péče o to, aby vyhledávače web snadno prošly a pochopily: rychlost, struktura, metadata a strukturovaná data.',
+      'Technické SEO zajišťuje, aby vyhledávače web snadno prošly a pochopily: rychlost, mobil, mapa webu, kanonické adresy a strukturovaná data.',
     body: [
       'SEO (optimalizace pro vyhledávače) má dvě poloviny: obsah, který lidé hledají, a technický základ, bez kterého ani dobrý obsah nemusí být vidět. Technické SEO řeší právě ten základ.',
       'Patří sem rychlé načítání a dobré zobrazení na mobilu, srozumitelné adresy stránek, titulky a popisy pro výsledky vyhledávání, mapa webu, kanonické adresy a strukturovaná data, ze kterých Google pozná, co je služba, firma nebo otázka a odpověď.',
+      'Co zkontrolovat jako první: jestli se web dá načíst bez chyb a rychle i na mobilu, jestli má každá stránka vlastní titulek a popis, jestli mapa webu obsahuje všechny důležité stránky, jestli se každá stránka otevře jen pod jednou adresou (verze s „www“ a bez něj se nesmí zobrazovat jako dvě kopie) a jestli robots.txt neblokuje něco, co v Googlu být má.',
       'Technické SEO se nejlépe dělá od začátku, při stavbě webu. Dodatečné opravy bývají dražší a často narazí na omezení šablony.',
     ],
+    example: {
+      text: 'Weby, které stavíme, mají technické SEO v základu: mapu webu, kanonické adresy i strukturovaná data.',
+      href: '/sluzby/weby-a-aplikace',
+      label: 'Weby a webové aplikace',
+    },
     related: {
       services: ['weby-a-aplikace'],
       terms: ['nextjs', 'cms'],
     },
-    updated: UPDATED,
+    updated: REVISED,
   },
   {
     slug: 'datova-pipeline',
