@@ -82,8 +82,9 @@ export function webSiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
     url: SITE.url,
-    name: SITE.name,
-    alternateName: ['Zephyron', SITE.legalName],
+    // Google's site name in results: short brand first, full names as alternates.
+    name: 'Zephyron',
+    alternateName: [SITE.name, SITE.legalName],
     inLanguage: 'cs',
     publisher: { '@id': `${SITE.url}/#organization` },
   };

@@ -35,7 +35,7 @@ export function pageMetadata({
       title: full,
       description,
       url,
-      siteName: 'Zephyron Tech',
+      siteName: 'Zephyron',
       locale: 'cs_CZ',
       type,
     },
