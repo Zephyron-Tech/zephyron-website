@@ -44,6 +44,8 @@ export interface Service {
   localSlug?: string;
   /** On a page for Plzeň: the slug of the general service page it belongs to. */
   parentSlug?: string;
+  /** On a general service page: slugs of unlisted pages for one specific problem. */
+  topicSlugs?: string[];
 }
 
 const UPDATED = '2026-11-05';
@@ -122,6 +124,7 @@ export const services: Service[] = [
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
     localSlug: 'automatizace-procesu-plzen',
+    topicSlugs: ['integrace-erp-crm-ucetnictvi', 'zpracovani-faktur-z-emailu'],
   },
   {
     slug: 'interni-systemy',
@@ -261,6 +264,7 @@ export const services: Service[] = [
     relatedCases: [],
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
+    topicSlugs: ['it-sprava-pro-male-firmy'],
   },
   {
     slug: 'weby-a-aplikace',
@@ -466,6 +470,210 @@ export const services: Service[] = [
     updated: REVISED,
     unlisted: true,
     parentSlug: 'interni-systemy',
+  },
+  {
+    slug: 'integrace-erp-crm-ucetnictvi',
+    title: 'Integrace ERP, CRM a účetnictví',
+    icon: 'workflow',
+    art: 'hourglass',
+    short: 'Propojení účetnictví, CRM, ERP a e-shopu přes API, aby se data nepřepisovala ručně.',
+    metaTitle: 'Integrace ERP, CRM a účetnictví přes API',
+    metaDescription:
+      'Propojíme účetnictví, CRM, ERP a e-shop přes API: obousměrná synchronizace faktur, objednávek a zákazníků, hlídání chyb a upozornění. Pro firmy z celé ČR.',
+    heroTitle: 'Systémy, které si předávají data samy.',
+    heroLead:
+      'Propojíme účetnictví, CRM, ERP a e-shop tak, aby se faktury, objednávky a zákazníci neopisovali ručně. Stavíme to nad systémy, které už používáte.',
+    intro: {
+      title: 'Kdo propojí ERP, CRM a účetnictví přes API?',
+      body: [
+        'Zephyron Tech propojuje firemní systémy přes jejich API: účetní program, CRM, ERP, e-shop nebo sklad. Napíšeme integrační vrstvu, která data přenáší, převádí do správného tvaru a hlídá chyby, takže nemusíte vyměňovat žádný z existujících systémů.',
+        'Před začátkem zjistíme, jaké API vaše systémy nabízejí a co umí. Když chybí, hledáme jinou cestu, třeba import a export souborů. Podle toho vám poctivě řekneme, co jde propojit a co ne.',
+      ],
+    },
+    pains: [
+      'Zákazníka nebo fakturu zadává někdo dvakrát: do CRM a do účetnictví.',
+      'Stav skladu v e-shopu nesedí se skutečností.',
+      'Každý systém má jinou verzi pravdy a nikdo neví, která platí.',
+      'Dodavatel jednoho systému říká, že propojení se nedělá.',
+    ],
+    deliverables: [
+      {
+        title: 'Mapa systémů a dat',
+        text: 'Zjistíme, co kde žije, jaká API jednotlivé systémy mají a které údaje se mají přenášet.',
+      },
+      {
+        title: 'Integrační vrstva',
+        text: 'Vlastní služba, která data stahuje, převádí a ukládá. Změna jednoho systému se neprojeví v ostatních.',
+      },
+      {
+        title: 'Synchronizace v obou směrech',
+        text: 'Pravidla pro to, který systém je zdrojem pravdy a co se stane při konfliktu údajů.',
+      },
+      {
+        title: 'Hlídání chyb',
+        text: 'Každý přenos se zapisuje. Při chybě přijde upozornění a nic se neztratí tiše.',
+      },
+    ],
+    examples: [
+      'Objednávka z e-shopu se zapíše do účetnictví a vystaví se faktura.',
+      'Nový zákazník v CRM se vytvoří v účetnictví a obráceně.',
+      'Stav skladu se synchronizuje mezi ERP a e-shopem.',
+    ],
+    faq: [
+      {
+        q: 'Musíme měnit systémy, které používáme?',
+        a: 'Většinou ne. Integraci stavíme nad tím, co už máte. Výměnu doporučíme jen tam, kde systém propojit nejde a opravdu vás brzdí.',
+      },
+      {
+        q: 'Co když systém nemá API?',
+        a: 'Zkusíme export a import souborů, propojení na úrovni databáze nebo jiný podporovaný způsob. Pokud žádný rozumný není, řekneme to hned na začátku.',
+      },
+      {
+        q: 'Je lepší hotový konektor, nebo vlastní integrace?',
+        a: 'Když hotový konektor pokryje vaše potřeby, doporučíme ho. Vlastní integraci dává smysl psát tam, kde konektor neumí vaše pravidla nebo kde jde o více systémů najednou.',
+      },
+    ],
+    relatedCases: ['gridtime'],
+    pricing: [],
+    updated: REVISED,
+    unlisted: true,
+    parentSlug: 'automatizace-procesu',
+  },
+  {
+    slug: 'zpracovani-faktur-z-emailu',
+    title: 'Automatické zpracování faktur a objednávek z e-mailu',
+    icon: 'workflow',
+    art: 'hourglass',
+    short: 'Faktury a objednávky z e-mailů se přečtou automaticky a zapíšou do vašeho systému.',
+    metaTitle: 'Automatické zpracování faktur a objednávek z e-mailu',
+    metaDescription:
+      'Faktury a objednávky z e-mailů přečteme automaticky, zkontrolujeme a zapíšeme do účetnictví nebo ERP. Nejasné případy jdou ke kontrole člověku. Pro firmy z celé ČR.',
+    heroTitle: 'Přestaňte opisovat faktury z e-mailů.',
+    heroLead:
+      'Nastavíme vytěžování faktur a objednávek z e-mailů. Údaje se přečtou, zkontrolují a zapíšou do vašeho systému, a když si automat není jistý, pošle dokument člověku.',
+    intro: {
+      title: 'Jak zautomatizovat přepisování faktur a objednávek z e-mailů?',
+      body: [
+        'Automatizace sleduje příchozí poštu, rozpozná fakturu nebo objednávku v PDF, Excelu i textu e-mailu, vytáhne z ní údaje a zapíše je do vašeho účetnictví nebo ERP. Nejasné případy a podezřelé hodnoty pošle zaměstnanci ke schválení, takže kontrolu nahrazujete jen tam, kde není potřeba.',
+        'Nemusíte kvůli tomu měnit systém ani způsob, jakým vám dodavatelé a zákazníci dokumenty posílají. Zephyron Tech sídlí v Plzni a pracuje pro firmy z celé České republiky.',
+      ],
+    },
+    pains: [
+      'Někdo každý den opisuje položky z faktur a objednávek do systému.',
+      'V přepsaných číslech se občas objeví chyba, kterou nikdo nehledá.',
+      'Dokumenty chodí v různých formátech a od různých dodavatelů.',
+      'Ve špičce se zpracování zdržuje a platby se opožďují.',
+    ],
+    deliverables: [
+      {
+        title: 'Sledování schránky',
+        text: 'Automat zpracuje přílohy i text e-mailu z vybrané schránky nebo složky.',
+      },
+      {
+        title: 'Čtení dokumentů',
+        text: 'Vytáhne dodavatele, IČO, částky, položky, termíny a čísla objednávek z PDF, Excelu i e-mailu.',
+      },
+      {
+        title: 'Kontrola a duplicity',
+        text: 'Ověří správnost údajů a upozorní na dvakrát doručený doklad nebo nesedící částku.',
+      },
+      {
+        title: 'Zápis do systému a schvalování',
+        text: 'Hotová data se zapíšou do účetnictví nebo ERP. Nejasné případy jdou ke schválení člověku.',
+      },
+    ],
+    examples: [
+      'Objednávka přijde e-mailem jako PDF, zapíše se do systému a zákazníkovi odejde potvrzení.',
+      'Faktura od dodavatele se přečte, zkontroluje a připraví k úhradě.',
+      'Duplicitní doklad se zachytí dřív, než se zaplatí.',
+    ],
+    faq: [
+      {
+        q: 'Funguje to s naším účetním programem?',
+        a: 'Záleží na tom, jaké napojení program nabízí. Při úvodní konzultaci zjistíme, jaký systém používáte, a řekneme vám, jak do něj data dostaneme.',
+      },
+      {
+        q: 'Co když automat údaj přečte špatně?',
+        a: 'Nejistý nebo podezřelý doklad se nezapíše sám, ale jde ke kontrole člověku. Každé zpracování se zapisuje, takže zpětně uvidíte, co se stalo.',
+      },
+      {
+        q: 'Musí nám dodavatelé posílat faktury jinak?',
+        a: 'Ne. Automat se přizpůsobí tomu, co už chodí, včetně různých formátů a rozložení dokumentů.',
+      },
+    ],
+    relatedCases: [],
+    pricing: [],
+    updated: REVISED,
+    unlisted: true,
+    parentSlug: 'automatizace-procesu',
+  },
+  {
+    slug: 'it-sprava-pro-male-firmy',
+    title: 'IT správa pro malé firmy',
+    icon: 'support',
+    art: 'wrench',
+    short: 'Správa IT pro malé firmy: účty, zálohy, zabezpečení a Microsoft 365 nebo Google Workspace.',
+    metaTitle: 'IT správa pro malé firmy',
+    metaDescription:
+      'IT správa pro malé firmy bez vlastního IT oddělení: Microsoft 365, Google Workspace, zálohy a zabezpečení. Začínáme auditem se seznamem rizik. Plzeň a celá ČR.',
+    heroTitle: 'IT pro firmu, která nemá IT oddělení.',
+    heroLead:
+      'Malá firma nepotřebuje správce na plný úvazek, ale potřebuje, aby někdo odpovídal za účty, zálohy a zabezpečení. Začneme auditem a dostanete seznam rizik seřazený podle důležitosti.',
+    intro: {
+      title: 'Komu svěřit IT správu malé firmy?',
+      body: [
+        'Když firma nemá vlastní IT oddělení, stará se o počítače ten, kdo jim nejlépe rozumí. Zephyron Tech převezme správu Microsoft 365 nebo Google Workspace, nastaví dvoufázové ověření a zálohy a bude vědět, kdo má k čemu přístup. Jde o jednoho člověka, který za vaše IT odpovídá.',
+        'Sídlíme v Plzni a pracujeme pro firmy z celé České republiky. Rozsah si určujete sami: pravidelná správa, jednorázové práce, nebo obojí.',
+      ],
+    },
+    pains: [
+      'Firma má několik počítačů a účtů a nikdo za ně nezodpovídá.',
+      'Vše řeší kolega, který na to nemá čas a zrovna je na dovolené.',
+      'Zálohy možná běží, ale nikdo nezkoušel obnovu.',
+      'Nový zaměstnanec čeká na účty a zařízení.',
+    ],
+    deliverables: [
+      {
+        title: 'Úvodní audit',
+        text: 'Zmapujeme účty, zařízení, zálohy a zabezpečení a dostanete seznam rizik seřazený podle důležitosti.',
+      },
+      {
+        title: 'Správa účtů a e-mailu',
+        text: 'Microsoft 365 nebo Google Workspace: uživatelé, sdílené disky, licence a oprávnění.',
+      },
+      {
+        title: 'Zálohy a zabezpečení',
+        text: 'Pravidelné zálohy s vyzkoušenou obnovou, dvoufázové ověření a správa hesel.',
+      },
+      {
+        title: 'Nástupy a odchody',
+        text: 'Účty a přístupy jsou připravené první den a při odchodu se bezpečně odeberou.',
+      },
+    ],
+    examples: [
+      'Audit: co je v pořádku, co hrozí a co řešit jako první.',
+      'Přechod e-mailu a dokumentů do Microsoft 365 nebo Google Workspace.',
+      'Pravidelný dohled nad zálohami a zabezpečením.',
+    ],
+    faq: [
+      {
+        q: 'Máme jen pár lidí. Dává to smysl?',
+        a: 'Právě pro malé firmy je to nejčastěji užitečné: nepotřebujete správce na plný úvazek, jen někoho, kdo za IT odpovídá a ví, co se kde děje.',
+      },
+      {
+        q: 'Kde začít?',
+        a: 'Úvodním auditem. Dostanete seznam rizik seřazený podle důležitosti a sami se rozhodnete, co s ním uděláte.',
+      },
+      {
+        q: 'Jak funguje cena?',
+        a: 'Cenu nastavujeme individuálně podle rozsahu. Přesnou nabídku dostanete po auditu.',
+      },
+    ],
+    relatedCases: [],
+    pricing: [],
+    updated: REVISED,
+    unlisted: true,
+    parentSlug: 'it-podpora',
   },
 ];
 

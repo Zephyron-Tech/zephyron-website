@@ -47,6 +47,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const others = listedServices.filter((o) => o.slug !== s.slug);
   const local = s.localSlug ? getService(s.localSlug) : undefined;
   const parent = s.parentSlug ? getService(s.parentSlug) : undefined;
+  const topics = (s.topicSlugs ?? []).map((x) => getService(x)).filter((x) => x !== undefined);
   const terms = termsForService(s.slug);
   const solutionsHere = solutionsForService(s.slug);
 
@@ -113,6 +114,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             {local && (
               <p>
                 Sídlíme v Plzni. <Link href={`/sluzby/${local.slug}`}>{local.title}</Link>: jak to vypadá pro firmy z Plzně a okolí.
+              </p>
+            )}
+            {topics.length > 0 && (
+              <p>
+                Konkrétní témata:{' '}
+                {topics.map((tp, i) => (
+                  <span key={tp.slug}>
+                    {i > 0 && ', '}
+                    <Link href={`/sluzby/${tp.slug}`}>{tp.title}</Link>
+                  </span>
+                ))}
+                .
               </p>
             )}
             {parent && (
