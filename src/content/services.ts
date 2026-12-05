@@ -197,6 +197,7 @@ export const services: Service[] = [
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
     localSlug: 'software-na-zakazku-plzen',
+    topicSlugs: ['crm-na-miru'],
   },
   {
     slug: 'it-podpora',
@@ -674,6 +675,74 @@ export const services: Service[] = [
     updated: REVISED,
     unlisted: true,
     parentSlug: 'it-podpora',
+  },
+  {
+    slug: 'crm-na-miru',
+    title: 'CRM na míru',
+    icon: 'system',
+    art: 'macintosh',
+    short: 'CRM postavené podle toho, jak vaše firma prodává, a napojené na účetnictví, e-mail a další systémy.',
+    metaTitle: 'CRM na míru: vývoj CRM na zakázku',
+    metaDescription:
+      'Vývoj CRM na míru pro firmy, kterým hotové CRM nesedí: obchodní případy, nabídky a zakázky podle vašeho procesu, napojené na účetnictví a e-mail. Konzultace zdarma.',
+    heroTitle: 'CRM, které sedí vašemu prodeji.',
+    heroLead:
+      'Postavíme CRM podle toho, jak vaše firma opravdu prodává, a napojíme ho na účetnictví, e-mail a další systémy. Nebo vám řekneme, že vám stačí hotové.',
+    intro: {
+      title: 'Kdy se vyplatí CRM na míru a kdy hotové?',
+      body: [
+        'Hotové CRM stačí, když prodáváte přímočaře a jeho funkce pokryjí váš proces bez obcházení. CRM na míru se vyplatí, když kvůli hotovému měníte způsob práce, platíte za moduly, které nepoužíváte, nebo vám chybí napojení na účetnictví, zakázky nebo výrobu.',
+        'Zephyron Tech vyvíjí CRM na zakázku i integruje hotová CRM do firemní infrastruktury. Začínáme tím, jak váš prodej dnes běží, a dodáváme po etapách, takže první část používáte za pár týdnů. Sídlíme v Plzni a pracujeme pro firmy z celé České republiky.',
+      ],
+    },
+    pains: [
+      'Obchodní případy žijí v tabulkách a e-mailech a nikdo nevidí celý obraz.',
+      'Hotové CRM neumí váš proces nabídek, zakázek nebo opakovaných objednávek.',
+      'Data zákazníků se do účetnictví a zpět přepisují ručně.',
+      'Platíte za licence na uživatele a využíváte zlomek funkcí.',
+    ],
+    deliverables: [
+      {
+        title: 'Analýza prodejního procesu',
+        text: 'Projdeme, jak obchod skutečně probíhá od poptávky po fakturu, a vybereme, co CRM musí umět.',
+      },
+      {
+        title: 'Kontakty, případy a nabídky',
+        text: 'Evidence zákazníků, obchodních příležitostí, nabídek a úkolů přesně v tvaru, který používáte.',
+      },
+      {
+        title: 'Napojení na ostatní systémy',
+        text: 'Účetnictví, e-mail, kalendář, e-shop nebo výroba. Data se přenášejí sama a nic se nepřepisuje.',
+      },
+      {
+        title: 'Vývoj po etapách a provoz',
+        text: 'Nejdřív to, co ušetří nejvíc času. Po spuštění se o systém staráme a rozvíjíme ho.',
+      },
+    ],
+    examples: [
+      'CRM s nabídkami, které se po schválení mění na zakázku a fakturu.',
+      'Přehled obchodních případů s upomínkami na zákazníky, kteří čekají na odpověď.',
+      'Napojení stávajícího CRM na účetnictví a e-mail.',
+    ],
+    faq: [
+      {
+        q: 'Proč ne hotové CRM?',
+        a: 'Když existuje hotové, které vám sedí, doporučíme ho. CRM na míru dává smysl, když kvůli hotovému obcházíte proces nebo chybí napojení, které potřebujete.',
+      },
+      {
+        q: 'Umíte i integraci stávajícího CRM?',
+        a: 'Ano. Hotové CRM umíme napojit na účetnictví, ERP, e-shop nebo vlastní systémy přes API.',
+      },
+      {
+        q: 'Kolik stojí CRM na míru?',
+        a: 'Záleží na rozsahu. Po úvodní konzultaci, která je zdarma, znáte orientační rozpočet a po analýze přesnou cenu první etapy.',
+      },
+    ],
+    relatedCases: ['gridtime'],
+    pricing: [],
+    updated: REVISED,
+    unlisted: true,
+    parentSlug: 'interni-systemy',
   },
 ];
 

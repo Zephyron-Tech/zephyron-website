@@ -101,7 +101,7 @@ export const glossary: Term[] = [
       label: 'Automatizace procesů',
     },
     related: {
-      services: ['automatizace-procesu', 'interni-systemy', 'weby-a-aplikace', 'automatizace-procesu-plzen'],
+      services: ['crm-na-miru', 'automatizace-procesu', 'interni-systemy', 'weby-a-aplikace', 'automatizace-procesu-plzen'],
       terms: ['erp', 'integrace-systemu', 'interni-system'],
     },
     updated: REVISED,
