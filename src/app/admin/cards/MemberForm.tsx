@@ -1,6 +1,8 @@
 'use client';
 
-import { startTransition, useActionState, useEffect, useState } from 'react';
+import { startTransition, useActionState, useEffect, useState, useSyncExternalStore } from 'react';
+
+const noopSubscribe = () => () => {};
 import { Check } from 'lucide-react';
 
 import { saveMember, type SaveState } from './actions';
@@ -34,15 +36,15 @@ export default function MemberForm({ member, isAdmin, photoUrl = null, initials 
 
   // Until React has hydrated, a submit would fall back to a plain GET and put
   // the fields in the URL; the button stays disabled until then.
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const ready = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   // "Uloženo" shows for a few seconds after each successful save, then goes.
-  const [savedShown, setSavedShown] = useState(false);
+  const [savedHidden, setSavedHidden] = useState<SaveState['savedAt']>();
+  const savedShown = !!state.savedAt && savedHidden !== state.savedAt;
   useEffect(() => {
     if (!state.savedAt) return;
-    setSavedShown(true);
-    const t = window.setTimeout(() => setSavedShown(false), 3000);
+    const at = state.savedAt;
+    const t = window.setTimeout(() => setSavedHidden(at), 3000);
     return () => window.clearTimeout(t);
   }, [state.savedAt]);
 

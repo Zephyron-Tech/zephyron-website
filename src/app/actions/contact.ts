@@ -1,6 +1,7 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { checkBotId } from 'botid/server';
 import { Resend } from 'resend';
 import { ATTRIBUTION_COOKIE, describeAttribution, parseAttribution, type Attribution } from '@/lib/attribution';
 import { COMPANY_SIZES, TOPICS, TOPIC_LABELS, type Topic } from '@/lib/contact-options';
@@ -16,6 +17,8 @@ export interface ContactPayload {
   message: string;
   /** Honeypot: real users never fill this in. */
   website?: string;
+  /** Milliseconds between the form showing up and the submit. */
+  elapsed?: number;
 }
 
 export interface ContactResult {
@@ -27,9 +30,43 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
+// Nobody types a real enquiry this fast; scripts do.
+const MIN_FILL_MS = 2500;
+
+// At most RATE_MAX enquiries per IP in RATE_WINDOW_MS. Kept in memory: Fluid
+// Compute reuses instances, so this stops bursts; the per-e-mail check in the
+// database below holds across instances.
+const RATE_WINDOW_MS = 10 * 60_000;
+const RATE_MAX = 3;
+const recentByIp = new Map<string, number[]>();
+
+function ipOverLimit(ip: string): boolean {
+  const now = Date.now();
+  const hits = (recentByIp.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  hits.push(now);
+  recentByIp.set(ip, hits);
+  if (recentByIp.size > 5000) recentByIp.clear();
+  return hits.length > RATE_MAX;
+}
+
+async function emailOverLimit(email: string): Promise<boolean> {
+  try {
+    const { prisma } = await import('@/lib/prisma');
+    const count = await prisma.enquiry.count({
+      where: { email, createdAt: { gt: new Date(Date.now() - 60 * 60_000) } },
+    });
+    return count >= 5;
+  } catch {
+    return false; // No database: the e-mail still goes out.
+  }
+}
+
 export async function sendContact(data: ContactPayload): Promise<ContactResult> {
   // Bots get a fake success so they don't retry.
   if (clean(data.website, 200)) return { success: true };
+  if (typeof data.elapsed === 'number' && data.elapsed < MIN_FILL_MS) return { success: true };
+  // Vercel BotID (invisible challenge, see src/instrumentation-client.ts). Always passes in dev.
+  if ((await checkBotId()).isBot) return { success: true };
 
   const name = clean(data.name, 120);
   const email = clean(data.email, 200);
@@ -41,6 +78,12 @@ export async function sendContact(data: ContactPayload): Promise<ContactResult> 
 
   if (!name || !EMAIL_RE.test(email) || message.length < 5) {
     return { success: false, error: 'invalid' };
+  }
+
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (ipOverLimit(ip) || (await emailOverLimit(email))) {
+    console.warn('[sendContact] rate limited', { ip });
+    return { success: false, error: 'send' };
   }
 
   const attribution = parseAttribution((await cookies()).get(ATTRIBUTION_COOKIE)?.value);

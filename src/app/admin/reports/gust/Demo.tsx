@@ -1011,12 +1011,11 @@ function Phone(
   // the left, switching tabs cross-fades. Decided once per route change.
   const routeKey = `${p.view}-${p.tab}-${p.depId}`;
   const depth = p.view === 'deployment' ? 2 : p.view === 'project' ? 1 : 0;
-  const motion = useRef({ key: routeKey, depth, root: inProjects, cls: '' });
-  if (motion.current.key !== routeKey) {
-    const m = motion.current;
-    const sameStack = m.root === inProjects && inProjects;
-    const cls = !sameStack ? s.fadeIn : depth > m.depth ? s.pushIn : depth < m.depth ? s.popIn : s.fadeIn;
-    motion.current = { key: routeKey, depth, root: inProjects, cls };
+  const [motion, setMotion] = useState({ key: routeKey, depth, root: inProjects, cls: '' });
+  if (motion.key !== routeKey) {
+    const sameStack = motion.root === inProjects && inProjects;
+    const cls = !sameStack ? s.fadeIn : depth > motion.depth ? s.pushIn : depth < motion.depth ? s.popIn : s.fadeIn;
+    setMotion({ key: routeKey, depth, root: inProjects, cls });
   }
 
   let screen: ReactNode;
@@ -1277,7 +1276,7 @@ function Phone(
         </div>
       )}
 
-      <div key={routeKey} className={cx(s.screenIn, motion.current.cls)}>
+      <div key={routeKey} className={cx(s.screenIn, motion.cls)}>
         {screen}
       </div>
 

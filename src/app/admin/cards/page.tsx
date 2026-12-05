@@ -17,6 +17,7 @@ export default async function CardsPage() {
   if (!role) return (
       <p className="text-ink-2">
         Pro správu vizitek se{' '}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- NextAuth sign-in is an API route: needs a full page load */}
         <a href="/api/auth/signin?callbackUrl=/admin/cards" className="font-medium text-accent underline-offset-4 hover:underline">
           přihlaste
         </a>
@@ -32,6 +33,7 @@ export default async function CardsPage() {
     include: { _count: { select: { scans: true } } },
   });
   const ids = members.map((m) => m.id);
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
   const since = new Date(Date.now() - 30 * DAY);
   const scans = await prisma.scan.findMany({
     where: { memberId: { in: ids }, scannedAt: { gte: since } },

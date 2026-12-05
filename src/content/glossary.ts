@@ -725,6 +725,11 @@ export function getTerm(slug: string) {
   return glossary.find((t) => t.slug === slug);
 }
 
+/** slug → term name, for client components that must not ship the whole glossary. */
+export function termNames(): Record<string, string> {
+  return Object.fromEntries(glossary.map((t) => [t.slug, t.term]));
+}
+
 /** Terms sorted the Czech way (Ch after H), grouped by first letter. */
 export function glossaryByLetter() {
   const collator = new Intl.Collator('cs');

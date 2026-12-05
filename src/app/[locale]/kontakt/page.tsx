@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Phone, MapPin } from 'lucide-react';
 import { SITE } from '@/content/site';
 import { PageHero } from '@/components/PageHero';
 import { ContactForm } from '@/components/ContactForm';
+import { termNames } from '@/content/glossary';
 import { CalEmbed } from '@/components/CalEmbed';
 import { CopyEmail } from '@/components/CopyEmail';
 import { ContactTile } from '@/components/ContactTile';
@@ -68,7 +68,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <p className="mt-2 text-ink-2">Čím konkrétněji, tím lépe se na hovor připravíme.</p>
             {/* Form and aside start on one line; the aside holds while the form scrolls. */}
             <div className="mt-6 grid gap-3 lg:grid-cols-[1.25fr_0.75fr] lg:gap-6">
-              <ContactForm />
+              <ContactForm termNames={termNames()} />
               <aside className="flex flex-col gap-3 lg:sticky lg:top-28 lg:self-start">
                 <NextSteps />
                 <DirectContact />
@@ -87,7 +87,7 @@ function FormColumn({ title }: { title: string }) {
       <h2 className="text-2xl text-ink">{title}</h2>
       <p className="mt-2 text-ink-2">Čím konkrétněji, tím lépe se na hovor připravíme.</p>
       <div className="mt-6">
-        <ContactForm />
+        <ContactForm termNames={termNames()} />
       </div>
     </div>
   );

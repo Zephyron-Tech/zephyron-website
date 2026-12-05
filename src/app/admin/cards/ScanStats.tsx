@@ -22,6 +22,7 @@ export function ScanStats({
   /** Admin-only control to clear the history. */
   reset?: React.ReactNode;
 }) {
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
   const now = Date.now();
   const last7 = scans.filter((s) => now - s.scannedAt.getTime() < 7 * DAY).length;
 

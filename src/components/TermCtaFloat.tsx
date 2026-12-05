@@ -32,6 +32,7 @@ export function TermCtaFloat({
 
   useEffect(() => {
     const at = Number(localStorage.getItem(DISMISS_KEY));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is read after hydration; the page stays static
     setDismissed(Number.isFinite(at) && at > 0 && Date.now() - at < DISMISS_DAYS * 864e5);
 
     const article = document.querySelector('[data-term-article]');

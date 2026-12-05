@@ -16,9 +16,11 @@ export default async function AdminHome() {
   const session = await adminSession();
   if (!session) return <SignInPrompt callbackUrl="/admin" what="Pro vstup do administrace" />;
   const isAdmin = session.role === 'admin';
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
   const since = new Date(Date.now() - 30 * DAY);
 
   // Enquiries are kept two years at most (see /ochrana-osobnich-udaju); older rows go on every visit.
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
   if (isAdmin) await prisma.enquiry.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - RETENTION) } } });
 
   const memberWhere = isAdmin ? {} : { email: session.email ?? '' };

@@ -26,6 +26,7 @@ function useTween(target: number) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       shown.current = target;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reduced motion: jump to the target instead of animating
       setValue(target);
       return;
     }

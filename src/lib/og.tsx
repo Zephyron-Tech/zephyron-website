@@ -28,7 +28,7 @@ const soraFonts = async () => {
   ];
 };
 const dataUri = async (path: string, type: string) =>
-  `data:${type};base64,${(await readFile(join(root, path))).toString('base64')}`;
+  `data:${type};base64,${(await readFile(join(/*turbopackIgnore: true*/ root, path))).toString('base64')}`;
 
 interface OgInput {
   /** What kind of page this is; printed in the footer line beside the domain. */

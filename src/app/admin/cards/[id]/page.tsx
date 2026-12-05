@@ -32,6 +32,7 @@ export default async function EditMemberPage({
   if (!role) return (
       <p className="text-ink-2">
         Pro správu vizitek se{' '}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- NextAuth sign-in is an API route: needs a full page load */}
         <a href="/api/auth/signin?callbackUrl=/admin/cards" className="font-medium text-accent underline-offset-4 hover:underline">
           přihlaste
         </a>

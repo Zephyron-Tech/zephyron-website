@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { SITE } from '@/content/site';
 import { LegalPage } from '@/components/LegalPage';

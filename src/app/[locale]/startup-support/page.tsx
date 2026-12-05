@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Check, Mail, Phone } from 'lucide-react';
 import { SITE } from '@/content/site';
@@ -9,6 +8,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
 import { CaseCards } from '@/components/CaseCards';
 import { ContactForm } from '@/components/ContactForm';
+import { termNames } from '@/content/glossary';
 import { ContactTile } from '@/components/ContactTile';
 import { Faq } from '@/components/Faq';
 import { JsonLd } from '@/components/JsonLd';
@@ -137,7 +137,7 @@ export default async function StartupSupportPage({ params }: { params: Promise<{
             </div>
           </div>
           <div className="lg:order-1">
-            <ContactForm defaultTopic="startup" />
+            <ContactForm defaultTopic="startup" termNames={termNames()} />
           </div>
         </div>
       </section>

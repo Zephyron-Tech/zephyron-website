@@ -29,7 +29,6 @@ const FACTS = [
   `- Tým: ${team.map((p) => `${p.name} (${p.role})`).join(', ')}`,
 ];
 
-const detailed = caseStudies.filter((c) => c.detail);
 // Case study page if there is one, else the project's own website, else the list.
 const caseLink = (c: (typeof caseStudies)[number]) =>
   c.detail ? url(`/reference/${c.slug}`) : (c.url ?? url('/reference'));

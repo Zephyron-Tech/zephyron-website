@@ -16,6 +16,7 @@ export function MobileCtaBar() {
   const [zoneInView, setZoneInView] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset before observing the new page's hero and CTA zones
     setPastHero(false);
     setZoneInView(false);
     const hero = document.querySelector('[data-hero]');

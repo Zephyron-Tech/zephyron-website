@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Building2, Hash, Mail, MapPin } from 'lucide-react';
 import { SITE } from '@/content/site';

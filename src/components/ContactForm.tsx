@@ -6,10 +6,9 @@ import { track } from '@vercel/analytics';
 import { ArrowRight, Check } from 'lucide-react';
 import { Link } from '@/navigation';
 import { Button } from './ui/Button';
-import { sendContact } from '@/app/actions/contact';
+import { sendContact, type ContactResult } from '@/app/actions/contact';
 import { COMPANY_SIZES, CONTACT_FROM_KEY, TOPICS, type Topic } from '@/lib/contact-options';
 import { processes, savedHours } from '@/content/calculator';
-import { getTerm } from '@/content/glossary';
 
 // Fields are a tone inside the white card, not boxes drawn with lines; focus
 // lifts them to the card colour with a single accent border.
@@ -27,7 +26,14 @@ const pill = (on: boolean) =>
     on ? 'bg-accent font-medium text-white' : 'bg-paper text-ink-2 hover:bg-accent-soft hover:text-ink'
   }`;
 
-export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: Topic }) {
+export function ContactForm({
+  defaultTopic = 'automatizace',
+  termNames = {},
+}: {
+  defaultTopic?: Topic;
+  /** Glossary slug → term name (from termNames()), passed in so the glossary stays out of the bundle. */
+  termNames?: Record<string, string>;
+}) {
   const t = useTranslations('form');
   const [topic, setTopic] = useState<Topic>(defaultTopic);
   const [size, setSize] = useState<string>(defaultTopic === 'startup' ? 'startup' : '');
@@ -36,6 +42,11 @@ export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: 
   const isStartup = topic === 'startup';
   const [errors, setErrors] = useState<Errors>({});
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  // When the form appeared; the server drops submits that come too fast to be typed.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   // Coming from the home page calculator (/kontakt?proces=faktura&pocet=80):
   // start the message with the estimate. Read after mount, so the page stays static.
@@ -51,10 +62,12 @@ export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: 
       // Storage blocked or malformed: no prefill.
     }
     const tema = TOPICS.find((x) => x === q.get('tema'));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- URL and sessionStorage are read after hydration; the page stays static
     if (tema) setTopic(tema);
-    const term = getTerm(q.get('pojem') ?? '');
+    const pojem = q.get('pojem') ?? '';
+    const term = Object.hasOwn(termNames, pojem) ? termNames[pojem] : undefined;
     if (term && messageRef.current && !messageRef.current.value) {
-      messageRef.current.value = `Přicházím ze slovníku (${term.term}). `;
+      messageRef.current.value = `Přicházím ze slovníku (${term}). `;
     }
     const p = processes.find((x) => x.id === q.get('proces'));
     const n = Number(q.get('pocet'));
@@ -66,7 +79,7 @@ export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: 
       const hours = `${h} ${h === 1 ? 'hodina' : h <= 4 ? 'hodiny' : 'hodin'}`;
       el.value = `Z kalkulačky na webu: ${p.label.toLocaleLowerCase('cs')}, ${n} ${p.unit(n)} měsíčně, odhad úspory zhruba ${hours} měsíčně.\n\n`;
     }
-  }, []);
+  }, [termNames]);
 
   // Our own checks instead of the browser's bubbles: the message sits under
   // the field in the site's type, and clears as soon as the field is edited.
@@ -116,6 +129,8 @@ export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: 
     }
     const get = (k: string) => String(fd.get(k) ?? '');
     startTransition(async () => {
+      // A failed request (offline, the bot check's script blocked) must not take
+      // the page down: show the "write to us directly" message instead.
       const res = await sendContact({
         name: get('name'),
         email: get('email'),
@@ -125,6 +140,10 @@ export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: 
         topic,
         message: get('message'),
         website: get('website'),
+        elapsed: shownAt.current ? Date.now() - shownAt.current : undefined,
+      }).catch((err: unknown): ContactResult => {
+        console.error('[ContactForm] send failed:', err);
+        return { success: false, error: 'send' };
       });
       if (res.success) {
         track('contact_form_sent', { topic });

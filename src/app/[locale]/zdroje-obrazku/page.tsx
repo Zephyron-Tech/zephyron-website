@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { printArt } from '@/content/print-art';
 import { PageHero } from '@/components/PageHero';

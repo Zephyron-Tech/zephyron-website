@@ -10,14 +10,24 @@ const intlMiddleware = createMiddleware(routing);
 // Dev has no Authentik client (see src/lib/auth.ts), so /admin is open locally.
 const adminMiddleware =
   process.env.NODE_ENV === 'development'
-    ? (_req: NextRequest) => NextResponse.next()
+    ? () => NextResponse.next()
     : withAuth({ pages: { signIn: '/api/auth/signin' } });
 
-export default function middleware(req: NextRequest) {
+export default function proxy(req: NextRequest) {
   if (req.nextUrl.pathname.startsWith('/admin')) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return (adminMiddleware as any)(req);
   }
+  // The default locale has no prefix: /cs/... is a permanent alias of /...
+  // (next-intl itself would answer with a temporary 307). Social preview
+  // images keep their /cs/ paths; the matcher leaves them out.
+  const { pathname } = req.nextUrl;
+  if (pathname === '/cs' || pathname.startsWith('/cs/')) {
+    const url = req.nextUrl.clone();
+    url.pathname = pathname.slice(3) || '/';
+    return NextResponse.redirect(url, 308);
+  }
+
   const res = intlMiddleware(req);
   // First touch only: an existing cookie is never overwritten.
   if (!req.cookies.has(ATTRIBUTION_COOKIE)) {
@@ -38,8 +48,9 @@ export const config = {
     // - api (API routes), v (business card endpoint, handled by Hono)
     // - _next/static (static files)
     // - _next/image (image optimization files)
+    // - .well-known (security.txt)
     // - favicon.ico, sitemap.xml, robots.txt, llms.txt, llms-full.txt, seznam-wmt-*.txt, <IndexNow key>.txt (metadata and verification files)
     // - opengraph-image routes, so social previews load without a locale redirect
-    '/((?!api|v/|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|llms.txt|llms-full.txt|seznam-wmt-[A-Za-z0-9]+\\.txt|[a-f0-9]{32}\\.txt|fonts|.*\\.png|.*\\.jpg|.*\\.webp|.*\\.svg|.*\\.ico|.*\\.webmanifest|.*opengraph-image).*)',
+    '/((?!api|v/|\\.well-known|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|llms.txt|llms-full.txt|seznam-wmt-[A-Za-z0-9]+\\.txt|[a-f0-9]{32}\\.txt|fonts|.*\\.png|.*\\.jpg|.*\\.webp|.*\\.svg|.*\\.ico|.*\\.webmanifest|.*opengraph-image).*)',
   ],
 };

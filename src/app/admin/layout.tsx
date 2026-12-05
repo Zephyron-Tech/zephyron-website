@@ -15,9 +15,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Image src="/mark-256.png" alt="" width={256} height={196} className="h-6 w-auto" />
             <span className="font-display text-lg font-semibold tracking-tight">Admin</span>
           </Link>
-          <a href="/" className="tap text-sm text-ink-2 hover:text-ink sm:order-last">
+          <Link href="/" className="tap text-sm text-ink-2 hover:text-ink sm:order-last">
             zephyron.tech
-          </a>
+          </Link>
           <AdminNav />
         </div>
       </header>

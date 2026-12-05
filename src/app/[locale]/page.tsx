@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { homeFaq } from '@/content/faq';
 import { Hero } from '@/components/home/Hero';

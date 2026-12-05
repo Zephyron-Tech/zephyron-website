@@ -546,7 +546,7 @@ export const services: Service[] = [
     icon: 'workflow',
     art: 'hourglass',
     short: 'Faktury a objednávky z e-mailů se přečtou automaticky a zapíšou do vašeho systému.',
-    metaTitle: 'Automatické zpracování faktur a objednávek z e-mailu',
+    metaTitle: 'Zpracování faktur a objednávek z e-mailu',
     metaDescription:
       'Faktury a objednávky z e-mailů přečteme automaticky, zkontrolujeme a zapíšeme do účetnictví nebo ERP. Nejasné případy jdou ke kontrole člověku. Pro firmy z celé ČR.',
     heroTitle: 'Přestaňte opisovat faktury z e-mailů.',
