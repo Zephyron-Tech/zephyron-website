@@ -43,14 +43,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'clearway',
     name: 'ClearWay',
-    client: 'Město Plzeň a SIT Port',
+    client: 'Vlastní projekt ve spolupráci s městem Plzeň a SIT Port',
     kicker: 'Analýza stavu silniční infrastruktury',
-    category: 'Pro klienta',
+    category: 'Vlastní produkt',
     status: 'Ve vývoji',
     summary:
       'Data ze senzorů na vozidle se automaticky zpracují a zobrazí na mapě jako stav povrchu jednotlivých úseků silnic. Vyvíjíme ve spolupráci s městem Plzeň, SIT Port a Západočeskou univerzitou.',
     metaDescription:
-      'Data ze senzorů na vozidle se samy zpracují a ukážou na mapě stav povrchu silnic. GIS systém pro město Plzeň, SIT Port a Západočeskou univerzitu.',
+      'Data ze senzorů na vozidle se samy zpracují a ukážou na mapě stav povrchu silnic. Vlastní GIS projekt ve spolupráci s městem Plzeň, SIT Port a ZČU.',
     partners: [
       { name: 'Město Plzeň', logo: '/logos/plzen.svg' },
       { name: 'SIT Port', logo: '/logos/sitport.svg' },

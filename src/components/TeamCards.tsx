@@ -6,10 +6,12 @@ import { ScrollActive } from './ScrollActive';
 
 // One card per person: the portrait beside who they are, what to bring to
 // them, and how to reach them directly. The bio stays in the content, unshown.
-export function TeamCards() {
+export function TeamCards({ first }: { first?: string } = {}) {
+  // On a service page the person closest to the topic comes first.
+  const people = first ? [...team].sort((a, b) => Number(b.slug === first) - Number(a.slug === first)) : team;
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      {team.map((p) => (
+      {people.map((p) => (
         <ScrollActive as="article" key={p.name} className="group/card flex flex-col rounded-2xl bg-card p-6">
           {/* Phone: portrait and name side by side, the points below across the card.
               From sm: portrait left, everything else beside it. */}

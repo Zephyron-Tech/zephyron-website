@@ -54,7 +54,7 @@ export const startupFaq: FaqItem[] = [
   },
   {
     q: 'Jak spolupráce funguje po finanční stránce?',
-    a: 'Každý projekt je v jiné fázi a má jiné možnosti. Podmínky proto skládáme individuálně podle rozsahu práce a toho, co do projektu přináší každá strana. Jsme v tom flexibilní a vše sepíšeme dřív, než začneme stavět.',
+    a: 'Podle fáze projektu a toho, co do něj přináší každá strana. Může to být klasicky placený vývoj, vstup za podíl ve firmě, nebo kombinace obojího, třeba nižší sazba a menší podíl. Vše sepíšeme dřív, než začneme stavět.',
   },
   {
     q: 'Co když projekt nevyjde?',

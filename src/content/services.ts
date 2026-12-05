@@ -1,4 +1,5 @@
 import type { PrintArtKey } from './print-art';
+import type { ProcessStep } from '@/components/Process';
 
 export type ServiceIcon = 'workflow' | 'system' | 'support' | 'web';
 
@@ -46,11 +47,50 @@ export interface Service {
   parentSlug?: string;
   /** On a general service page: slugs of unlisted pages for one specific problem. */
   topicSlugs?: string[];
+  /** Team slug shown first in "S kým budete mluvit" (default: team order). */
+  leadPerson?: string;
+  /** How the work runs, when it is not the default development process. */
+  process?: { title: string; lead: string; steps: ProcessStep[] };
+  /** "Jak se počítá cena" while there are no price ranges (default: development). */
+  priceModel?: string[];
+  /** Something we run ourselves that shows the service, in place of a client case. */
+  inHouse?: { title: string; text: string };
+  /** Closing call to action, when the general one does not fit. */
+  finalCta?: { title: string; lead: string };
 }
+
+const IT_PROCESS: Service['process'] = {
+  title: 'Jak převezmeme vaše IT',
+  lead: 'Nejdřív zjistíme, jak to u vás vypadá. Pak opravíme to nejdůležitější a dál se o IT staráme pravidelně.',
+  steps: [
+    { title: 'Úvodní hovor', text: 'Zdarma. Řeknete, co vás trápí a kolik máte lidí a zařízení.' },
+    { title: 'Audit', text: 'Projdeme účty, zařízení, zálohy a zabezpečení. Dostanete seznam rizik seřazený podle důležitosti. Cenu auditu znáte předem.' },
+    { title: 'Nastavení', text: 'Opravíme, co hoří: dvoufázové ověření, zálohy s vyzkoušenou obnovou, přístupy a licence.' },
+    { title: 'Pravidelná správa', text: 'Staráme se o účty, nástupy a odchody, aktualizace a dohled. Většinu řešíme vzdáleně, v Plzni a okolí i osobně.' },
+  ],
+};
+
+const IT_PRICE = [
+  'Úvodní hovor je zdarma. Audit je placený a jeho cenu znáte předem, podle počtu lidí a zařízení.',
+  'Pravidelnou správu účtujeme měsíčním paušálem podle rozsahu: kolik máte lidí, zařízení a služeb. Jednorázové práce mimo paušál domluvíme vždy předem.',
+  'Pomoc s počítači, tiskárnami a sítí řešíme individuálně podle domluvy.',
+];
+
+const IT_CTA = {
+  title: 'Kdo se u vás stará o IT?',
+  lead: 'Na úvodním hovoru zdarma zjistíme, kde jsou největší rizika a co by správa zhruba stála. Bez závazků.',
+};
+
+const IN_HOUSE_INVOICES = {
+  title: 'Co používáme sami',
+  text: 'Když nám přijde faktura, třeba za server, do e-mailu, AI třídička ji rozpozná, přečte z ní údaje a uloží ji do účetnictví v našem soukromém cloudu. Stejně třídíme účtenky a další příchozí e-maily. Nikdo z nás je ručně nepřepisuje ani nepřeposílá. Totéž umíme postavit u vás.',
+};
 
 const UPDATED = '2026-11-05';
 // The pages for Plzeň were added after the Search Console review of December 2026.
 const REVISED = '2026-12-04';
+// Service pages revised after the customer-persona review.
+const REVISED_2 = '2026-12-05';
 
 export const services: Service[] = [
   {
@@ -120,9 +160,10 @@ export const services: Service[] = [
         a: 'Na úvodní konzultaci spočítáme, kolik hodin měsíčně vás daný proces stojí. Když se investice nevrátí v rozumném čase, řekneme vám to rovnou.',
       },
     ],
-    relatedCases: ['clearway', 'gridtime'],
+    relatedCases: [],
+    inHouse: IN_HOUSE_INVOICES,
     pricing: [], // TODO(Jan): orientační ceny
-    updated: UPDATED,
+    updated: REVISED_2,
     localSlug: 'automatizace-procesu-plzen',
     topicSlugs: ['integrace-erp-crm-ucetnictvi', 'zpracovani-faktur-z-emailu'],
   },
@@ -259,12 +300,28 @@ export const services: Service[] = [
       },
       {
         q: 'Jak funguje cena?',
-        a: 'Cenu nastavujeme individuálně podle rozsahu a toho, co od nás potřebujete. Může jít o pravidelnou správu, jednorázové práce, nebo kombinaci obojího. Přesnou nabídku dostanete po auditu.',
+        a: 'Úvodní hovor je zdarma, audit je placený a cenu znáte předem. Pravidelnou správu účtujeme měsíčním paušálem podle počtu lidí, zařízení a služeb. Přesnou nabídku dostanete po auditu.',
+      },
+      {
+        q: 'Přijedete osobně?',
+        a: 'Většinu věcí řešíme vzdáleně, je to rychlejší. Firmám v Plzni a okolí přijedeme i osobně, jinde po domluvě.',
+      },
+      {
+        q: 'Řešíte i počítače, tiskárny a síť?',
+        a: 'Podle domluvy. Hlavní je pro nás správa účtů, dat, záloh a zabezpečení. S hardwarem pomůžeme individuálně, nebo doporučíme partnera.',
+      },
+      {
+        q: 'Jak rychle reagujete, když něco nefunguje?',
+        a: 'Reakční dobu sepíšeme ve smlouvě o správě, podle toho, co vaše firma potřebuje. Nové poptávky vyřizujeme obvykle do jednoho pracovního dne.',
       },
     ],
     relatedCases: [],
+    leadPerson: 'jan-rychlik',
+    process: IT_PROCESS,
+    priceModel: IT_PRICE,
+    finalCta: IT_CTA,
     pricing: [], // TODO(Jan): orientační ceny
-    updated: UPDATED,
+    updated: REVISED_2,
     topicSlugs: ['it-sprava-pro-male-firmy'],
   },
   {
@@ -397,9 +454,10 @@ export const services: Service[] = [
         a: 'Je zdarma. Popíšete, kde vaši lidé dnes dělají věci ručně, a my spolu spočítáme, kolik hodin měsíčně to stojí. Když se investice nevrátí v rozumném čase, řekneme vám to rovnou.',
       },
     ],
-    relatedCases: ['clearway', 'gridtime'],
+    relatedCases: [],
+    inHouse: IN_HOUSE_INVOICES,
     pricing: [],
-    updated: REVISED,
+    updated: REVISED_2,
     unlisted: true,
     parentSlug: 'automatizace-procesu',
   },
@@ -488,6 +546,7 @@ export const services: Service[] = [
       title: 'Kdo propojí ERP, CRM a účetnictví přes API?',
       body: [
         'Zephyron Tech propojuje firemní systémy přes jejich API: účetní program, CRM, ERP, e-shop nebo sklad. Napíšeme integrační vrstvu, která data přenáší, převádí do správného tvaru a hlídá chyby, takže nemusíte vyměňovat žádný z existujících systémů.',
+        'Pracovali jsme například s Fakturoidem, Microsoft 365 a Google Workspace přes jejich API, s bankovními výpisy, Shoptetem, Raynetem nebo s vlastními e-shopy. Seznam ale není hranice: napojíme i systém, který tu nevidíte, pokud to technicky jde.',
         'Před začátkem zjistíme, jaké API vaše systémy nabízejí a co umí. Když chybí, hledáme jinou cestu, třeba import a export souborů. Podle toho vám poctivě řekneme, co jde propojit a co ne.',
       ],
     },
@@ -533,10 +592,24 @@ export const services: Service[] = [
         q: 'Je lepší hotový konektor, nebo vlastní integrace?',
         a: 'Když hotový konektor pokryje vaše potřeby, doporučíme ho. Vlastní integraci dává smysl psát tam, kde konektor neumí vaše pravidla nebo kde jde o více systémů najednou.',
       },
+      {
+        q: 'Napojíte i systém, který na webu nevidím?',
+        a: 'Pravděpodobně ano. Na úvodní konzultaci zdarma zjistíme, co váš systém nabízí, a u nejistých případů nejdřív ověříme proveditelnost na malém prototypu, než se pustíme do celé integrace.',
+      },
+      {
+        q: 'Kde integrace poběží a komu patří kód?',
+        a: 'Kód i repozitář patří vám a dostanete je včetně dokumentace. Integrace může běžet na vašem serveru, nebo u nás ve spravovaném cloudu v EU, podle toho, co vám vyhovuje.',
+      },
+      {
+        q: 'Jak poznáme, že integrace funguje?',
+        a: 'Každý přenos se zapisuje a hlídá. Když něco selže, přijde upozornění nám i vám a data se po opravě dopraví znovu, nic se neztratí potichu.',
+      },
     ],
-    relatedCases: ['gridtime'],
+    relatedCases: [],
+    inHouse: IN_HOUSE_INVOICES,
+    leadPerson: 'jan-rychlik',
     pricing: [],
-    updated: REVISED,
+    updated: REVISED_2,
     unlisted: true,
     parentSlug: 'automatizace-procesu',
   },
@@ -603,8 +676,9 @@ export const services: Service[] = [
       },
     ],
     relatedCases: [],
+    inHouse: IN_HOUSE_INVOICES,
     pricing: [],
-    updated: REVISED,
+    updated: REVISED_2,
     unlisted: true,
     parentSlug: 'automatizace-procesu',
   },
@@ -667,12 +741,28 @@ export const services: Service[] = [
       },
       {
         q: 'Jak funguje cena?',
-        a: 'Cenu nastavujeme individuálně podle rozsahu. Přesnou nabídku dostanete po auditu.',
+        a: 'Úvodní hovor je zdarma, audit je placený a cenu znáte předem. Správu pak účtujeme měsíčním paušálem podle počtu lidí a zařízení.',
+      },
+      {
+        q: 'Přijedete osobně?',
+        a: 'Většinu věcí řešíme vzdáleně, je to rychlejší. Firmám v Plzni a okolí přijedeme i osobně, jinde po domluvě.',
+      },
+      {
+        q: 'Řešíte i počítače, tiskárny a síť?',
+        a: 'Podle domluvy. Hlavní je pro nás správa účtů, dat, záloh a zabezpečení. S hardwarem pomůžeme individuálně, nebo doporučíme partnera.',
+      },
+      {
+        q: 'Jak rychle reagujete, když něco nefunguje?',
+        a: 'Reakční dobu sepíšeme ve smlouvě o správě, podle toho, co vaše firma potřebuje. Nové poptávky vyřizujeme obvykle do jednoho pracovního dne.',
       },
     ],
     relatedCases: [],
+    leadPerson: 'jan-rychlik',
+    process: IT_PROCESS,
+    priceModel: IT_PRICE,
+    finalCta: IT_CTA,
     pricing: [],
-    updated: REVISED,
+    updated: REVISED_2,
     unlisted: true,
     parentSlug: 'it-podpora',
   },

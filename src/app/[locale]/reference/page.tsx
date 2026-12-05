@@ -18,7 +18,8 @@ export const metadata = pageMetadata({
 
 export default async function CasesPage({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale);
-  const clientWork = caseStudies.filter((c) => c.category !== 'Startup Support');
+  const clientWork = caseStudies.filter((c) => c.category === 'Pro klienta');
+  const ownWork = caseStudies.filter((c) => c.category === 'Vlastní produkt');
   const startups = caseStudies.filter((c) => c.category === 'Startup Support');
 
   return (
@@ -32,15 +33,29 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
       />
       <section className="section-y">
         <div className="container-page">
-          <CaseCards items={clientWork} featuredFirst showMeta={false} />
+          <SectionHeader
+            title="Vlastní projekty"
+            lead="Systémy, které vyvíjíme sami nebo ve spolupráci s partnery z veřejné správy a výzkumu."
+          />
+          <div className="mt-12">
+            <CaseCards items={ownWork} featuredFirst showMeta={false} />
+          </div>
+        </div>
+      </section>
+      <section className="section-y">
+        <div className="container-page">
+          <SectionHeader title="Pro klienty" lead="Weby a aplikace, které jsme dodali a které běží." />
+          <div className="mt-12">
+            <CaseCards items={clientWork} showMeta={false} />
+          </div>
         </div>
       </section>
       <section className="section-y">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
-              title="Startupy, které stavíme jako partner"
-              lead="Projekty, do kterých vstupujeme jako technický partner."
+              title="Startupy, se kterými pracujeme"
+              lead="Projekty, do kterých vstupujeme jako technický partner. Spolupráce jsou zatím ve fázi přípravy."
             />
             <Link
               href="/startup-support"

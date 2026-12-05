@@ -112,7 +112,12 @@ export default async function StartupSupportPage({ params }: { params: Promise<{
         </div>
       </section>
 
-      <Faq items={startupFaq} askHref="#prihlaska" askLabel="Napsat nám o projektu" />
+      <Faq
+        items={startupFaq}
+        lead="Na tohle se nás zakladatelé ptají nejčastěji, než spolu začneme."
+        askHref="#prihlaska"
+        askLabel="Napsat nám o projektu"
+      />
 
       <section id="prihlaska" className="section-y scroll-mt-20">
         {/* Mirrored against the FAQ above: form left, heading right, so the two

@@ -16,6 +16,7 @@ import { SolutionLinkTile } from '@/components/SolutionLinkTile';
 import { Button } from '@/components/ui/Button';
 import { CaseCards } from '@/components/CaseCards';
 import { Process } from '@/components/Process';
+import { TeamCards } from '@/components/TeamCards';
 import { PainCarousel } from '@/components/home/PainCarousel';
 import { Faq } from '@/components/Faq';
 import { FinalCta } from '@/components/FinalCta';
@@ -46,7 +47,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const related = caseStudies.filter((c) => s.relatedCases.includes(c.slug));
   const others = listedServices.filter((o) => o.slug !== s.slug);
   const local = s.localSlug ? getService(s.localSlug) : undefined;
-  const parent = s.parentSlug ? getService(s.parentSlug) : undefined;
   const topics = (s.topicSlugs ?? []).map((x) => getService(x)).filter((x) => x !== undefined);
   const terms = termsForService(s.slug);
   const solutionsHere = solutionsForService(s.slug);
@@ -128,11 +128,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 .
               </p>
             )}
-            {parent && (
-              <p>
-                Obecný popis služby najdete na stránce <Link href={`/sluzby/${parent.slug}`}>{parent.title}</Link>.
-              </p>
-            )}
           </div>
         </div>
       </section>
@@ -148,6 +143,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="section-y">
+        <div className="container-page">
+          <SectionHeader
+            title="S kým budete mluvit"
+            lead="Žádní obchodníci. Kdo s vámi probírá zadání, ten ho i dělá. Klidně zavolejte rovnou."
+          />
+          <div className="mt-10 sm:mt-14">
+            <TeamCards first={s.leadPerson} />
+          </div>
         </div>
       </section>
 
@@ -185,7 +192,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      <Process />
+      <Process {...(s.process ?? {})} />
 
       {s.pricing && s.pricing.length > 0 && (
         <section id="cena" className="section-y scroll-mt-20">
@@ -207,12 +214,36 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       )}
 
+      {(!s.pricing || s.pricing.length === 0) && (
+        <section id="cena" className="section-y scroll-mt-20">
+          <div className="container-page grid gap-8 sm:gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <SectionHeader title="Jak se počítá cena" className="lg:sticky lg:top-28 lg:self-start" />
+            <div className="prose-z max-w-[68ch]">
+              {(s.priceModel ?? DEV_PRICE).map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {related.length > 0 && (
         <section id="reference" className="section-y scroll-mt-20">
           <div className="container-page">
             <SectionHeader title="Na čem jsme to už dělali" />
             <div className="mt-10 sm:mt-14">
               <CaseCards items={related} showMeta={false} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {s.inHouse && (
+        <section className="section-y">
+          <div className="container-page">
+            <div className="max-w-[68ch] rounded-2xl bg-card p-6 sm:p-8">
+              <h2 className="text-2xl text-ink">{s.inHouse.title}</h2>
+              <p className="mt-3 text-pretty leading-relaxed text-ink-2">{s.inHouse.text}</p>
             </div>
           </div>
         </section>
@@ -252,10 +283,17 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      <FinalCta />
+      <FinalCta {...(s.finalCta ?? {})} />
     </>
   );
 }
+
+// How a development price comes together, until there are real ranges to show.
+const DEV_PRICE = [
+  'Úvodní konzultace je zdarma. Po ní znáte orientační rozpočet: řádově, kolik by řešení stálo a jestli se vyplatí.',
+  'Po analýze dostanete přesnou cenu a termín první etapy. Každou další etapu naceníme předem, takže nikdy nečekáte fakturu, o které nevíte.',
+  'Cena záleží hlavně na tom, kolik systémů propojujeme, kolik výjimek proces má a kolik obrazovek je potřeba. Když se investice nevrátí v rozumném čase, řekneme vám to rovnou.',
+]
 
 // The accent check in a soft bubble used for every list of points on the site.
 function CheckBubble() {

@@ -17,6 +17,7 @@ import { TermCtaFloat } from '@/components/TermCtaFloat';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema, definedTermSchema, webPageSchema } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
+import type { Topic } from '@/lib/contact-options';
 
 type Params = { locale: string; slug: string };
 
@@ -191,8 +192,21 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta {...(t.cta ? TOPIC_CTA[t.cta.topic] : {})} />
       {t.cta && <TermCtaFloat slug={t.slug} topic={t.cta.topic} title={t.cta.title} text={t.cta.text} />}
     </>
   );
 }
+
+// The closing call to action speaks to whoever reads this kind of term: a
+// founder reading about MVP is not losing time on paperwork.
+const TOPIC_CTA: Partial<Record<Topic, { title: string; lead: string }>> = {
+  startup: {
+    title: 'Máte nápad na produkt?',
+    lead: 'Napište nám pár vět o nápadu. Řekneme, co by šlo postavit jako první verzi a jak bychom mohli spolupracovat.',
+  },
+  support: {
+    title: 'Kdo se u vás stará o IT?',
+    lead: 'Na úvodním hovoru zdarma zjistíme, kde jsou největší rizika a co by správa zhruba stála. Bez závazků.',
+  },
+};
