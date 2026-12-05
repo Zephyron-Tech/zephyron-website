@@ -8,7 +8,6 @@ import { Link } from '@/navigation';
 import { Button } from './ui/Button';
 import { sendContact, type ContactResult } from '@/app/actions/contact';
 import { COMPANY_SIZES, CONTACT_FROM_KEY, TOPICS, type Topic } from '@/lib/contact-options';
-import { processes, savedHours } from '@/content/calculator';
 
 // Fields are a tone inside the white card, not boxes drawn with lines; focus
 // lifts them to the card colour with a single accent border.
@@ -48,8 +47,7 @@ export function ContactForm({
     shownAt.current = Date.now();
   }, []);
 
-  // Coming from the home page calculator (/kontakt?proces=faktura&pocet=80):
-  // start the message with the estimate. Read after mount, so the page stays static.
+  // Prefill from where the visitor came from. Read after mount, so the page stays static.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     // Coming from a glossary prompt: the term waits in sessionStorage (read
@@ -68,16 +66,6 @@ export function ContactForm({
     const term = Object.hasOwn(termNames, pojem) ? termNames[pojem] : undefined;
     if (term && messageRef.current && !messageRef.current.value) {
       messageRef.current.value = `Přicházím ze slovníku (${term}). `;
-    }
-    const p = processes.find((x) => x.id === q.get('proces'));
-    const n = Number(q.get('pocet'));
-    if (!p || !Number.isFinite(n) || n < p.min || n > p.max) return;
-    setTopic('automatizace');
-    const el = messageRef.current;
-    if (el && !el.value) {
-      const h = Math.max(1, Math.round(savedHours(p, n)));
-      const hours = `${h} ${h === 1 ? 'hodina' : h <= 4 ? 'hodiny' : 'hodin'}`;
-      el.value = `Z kalkulačky na webu: ${p.label.toLocaleLowerCase('cs')}, ${n} ${p.unit(n)} měsíčně, odhad úspory zhruba ${hours} měsíčně.\n\n`;
     }
   }, [termNames]);
 

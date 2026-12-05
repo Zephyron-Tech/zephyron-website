@@ -229,29 +229,6 @@ section.section-y:not([class*='bg-']) + section.section-y:not([class*='bg-']),
 @keyframes gust-dash { to { stroke-dashoffset: -26; } }
 .gust-flow { animation: gust-dash 900ms linear infinite; }
 
-/* ── Hero hourglass ─────────────────────────────────────────────────────────
-   It is turned over once when the page opens: the clock starts. The tilt that
-   follows the pointer is set from JS (HeroHourglass) on .hourglass-tilt. */
-@keyframes hourglass-turn {
-  from { transform: rotate(-180deg); }
-  to   { transform: rotate(0deg); }
-}
-
-.hourglass-turn {
-  transform-origin: 50% 50%;
-  animation: hourglass-turn 1100ms var(--ease-in-out) 450ms both;
-}
-
-.hourglass-tilt {
-  transition: transform 700ms var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* Keep it still and upright; no turn, no tilt. */
-  .hourglass-turn { animation: none; }
-  .hourglass-tilt { transition: none; transform: none !important; }
-}
-
 /* ── Startup teaser bulb (LitBulb) ──────────────────────────────────────────
    Switched on once when it scrolls into view, like a real incandescent lamp:
    the filament shows dull orange first, stutters as it heats, then goes
@@ -401,7 +378,7 @@ section.section-y:not([class*='bg-']) + section.section-y:not([class*='bg-']),
 
 .animate-sweep { animation: sweep 1100ms cubic-bezier(0.33, 1, 0.68, 1) forwards; }
 
-/* ── Range input in the hero calculator ─────────────────────────────────────
+/* ── Range input (admin photo zoom) ─────────────────────────────────────────
    A 44px touch target round a 6px track; the thumb is the brand ink. */
 .calc-range {
   -webkit-appearance: none;

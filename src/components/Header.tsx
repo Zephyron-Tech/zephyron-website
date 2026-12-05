@@ -56,7 +56,19 @@ export function Header() {
       }`}
     >
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" aria-label={t('home')} className="-my-2 flex shrink-0 items-center py-2">
+        <Link
+          href="/"
+          aria-label={t('home')}
+          className="-my-2 flex shrink-0 items-center py-2"
+          onClick={(e) => {
+            // Already home: the logo takes you back to the top instead of doing nothing.
+            if (pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            setOpen(false);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          }}
+        >
           <Logo height={30} />
         </Link>
 
