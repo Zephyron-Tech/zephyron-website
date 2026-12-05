@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { CONTACT_FROM_KEY } from '@/lib/contact-options';
 import { Button } from './ui/Button';
+import { TERM_CTA_HREF } from './TermCta';
 
 const DISMISS_KEY = 'glossaryCtaDismissed';
 const DISMISS_DAYS = 14;
@@ -13,7 +15,17 @@ const READ_SHARE = 0.4;
 // Desktop only: a small card in the corner once the reader is into the text
 // (or has stayed a while). No overlay, no focus theft. It steps aside whenever
 // another way to act is on screen, and a dismissal holds on every term for two weeks.
-export function TermCtaFloat({ title, text, href }: { title: string; text: string; href: string }) {
+export function TermCtaFloat({
+  slug,
+  topic,
+  title,
+  text,
+}: {
+  slug: string;
+  topic: string;
+  title: string;
+  text: string;
+}) {
   const [dismissed, setDismissed] = useState(true);
   const [ready, setReady] = useState(false);
   const [zoneInView, setZoneInView] = useState(false);
@@ -44,10 +56,22 @@ export function TermCtaFloat({ title, text, href }: { title: string; text: strin
     );
     document.querySelectorAll('[data-cta-zone]').forEach((z) => io.observe(z));
 
+    // Either prompt on the page: remember the term for the contact form.
+    function onClick(e: MouseEvent) {
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cta-term]');
+      if (!el) return;
+      sessionStorage.setItem(
+        CONTACT_FROM_KEY,
+        JSON.stringify({ tema: el.dataset.ctaTopic, pojem: el.dataset.ctaTerm }),
+      );
+    }
+    document.addEventListener('click', onClick, true);
+
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('scroll', onScroll);
       io.disconnect();
+      document.removeEventListener('click', onClick, true);
     };
   }, []);
 
@@ -78,9 +102,11 @@ export function TermCtaFloat({ title, text, href }: { title: string; text: strin
       </button>
       <p className="pr-8 font-medium text-ink">{title}</p>
       <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{text}</p>
-      <Button href={href} arrow track="cta_glossary_float" className="mt-4">
-        Napsat nám
-      </Button>
+      <span data-cta-term={slug} data-cta-topic={topic} className="mt-4 inline-block">
+        <Button href={TERM_CTA_HREF} arrow track="cta_glossary_float">
+          Napsat nám
+        </Button>
+      </span>
     </aside>
   );
 }

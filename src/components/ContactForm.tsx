@@ -7,7 +7,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Link } from '@/navigation';
 import { Button } from './ui/Button';
 import { sendContact } from '@/app/actions/contact';
-import { COMPANY_SIZES, TOPICS, type Topic } from '@/lib/contact-options';
+import { COMPANY_SIZES, CONTACT_FROM_KEY, TOPICS, type Topic } from '@/lib/contact-options';
 import { processes, savedHours } from '@/content/calculator';
 import { getTerm } from '@/content/glossary';
 
@@ -41,7 +41,15 @@ export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: 
   // start the message with the estimate. Read after mount, so the page stays static.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    // Coming from a glossary prompt (/kontakt?tema=system&pojem=crm).
+    // Coming from a glossary prompt: the term waits in sessionStorage (read
+    // once); ?tema=&pojem= in the URL works too.
+    try {
+      const from = JSON.parse(sessionStorage.getItem(CONTACT_FROM_KEY) ?? 'null') as Record<string, string> | null;
+      sessionStorage.removeItem(CONTACT_FROM_KEY);
+      for (const [k, v] of Object.entries(from ?? {})) if (v && !q.has(k)) q.set(k, v);
+    } catch {
+      // Storage blocked or malformed: no prefill.
+    }
     const tema = TOPICS.find((x) => x === q.get('tema'));
     if (tema) setTopic(tema);
     const term = getTerm(q.get('pojem') ?? '');

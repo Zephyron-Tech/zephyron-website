@@ -12,7 +12,7 @@ import { ServiceLinkTile } from '@/components/ServiceLinkTile';
 import { SolutionLinkTile } from '@/components/SolutionLinkTile';
 import { solutions as allSolutions } from '@/content/solutions';
 import { FinalCta } from '@/components/FinalCta';
-import { TermCta, termCtaHref } from '@/components/TermCta';
+import { TermCta } from '@/components/TermCta';
 import { TermCtaFloat } from '@/components/TermCtaFloat';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema, definedTermSchema, webPageSchema } from '@/lib/schema';
@@ -192,7 +192,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
       </section>
 
       <FinalCta />
-      {t.cta && <TermCtaFloat title={t.cta.title} text={t.cta.text} href={termCtaHref(t)} />}
+      {t.cta && <TermCtaFloat slug={t.slug} topic={t.cta.topic} title={t.cta.title} text={t.cta.text} />}
     </>
   );
 }

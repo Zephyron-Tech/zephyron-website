@@ -12,3 +12,6 @@ export const TOPIC_LABELS: Record<Topic, string> = {
   startup: 'Startup Support',
   jine: 'Jiné',
 };
+
+/** sessionStorage key: the glossary term a visitor clicked through from. */
+export const CONTACT_FROM_KEY = 'contactFrom';
