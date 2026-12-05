@@ -12,6 +12,8 @@ import { ServiceLinkTile } from '@/components/ServiceLinkTile';
 import { SolutionLinkTile } from '@/components/SolutionLinkTile';
 import { solutions as allSolutions } from '@/content/solutions';
 import { FinalCta } from '@/components/FinalCta';
+import { TermCta, termCtaHref } from '@/components/TermCta';
+import { TermCtaFloat } from '@/components/TermCtaFloat';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbSchema, definedTermSchema, webPageSchema } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
@@ -83,7 +85,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
 
       <section className="section-y">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
-          <article className="min-w-0">
+          <article data-term-article className="min-w-0">
             <div className="prose-z max-w-[68ch]">
               {t.body.map((p) => (
                 <p key={p}>{p}</p>
@@ -107,6 +109,8 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
                 </Link>
               </div>
             )}
+
+            <TermCta term={t} />
           </article>
 
           {/* What to read next: services, projects and neighbouring terms. */}
@@ -188,6 +192,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
       </section>
 
       <FinalCta />
+      {t.cta && <TermCtaFloat title={t.cta.title} text={t.cta.text} href={termCtaHref(t)} />}
     </>
   );
 }

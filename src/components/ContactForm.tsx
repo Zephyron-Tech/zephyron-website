@@ -9,6 +9,7 @@ import { Button } from './ui/Button';
 import { sendContact } from '@/app/actions/contact';
 import { COMPANY_SIZES, TOPICS, type Topic } from '@/lib/contact-options';
 import { processes, savedHours } from '@/content/calculator';
+import { getTerm } from '@/content/glossary';
 
 // Fields are a tone inside the white card, not boxes drawn with lines; focus
 // lifts them to the card colour with a single accent border.
@@ -40,6 +41,13 @@ export function ContactForm({ defaultTopic = 'automatizace' }: { defaultTopic?: 
   // start the message with the estimate. Read after mount, so the page stays static.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    // Coming from a glossary prompt (/kontakt?tema=system&pojem=crm).
+    const tema = TOPICS.find((x) => x === q.get('tema'));
+    if (tema) setTopic(tema);
+    const term = getTerm(q.get('pojem') ?? '');
+    if (term && messageRef.current && !messageRef.current.value) {
+      messageRef.current.value = `Přicházím ze slovníku (${term.term}). `;
+    }
     const p = processes.find((x) => x.id === q.get('proces'));
     const n = Number(q.get('pocet'));
     if (!p || !Number.isFinite(n) || n < p.min || n > p.max) return;

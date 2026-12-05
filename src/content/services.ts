@@ -738,7 +738,7 @@ export const services: Service[] = [
         a: 'Záleží na rozsahu. Po úvodní konzultaci, která je zdarma, znáte orientační rozpočet a po analýze přesnou cenu první etapy.',
       },
     ],
-    relatedCases: ['gridtime'],
+    relatedCases: [],
     pricing: [],
     updated: REVISED,
     unlisted: true,

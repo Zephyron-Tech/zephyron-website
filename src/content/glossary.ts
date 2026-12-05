@@ -1,3 +1,5 @@
+import type { Topic } from '@/lib/contact-options';
+
 // Slovník pojmů: každý pojem má vlastní stránku /slovnik/[slug].
 // Píšeme pro majitele a vedoucí firem, ne pro programátory: co to je, k čemu
 // je to firmě dobré a na co si dát pozor. Žádná vymyšlená čísla ani klienti.
@@ -14,6 +16,8 @@ export interface Term {
   /** Where it shows up in our work, with a link to the page. */
   example?: { text: string; href: string; label: string };
   related: { services?: string[]; cases?: string[]; terms?: string[] };
+  /** Contact prompt for terms a firm might buy. Omit for purely technical terms. */
+  cta?: { topic: Topic; title: string; text: string };
   /** Last content change, for the sitemap. */
   updated: string;
 }
@@ -39,6 +43,11 @@ export const glossary: Term[] = [
       href: '/sluzby/automatizace-procesu',
       label: 'Automatizace procesů',
     },
+    cta: {
+      topic: 'automatizace',
+      title: 'Potřebujete propojit systémy přes API?',
+      text: 'Zjistíme, co vaše programy umí, a napojíme je, aby se data nepřepisovala ručně. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['automatizace-procesu', 'interni-systemy'],
       terms: ['integrace-systemu', 'webhook', 'fastapi'],
@@ -61,6 +70,11 @@ export const glossary: Term[] = [
       href: '/sluzby/automatizace-procesu',
       label: 'Automatizace procesů',
     },
+    cta: {
+      topic: 'automatizace',
+      title: 'Přepisujete data mezi systémy?',
+      text: 'Propojíme účetnictví, CRM, e-shop nebo sklad tak, aby si údaje předávaly samy. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['automatizace-procesu', 'interni-systemy'],
       terms: ['api', 'webhook', 'crm', 'erp'],
@@ -77,6 +91,11 @@ export const glossary: Term[] = [
       'Výhodou je rychlost a menší zátěž. Navazující krok, jako vystavení faktury nebo zpráva skladníkovi, proběhne hned, ne až při další pravidelné kontrole.',
       'Webhooky je potřeba zabezpečit a počítat s tím, že zpráva občas nedorazí. Proto se k nim přidává ověření odesílatele a záložní kontrola, která zachytí, co by jinak propadlo.',
     ],
+    cta: {
+      topic: 'automatizace',
+      title: 'Chcete, aby systémy reagovaly samy?',
+      text: 'Nastavíme webhooky a automatizace, které spustí další krok bez člověka. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['automatizace-procesu'],
       terms: ['api', 'integrace-systemu'],
@@ -99,6 +118,11 @@ export const glossary: Term[] = [
       text: 'Stavíme napojení CRM na web, e-mail a fakturaci, aby se poptávky a obchody nemusely přepisovat.',
       href: '/sluzby/automatizace-procesu',
       label: 'Automatizace procesů',
+    },
+    cta: {
+      topic: 'system',
+      title: 'Řešíte CRM?',
+      text: 'Poradíme, jestli vám stačí hotové, nebo se vyplatí vlastní, a napojíme ho na účetnictví a e-mail. Úvodní konzultace je zdarma.',
     },
     related: {
       services: ['crm-na-miru', 'automatizace-procesu', 'interni-systemy', 'weby-a-aplikace', 'automatizace-procesu-plzen'],
@@ -123,6 +147,11 @@ export const glossary: Term[] = [
       href: '/sluzby/interni-systemy',
       label: 'Interní systémy a aplikace',
     },
+    cta: {
+      topic: 'system',
+      title: 'Zvažujete ERP?',
+      text: 'Řekneme vám, jestli potřebujete velké ERP, nebo vám stačí menší systém na míru propojený s tím, co už máte. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['interni-systemy', 'automatizace-procesu', 'software-na-zakazku-plzen'],
       terms: ['interni-system', 'crm', 'integrace-systemu'],
@@ -145,6 +174,11 @@ export const glossary: Term[] = [
       href: '/sluzby/interni-systemy',
       label: 'Interní systémy a aplikace',
     },
+    cta: {
+      topic: 'system',
+      title: 'Přerostli jste tabulky?',
+      text: 'Postavíme interní systém podle toho, jak vaše firma opravdu pracuje, a dodáme ho po etapách. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['interni-systemy'],
       cases: ['clearway'],
@@ -163,6 +197,11 @@ export const glossary: Term[] = [
       'Firmě portál ušetří telefonáty a e-maily typu „v jakém stavu je moje objednávka?“. Zákazník informaci najde sám a kdykoliv.',
       'Portál bývá napojený na interní systém, takže ukazuje stejná data, se kterými pracují vaši lidé. Nic se nepřepisuje a zákazník vidí vždy aktuální stav.',
     ],
+    cta: {
+      topic: 'system',
+      title: 'Chcete klientský portál?',
+      text: 'Navrhneme portál, kde zákazník sám uvidí stav objednávky, dokumenty a faktury. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['interni-systemy', 'weby-a-aplikace'],
       terms: ['interni-system', 'webova-aplikace'],
@@ -180,6 +219,11 @@ export const glossary: Term[] = [
       'Na rozdíl od firemní prezentace má webová aplikace uživatele, oprávnění, databázi a často napojení na další systémy. Právě proto se z ní dá postavit interní systém nebo klientský portál.',
       'Když je potřeba práce v terénu bez signálu nebo přístup k funkcím telefonu, doplňuje se webová aplikace o nativní mobilní aplikaci.',
     ],
+    cta: {
+      topic: 'web',
+      title: 'Plánujete webovou aplikaci?',
+      text: 'Pomůžeme s návrhem, vývojem i provozem, od první verze po další rozvoj. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['weby-a-aplikace', 'interni-systemy'],
       cases: ['testamentist'],
@@ -202,6 +246,11 @@ export const glossary: Term[] = [
       text: 'V projektu ClearWay mobilní aplikace sbírá data ze senzorů na vozidle a odesílá je ke zpracování.',
       href: '/reference/clearway',
       label: 'ClearWay',
+    },
+    cta: {
+      topic: 'web',
+      title: 'Potřebujete mobilní aplikaci?',
+      text: 'Poradíme, jestli stačí webová aplikace, nebo se vyplatí nativní pro iOS a Android. Úvodní konzultace je zdarma.',
     },
     related: {
       services: ['interni-systemy', 'weby-a-aplikace'],
@@ -227,6 +276,11 @@ export const glossary: Term[] = [
       href: '/startup-support',
       label: 'Startup Support',
     },
+    cta: {
+      topic: 'startup',
+      title: 'Stavíte MVP?',
+      text: 'Pomůžeme vybrat, co do první verze patří, a postavíme ji tak, aby šla dál rozvíjet. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['weby-a-aplikace', 'interni-systemy'],
       cases: ['testamentist', 'inkluem'],
@@ -248,6 +302,11 @@ export const glossary: Term[] = [
       text: 'Autoškola Falář si texty a ceny kurzů upravuje sama přes CMS.',
       href: '/reference/autoskola-falar',
       label: 'Autoškola Falář',
+    },
+    cta: {
+      topic: 'web',
+      title: 'Chcete web, který si upravíte sami?',
+      text: 'Postavíme web s redakčním systémem, ve kterém obsah změníte bez programátora. Úvodní konzultace je zdarma.',
     },
     related: {
       services: ['weby-a-aplikace'],
@@ -273,6 +332,11 @@ export const glossary: Term[] = [
       href: '/sluzby/weby-a-aplikace',
       label: 'Weby a webové aplikace',
     },
+    cta: {
+      topic: 'web',
+      title: 'Nevidí vás Google?',
+      text: 'Projdeme technický stav webu a opravíme, co brání indexaci a rychlosti. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['weby-a-aplikace'],
       terms: ['nextjs', 'cms'],
@@ -294,6 +358,11 @@ export const glossary: Term[] = [
       text: 'V ClearWay vede pipeline data ze senzorů na vozidle až na mapu stavu silnic, bez ručního zásahu.',
       href: '/reference/clearway',
       label: 'ClearWay',
+    },
+    cta: {
+      topic: 'automatizace',
+      title: 'Skládáte data z více zdrojů ručně?',
+      text: 'Postavíme pipeline, která data sama stáhne, vyčistí a pošle tam, kde je potřebujete. Úvodní konzultace je zdarma.',
     },
     related: {
       services: ['automatizace-procesu'],
@@ -318,6 +387,11 @@ export const glossary: Term[] = [
       href: '/reference/gridtime',
       label: 'GridTime',
     },
+    cta: {
+      topic: 'automatizace',
+      title: 'Potřebujete sbírat data automaticky?',
+      text: 'Nastavíme sběr dat z webů, senzorů nebo systémů a jejich spolehlivé ukládání. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['automatizace-procesu'],
       cases: ['gridtime'],
@@ -336,6 +410,11 @@ export const glossary: Term[] = [
       'Vytěžené údaje se pak samy zapíšou do účetnictví nebo interního systému. Odpadá opisování, které je pomalé a plné překlepů.',
       'Výsledek by měl vždy zkontrolovat člověk, alespoň u nejistých případů. Dobře nastavené vytěžování samo upozorní, kde si není jisté.',
     ],
+    cta: {
+      topic: 'automatizace',
+      title: 'Opisujete faktury a objednávky?',
+      text: 'Nastavíme automatické čtení dokumentů z e-mailu a zápis do vašeho systému. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['automatizace-procesu'],
       terms: ['umela-inteligence', 'integrace-systemu'],
@@ -357,6 +436,11 @@ export const glossary: Term[] = [
       text: 'Testamentist je AI trenažér, ve kterém si krizoví intervenienti zkoušejí náročné rozhovory.',
       href: '/reference',
       label: 'Reference',
+    },
+    cta: {
+      topic: 'automatizace',
+      title: 'Přemýšlíte o AI ve firmě?',
+      text: 'Najdeme místa, kde AI opravdu ušetří čas, a řekneme upřímně, kde ne. Úvodní konzultace je zdarma.',
     },
     related: {
       services: ['automatizace-procesu'],
@@ -380,6 +464,11 @@ export const glossary: Term[] = [
       text: 'ClearWay ukazuje správci stav povrchu silnic jako barevnou mapu úseků.',
       href: '/reference/clearway',
       label: 'ClearWay',
+    },
+    cta: {
+      topic: 'system',
+      title: 'Pracujete s mapami a daty z terénu?',
+      text: 'Stavíme mapové aplikace a zpracování prostorových dat na míru. Úvodní konzultace je zdarma.',
     },
     related: {
       services: ['interni-systemy'],
@@ -499,6 +588,11 @@ export const glossary: Term[] = [
       'Pro weby používáme platformy jako Vercel, které stránky doručují z míst blízko návštěvníka, samy obnovují certifikáty a každou verzi si pamatují, takže se dá vrátit zpět.',
       'U firemních systémů je důležité vědět, kde data leží, kdo k nim má přístup a jak se zálohují. To by mělo být sepsané a ne jen v hlavě jednoho člověka.',
     ],
+    cta: {
+      topic: 'support',
+      title: 'Řešíte hosting nebo cloud?',
+      text: 'Poradíme s výběrem, převezmeme správu serverů a pohlídáme výpadky. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['weby-a-aplikace', 'it-podpora'],
       terms: ['nextjs', 'zalohovani', 'dns'],
@@ -516,6 +610,11 @@ export const glossary: Term[] = [
       'Chyba v DNS umí shodit web i e-mail najednou. Špatně nastavené záznamy pro poštu zase způsobují, že vaše e-maily končí ve spamu nebo že se za vás někdo může vydávat.',
       'Je dobré vědět, kde je doména registrovaná, kdo k ní má přístup a kdy se platí prodloužení. Zapomenutá platba za doménu je překvapivě častá příčina výpadků.',
     ],
+    cta: {
+      topic: 'support',
+      title: 'Máte nepořádek v doménách a DNS?',
+      text: 'Zmapujeme, co kde běží, a nastavíme domény a e-maily tak, aby fungovaly spolehlivě. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['it-podpora', 'weby-a-aplikace'],
       terms: ['hosting', 'microsoft-365-google-workspace'],
@@ -537,6 +636,11 @@ export const glossary: Term[] = [
       text: 'Nastavení, uživatelé, sdílené disky a přechod e-mailů patří do naší IT podpory.',
       href: '/sluzby/it-podpora',
       label: 'IT podpora a správa',
+    },
+    cta: {
+      topic: 'support',
+      title: 'Potřebujete spravovat Microsoft 365 nebo Google Workspace?',
+      text: 'Převezmeme účty, licence, sdílené disky i zabezpečení. Úvodní konzultace je zdarma.',
     },
     related: {
       services: ['it-podpora', 'automatizace-procesu'],
@@ -560,6 +664,11 @@ export const glossary: Term[] = [
       href: '/sluzby/it-podpora',
       label: 'IT podpora a správa',
     },
+    cta: {
+      topic: 'support',
+      title: 'Víte, jestli jdou vaše zálohy obnovit?',
+      text: 'Nastavíme zálohy a obnovu vyzkoušíme, abyste věděli, že fungují. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['it-podpora'],
       terms: ['dvoufazove-overeni', 'hosting', 'microsoft-365-google-workspace'],
@@ -577,6 +686,11 @@ export const glossary: Term[] = [
       'Útočník, který zná heslo, se bez druhého kroku do účtu nedostane. Proto je 2FA na firemním e-mailu a v cloudových službách jedna z nejúčinnějších a nejlevnějších ochran vůbec.',
       'Zapnout ho je potřeba všem, nejen vedení. A je dobré mít připravený postup pro případ, že někdo telefon ztratí.',
     ],
+    cta: {
+      topic: 'support',
+      title: 'Chcete zabezpečit firemní účty?',
+      text: 'Zavedeme dvoufázové ověření a správu hesel tak, aby lidi zbytečně nezdržovaly. Úvodní konzultace je zdarma.',
+    },
     related: {
       services: ['it-podpora'],
       terms: ['microsoft-365-google-workspace', 'zalohovani'],
