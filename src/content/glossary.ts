@@ -181,7 +181,7 @@ export const glossary: Term[] = [
     },
     related: {
       services: ['interni-systemy'],
-      cases: ['clearway'],
+      cases: ['salty-road-meet', 'clearway'],
       terms: ['erp', 'webova-aplikace', 'klientsky-portal'],
     },
     updated: UPDATED,
@@ -355,7 +355,7 @@ export const glossary: Term[] = [
       'Pipeline se hodí všude, kde se pravidelně zpracovává větší množství dat: měření ze senzorů, exporty z několika systémů nebo rozpisy z mnoha webů.',
     ],
     example: {
-      text: 'V ClearWay vede pipeline data ze senzorů na vozidle až na mapu stavu silnic, bez ručního zásahu.',
+      text: 'V ClearWay vede pipeline data ze senzorů na vozidle až na mapu průjezdnosti ulic, bez ručního zásahu.',
       href: '/reference/clearway',
       label: 'ClearWay',
     },
@@ -461,7 +461,7 @@ export const glossary: Term[] = [
       'Webová GIS aplikace běží v prohlížeči a mapové podklady i data si načítá ze serveru. Pro velké objemy dat se mapa skládá z dlaždic, aby zůstala rychlá.',
     ],
     example: {
-      text: 'ClearWay ukazuje správci stav povrchu silnic jako barevnou mapu úseků.',
+      text: 'ClearWay ukazuje na barevné mapě, kterými ulicemi projede vozidlo dané šířky.',
       href: '/reference/clearway',
       label: 'ClearWay',
     },

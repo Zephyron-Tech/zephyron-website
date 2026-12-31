@@ -27,7 +27,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const c = getCaseStudy((await params).slug);
   if (!c?.detail) return {};
-  // "ClearWay: Analýza stavu silniční infrastruktury" runs long; the tab keeps the
+  // "Bělehrad 76: E-shop s limitovanou edicí slivovice" runs long; the tab keeps the
   // name and the kicker only while they fit.
   const full = `${c.name}: ${c.kicker}`;
   return pageMetadata({

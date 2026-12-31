@@ -3,7 +3,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { Button } from '../ui/Button';
 import { CaseCards } from '../CaseCards';
 
-const homeSlugs = ['clearway', 'autoskola-falar', 'gridtime'];
+const homeSlugs = ['salty-road-meet', 'belehrad-76', 'autoskola-falar'];
 
 export function CaseStudies() {
   const items = homeSlugs.map((s) => caseStudies.find((c) => c.slug === s)!);
@@ -13,7 +13,7 @@ export function CaseStudies() {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeader
             title="Co už běží"
-            lead="Od městské GIS platformy po web autoškoly. Celé od návrhu po provoz."
+            lead="Od systému pro pořadatele akce přes e-shop po web autoškoly. Celé od návrhu po provoz."
           />
           <Button href="/reference" variant="secondary" arrow className="hidden shrink-0 md:inline-flex">
             Všechny reference

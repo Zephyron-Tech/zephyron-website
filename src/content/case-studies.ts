@@ -44,13 +44,13 @@ export const caseStudies: CaseStudy[] = [
     slug: 'clearway',
     name: 'ClearWay',
     client: 'Vlastní projekt ve spolupráci s městem Plzeň a SIT Port',
-    kicker: 'Analýza stavu silniční infrastruktury',
+    kicker: 'Mapa průjezdnosti ulic pro IZS',
     category: 'Vlastní produkt',
     status: 'Ve vývoji',
     summary:
-      'Data ze senzorů na vozidle se automaticky zpracují a zobrazí na mapě jako stav povrchu jednotlivých úseků silnic. Vyvíjíme ve spolupráci s městem Plzeň, SIT Port a Západočeskou univerzitou.',
+      'Data ze senzorů na vozidle se automaticky zpracují a ukážou na mapě, kudy projede vozidlo dané šířky. Má pomáhat záchranným složkám. Vyvíjíme ve spolupráci s městem Plzeň, SIT Port a Západočeskou univerzitou.',
     metaDescription:
-      'Data ze senzorů na vozidle se samy zpracují a ukážou na mapě stav povrchu silnic. Vlastní GIS projekt ve spolupráci s městem Plzeň, SIT Port a ZČU.',
+      'Data ze senzorů na vozidle se samy zpracují a ukážou, kterými ulicemi projedou vozidla IZS. Vlastní GIS projekt ve spolupráci s městem Plzeň, SIT Port a ZČU.',
     partners: [
       { name: 'Město Plzeň', logo: '/logos/plzen.svg' },
       { name: 'SIT Port', logo: '/logos/sitport.svg' },
@@ -60,12 +60,12 @@ export const caseStudies: CaseStudy[] = [
     tags: ['GIS', 'Datová pipeline', 'Mobilní aplikace', 'Hardware'],
     detail: {
       problem: [
-        'Stav povrchu silnic se ve městech obvykle zjišťuje ručně: pochůzkami, fotkami a tabulkami. Je to pomalé, drahé a data rychle zastarávají.',
-        'Spolu s městem Plzeň, SIT Port a Západočeskou univerzitou hledáme způsob, jak mít průběžný a objektivní přehled o stavu komunikací. Aby se opravy daly plánovat podle dat, a ne podle stížností.',
+        'Hasiči a záchranáři potřebují vědět, jestli jejich vozidlo ulicí projede. Skutečná průjezdná šířka se ale mění, třeba podle zaparkovaných aut.',
+        'Spolu s městem Plzeň, SIT Port a Západočeskou univerzitou hledáme způsob, jak mít průběžný a objektivní přehled o průjezdnosti ulic pro vozidla IZS. Začínáme šířkou, další rozměry mají následovat.',
       ],
       solution: [
         'Navrhli jsme celý řetězec od hardwaru po mapu. Senzory na vozidle zaznamenávají průběh jízdy, mobilní aplikace data sbírá a odesílá.',
-        'Na serveru se záznamy spárují se silniční sítí z OpenStreetMap, vyčistí a vyhodnotí. Správce pak ve webové GIS aplikaci vidí barevnou mapu úseků podle stavu.',
+        'Na serveru se záznamy spárují se silniční sítí z OpenStreetMap, vyčistí a vyhodnotí. Ve webové GIS aplikaci pak stačí zadat šířku vozidla a mapa barevně ukáže, kudy projede.',
         'Celý tok běží bez ručního zásahu. Řidič jen jezdí.',
       ],
       result: [
@@ -108,6 +108,72 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
+    slug: 'salty-road-meet',
+    name: 'Salty Road Meet',
+    client: 'Salty Road Meet, Prachatice',
+    kicker: 'Web a systém pro pořádání autosrazu',
+    category: 'Pro klienta',
+    status: 'V provozu',
+    url: 'https://www.saltyroad.cz/',
+    summary:
+      'Online registrace vozů, schvalování, odbavení při příjezdu i e-shop s merchem. Pořadatelé řídí celý sraz z jedné administrace.',
+    image: '/screenshots/saltyroad.webp',
+    tags: ['Interní systém', 'E-shop', 'Web'],
+    facts: [
+      { value: '90+', label: 'vystavených vozů na prvním ročníku' },
+      { value: '24', label: 'partnerů akce' },
+    ],
+    detail: {
+      problem: [
+        'Na začátku byl jen nápad uspořádat v Prachaticích sraz upravených aut. Pořadatelé potřebovali místo, kde se vystavovatelé i návštěvníci dozví všechno podstatné.',
+        'Hlavně ale potřebovali zvládnout přihlášky: vybrat vozy podle fotek, dát vystavovatelům vědět a v den akce je rychle odbavit.',
+      ],
+      solution: [
+        'Vystavovatel vyplní registraci na webu, přidá údaje o voze, fotky a Instagram. Pořadatel ji v administraci schválí nebo zamítne a systém pošle e-mail i s QR kódem k platbě.',
+        'Při příjezdu posádka na bráně odbavuje vystavovatele na vlastní obrazovce chráněné PINem.',
+        'V administraci pořadatelé spravují také ročníky, galerii, šablony automatických e-mailů, zprávy z formuláře, e-shop s merchem, objednávky a slevové kupony.',
+      ],
+      result: [
+        'První ročník proběhl 25. července 2026 na Velkém náměstí v Prachaticích. Na stejném systému se připravuje druhý. Akci jsme podpořili jako sponzor.',
+      ],
+      pipeline: [
+        { title: 'Registrace', sub: 'Údaje o voze a fotky' },
+        { title: 'Schválení', sub: 'Administrace pořadatelů' },
+        { title: 'E-mail a platba', sub: 'Automaticky, s QR kódem' },
+        { title: 'Odbavení', sub: 'Na místě při příjezdu' },
+      ],
+      stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Vercel'],
+      services: ['interni-systemy', 'weby-a-aplikace'],
+    },
+  },
+  {
+    slug: 'belehrad-76',
+    name: 'Bělehrad 76',
+    client: 'PAM Services, s.r.o.',
+    kicker: 'E-shop s limitovanou edicí slivovice',
+    category: 'Pro klienta',
+    status: 'V provozu',
+    url: 'https://belehrad76.cz/',
+    summary:
+      'E-shop se sběratelskou edicí k 50. výročí vítězství na mistrovství Evropy 1976. Od příběhu na úvodní stránce po platbu, dopravu a správu objednávek.',
+    image: '/screenshots/belehrad76.webp',
+    tags: ['E-shop', 'Platební brána', 'Zásilkovna'],
+    facts: [{ value: '100', label: 'prodaných sběratelských boxů za 24 dní' }],
+    detail: {
+      problem: [
+        'K výročí fotbalového triumfu z Bělehradu vznikla limitovaná edice 152 číslovaných boxů slivovice. Klient neměl web ani e-shop, přes který by ji prodal.',
+        'Prodej alkoholu má navíc vlastní pravidla: ověření věku při nákupu i při předání zásilky. A z omezené edice se nesmí prodat víc kusů, než kolik jich existuje.',
+      ],
+      solution: [
+        'Postavili jsme úvodní stránku s příběhem edice a e-shop na míru, který jsme s klientem průběžně ladili. Zákazník koupí celý box, nebo lahev jednoho hráče.',
+        'Platí se online přes GoPay. Dopravu e-shop spočítá podle obsahu košíku a jednotlivé lahve posílá Zásilkovnou na výdejní místa, která ověří věk.',
+        'Box se zákazníkovi rezervuje už při objednávce a po nezaplacení se vrátí do prodeje. Objednávky, štítky pro Zásilkovnu a exporty pro účetní řeší klient v administraci.',
+      ],
+      stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'GoPay', 'Zásilkovna'],
+      services: ['weby-a-aplikace', 'integrace-erp-crm-ucetnictvi'],
+    },
+  },
+  {
     slug: 'autoskola-falar',
     name: 'Autoškola Falář',
     client: 'Autoškola Falář, Vimperk',
@@ -144,8 +210,10 @@ export const caseStudies: CaseStudy[] = [
       'Web pro místní i zahraniční studenty s aktualitami, galerií a partnery. Spravuje ho tým, který se každý rok mění.',
     image: '/screenshots/esnuwb.webp',
     tags: ['Web', 'CMS'],
+    facts: [{ value: 'Desítky', label: 'úprav obsahu zvládl tým sám, bez programátora' }],
     detail: {
       problem: [
+        'Původní web byl zastaralý a jeho autor nedostupný, takže ho neměl kdo upravit.',
         'Studentský spolek, jehož členové se každý rok střídají, potřeboval web, který zvládne spravovat kdokoliv z týmu.',
         'Web musí obsloužit dvě skupiny: místní studenty, kteří chtějí pomáhat, a zahraniční studenty, kteří do Plzně přijíždějí.',
       ],

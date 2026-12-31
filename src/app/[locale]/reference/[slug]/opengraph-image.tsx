@@ -11,6 +11,8 @@ const SHOTS: Record<string, string> = {
   gridtime: 'gridtime',
   'autoskola-falar': 'autoskola',
   'esn-uwb': 'esnuwb',
+  'salty-road-meet': 'saltyroad',
+  'belehrad-76': 'belehrad76',
 };
 
 export async function generateImageMetadata({ params }: { params: Params | Promise<Params> }) {

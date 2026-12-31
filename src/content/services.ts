@@ -234,7 +234,7 @@ export const services: Service[] = [
         a: 'Záleží na rozsahu. Po úvodní konzultaci znáte orientační rozpočet, po analýze přesnou cenu první etapy.',
       },
     ],
-    relatedCases: ['clearway'],
+    relatedCases: ['salty-road-meet', 'clearway'],
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
     localSlug: 'software-na-zakazku-plzen',
@@ -387,7 +387,7 @@ export const services: Service[] = [
         a: 'Ano. Obsah spravujete přes CMS. Programátora potřebujete jen na nové funkce.',
       },
     ],
-    relatedCases: ['autoskola-falar', 'esn-uwb', 'gridtime'],
+    relatedCases: ['belehrad-76', 'salty-road-meet', 'autoskola-falar', 'esn-uwb'],
     pricing: [], // TODO(Jan): orientační ceny
     updated: UPDATED,
   },
@@ -478,7 +478,7 @@ export const services: Service[] = [
       title: 'Kdo vám v Plzni vyvine software na zakázku?',
       body: [
         'Zephyron Tech je softwarové studio z Plzně (Čermákova 2587/60). Vyvíjíme software na zakázku: interní systémy pro evidenci zakázek, plánování kapacit, sklad nebo servis, klientské portály a webové aplikace. Postavíme ho podle toho, jak vaše firma opravdu pracuje, a napojíme na účetnictví, e-shop nebo banku.',
-        'V Plzni pracujeme i na projektech pro veřejnou správu a výzkum, například na analýze stavu silnic ClearWay pro město Plzeň, SIT Port a Západočeskou univerzitu. Pro firmy z celé České republiky dodáváme po etapách a cenu každé etapy znáte předem.',
+        'V Plzni pracujeme i na projektech pro veřejnou správu a výzkum, například na mapě průjezdnosti ulic ClearWay ve spolupráci s městem Plzeň, SIT Port a Západočeskou univerzitou. Pro firmy z celé České republiky dodáváme po etapách a cenu každé etapy znáte předem.',
       ],
     },
     pains: [
@@ -524,7 +524,7 @@ export const services: Service[] = [
         a: 'Záleží na rozsahu. Po úvodní konzultaci, která je zdarma, znáte orientační rozpočet, po analýze přesnou cenu první etapy.',
       },
     ],
-    relatedCases: ['clearway'],
+    relatedCases: ['salty-road-meet', 'clearway'],
     pricing: [],
     updated: REVISED,
     unlisted: true,
@@ -605,7 +605,7 @@ export const services: Service[] = [
         a: 'Každý přenos se zapisuje a hlídá. Když něco selže, přijde upozornění nám i vám a data se po opravě dopraví znovu, nic se neztratí potichu.',
       },
     ],
-    relatedCases: [],
+    relatedCases: ['belehrad-76'],
     inHouse: IN_HOUSE_INVOICES,
     leadPerson: 'jan-rychlik',
     pricing: [],

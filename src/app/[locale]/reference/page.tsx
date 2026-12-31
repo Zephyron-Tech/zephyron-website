@@ -12,7 +12,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Reference a případové studie',
   description:
-    'Projekty Zephyron Tech: GIS platforma pro správu silnic, weby pro klienty, vlastní produkty a startupy, se kterými stavíme jako technický partner.',
+    'Projekty Zephyron Tech: systém pro pořadatele akcí, e-shop, weby pro klienty, vlastní produkty a startupy, se kterými stavíme jako technický partner.',
   path: '/reference',
 });
 
@@ -33,20 +33,20 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
       />
       <section className="section-y">
         <div className="container-page">
+          <SectionHeader title="Pro klienty" lead="Systémy, e-shopy a weby, které jsme dodali a které běží." />
+          <div className="mt-12">
+            <CaseCards items={clientWork} showMeta={false} />
+          </div>
+        </div>
+      </section>
+      <section className="section-y">
+        <div className="container-page">
           <SectionHeader
             title="Vlastní projekty"
             lead="Systémy, které vyvíjíme sami nebo ve spolupráci s partnery z veřejné správy a výzkumu."
           />
           <div className="mt-12">
             <CaseCards items={ownWork} featuredFirst showMeta={false} />
-          </div>
-        </div>
-      </section>
-      <section className="section-y">
-        <div className="container-page">
-          <SectionHeader title="Pro klienty" lead="Weby a aplikace, které jsme dodali a které běží." />
-          <div className="mt-12">
-            <CaseCards items={clientWork} showMeta={false} />
           </div>
         </div>
       </section>
