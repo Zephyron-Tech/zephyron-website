@@ -299,9 +299,9 @@ export const glossary: Term[] = [
       'U CMS je důležité, aby odpovídalo tomu, co budete upravovat. Méně polí a jasné názvy jsou lepší než univerzální editor, ve kterém se dá omylem rozbít celá stránka.',
     ],
     example: {
-      text: 'Autoškola Falář si texty a ceny kurzů upravuje sama přes CMS.',
-      href: '/reference/autoskola-falar',
-      label: 'Autoškola Falář',
+      text: 'Členové ESN UWB Pilsen si obsah webu upravují sami přes CMS, i když se tým každý rok mění.',
+      href: '/reference/esn-uwb',
+      label: 'ESN UWB Pilsen',
     },
     cta: {
       topic: 'web',
@@ -310,7 +310,7 @@ export const glossary: Term[] = [
     },
     related: {
       services: ['weby-a-aplikace'],
-      cases: ['autoskola-falar', 'esn-uwb'],
+      cases: ['esn-uwb'],
       terms: ['nextjs', 'technicke-seo'],
     },
     updated: UPDATED,
