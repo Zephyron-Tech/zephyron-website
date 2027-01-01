@@ -456,26 +456,69 @@ export const caseStudies: CaseStudy[] = [
     slug: 'esn-uwb',
     name: 'ESN UWB Pilsen',
     client: 'Erasmus Student Network UWB Pilsen',
-    kicker: 'Web studentské organizace',
+    kicker: 'Web, který si spolek spravuje sám',
     category: 'Pro klienta',
     status: 'V provozu',
     url: 'https://www.esnuwbpilsen.cz/',
     partners: [{ name: 'Západočeská univerzita v Plzni', logo: '/logos/zcu.svg', height: 52 }],
     summary:
-      'Web pro místní i zahraniční studenty s aktualitami, galerií a partnery. Spravuje ho tým, který se každý rok mění.',
-    image: '/screenshots/esnuwb.webp',
+      'Web studentského spolku pro místní i zahraniční studenty. Články, fotky, partnery i nové vedení si členové mění sami, bez programátora.',
+    image: '/screenshots/esn-uwb/uvod.webp',
+    cover: {
+      src: '/screenshots/esn-uwb/uvod.webp',
+      alt: 'Úvodní stránka ESN UWB Pilsen s tlačítky pro místní a zahraniční studenty',
+      phone: '/screenshots/esn-uwb/uvod-mobil.webp',
+    },
     tags: ['Web', 'CMS'],
     detail: {
       problem: [
-        'Původní web byl zastaralý a jeho autor nedostupný, takže ho neměl kdo upravit.',
-        'Studentský spolek, jehož členové se každý rok střídají, potřeboval web, který zvládne spravovat kdokoliv z týmu.',
-        'Web musí obsloužit dvě skupiny: místní studenty, kteří chtějí pomáhat, a zahraniční studenty, kteří do Plzně přijíždějí.',
+        'Původní web byl zastaralý a jeho autor nedostupný, takže ho neměl kdo upravit. Spolek přitom každý rok mění členy i vedení a potřebuje web, který převezme kdokoliv z týmu.',
       ],
       solution: [
-        'Anglický web se samostatnými cestami pro místní a zahraniční studenty, s aktualitami, galerií a partnery.',
-        'Obsah upravují členové spolku přes CMS bez znalosti programování.',
+        'Nový web v angličtině s administrací, do které se členové spolku přihlásí a obsah upraví sami. Spolek jsme podpořili zvýhodněnou cenou.',
       ],
-      result: ['Desítky úprav obsahu zvládl tým sám, bez programátora.'],
+      chapters: [
+        {
+          title: 'Vedení se vyměnilo, web upravili sami',
+          text: [
+            'Článek se píše podobně jako v textovém editoru: nadpis, text, fotka a uložit. Stejně se mění členové vedení, partneři, galerie i průvodce ke stažení.',
+            'Když v červenci 2026 nastoupilo nové vedení, spolek si ho na webu vyměnil bez nás.',
+          ],
+          layout: 'side',
+          screens: [
+            {
+              src: '/screenshots/esn-uwb/administrace.webp',
+              alt: 'Úprava článku v administraci: text, datum, stav a tlačítko pro uložení',
+              width: 1800,
+              height: 1159,
+              mobile: { src: '/screenshots/esn-uwb/administrace-mobil.webp', width: 780, height: 1280 },
+            },
+          ],
+        },
+        {
+          title: 'Každý student najde svou cestu',
+          text: [
+            'Na webu se potkávají dvě skupiny. Místní studenti chtějí pomáhat zahraničním, ti zase potřebují poradit, než do Plzně přijedou.',
+            'Rozcestník je proto hned na úvodu. Jedni se dozvědí, jak se stát buddym, druzí si stáhnou průvodce Plzní.',
+          ],
+          layout: 'phones',
+          screens: [
+            {
+              src: '/screenshots/esn-uwb/mistni-mobil.webp',
+              alt: 'Stránka pro místní studenty na telefonu: kdo je buddy a co dělá',
+              width: 900,
+              height: 1948,
+            },
+            {
+              src: '/screenshots/esn-uwb/zahranicni-mobil.webp',
+              alt: 'Stránka pro zahraniční studenty na telefonu s průvodcem Plzní ke stažení',
+              width: 900,
+              height: 1948,
+            },
+          ],
+        },
+      ],
+      result: ['Od dubna do října 2026 udělal spolek v administraci 80 změn. Programátora k tomu nepotřeboval.'],
       stack: ['Next.js', 'TypeScript', 'CMS', 'Vercel'],
       services: ['weby-a-aplikace'],
     },

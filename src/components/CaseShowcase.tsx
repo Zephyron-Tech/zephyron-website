@@ -58,7 +58,8 @@ export function CaseChapters({ chapters, note }: { chapters: CaseChapter[]; note
   return (
     <div className="container-page space-y-20 md:space-y-28">
       {chapters.map((c, i) => (
-        <section key={c.title}>
+        // A chapter without its own panel needs room when it follows the text blocks.
+        <section key={c.title} className={i === 0 && c.layout === 'side' ? 'pt-8 md:pt-12' : ''}>
           {c.layout === 'phones' ? (
             <PhonesChapter chapter={c} />
           ) : c.layout === 'side' ? (
