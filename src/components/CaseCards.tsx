@@ -36,6 +36,7 @@ function CaseCard({ item, wide, eager }: { item: CaseStudy; wide: boolean; eager
             alt={`${item.name}: ukázka`}
             fill
             loading={eager ? 'eager' : 'lazy'}
+            quality={92}
             sizes={wide ? '(min-width: 768px) 700px, 100vw' : '(min-width: 768px) 560px, 100vw'}
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
           />

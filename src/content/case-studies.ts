@@ -176,7 +176,8 @@ export const caseStudies: CaseStudy[] = [
       'Rozpisy závodů z mnoha zdrojů v jednom kalendáři, automaticky přepočtené do vašeho časového pásma.',
     metaDescription:
       'GridTime sbírá rozpisy závodů různých motoristických sérií ze scraperů a API do jednoho kalendáře v časovém pásmu uživatele. Vlastní produkt Zephyron Tech.',
-    image: '/screenshots/gridtime.webp',
+    image: '/screenshots/gridtime-nahled.webp',
+    cover: { src: '/screenshots/gridtime.webp', alt: 'Kalendář závodů v GridTime s odpočtem do další Grand Prix' },
     tags: ['Sběr dat', 'Web', 'Mobilní aplikace'],
     detail: {
       problem: [
@@ -202,7 +203,7 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://www.saltyroad.cz/',
     summary:
       'Online registrace vozů, schvalování, odbavení při příjezdu i e-shop s merchem. Pořadatelé řídí celý sraz z jedné administrace.',
-    image: '/screenshots/salty-road/uvod.webp',
+    image: '/screenshots/salty-road/karta.webp',
     cover: {
       src: '/screenshots/salty-road/uvod.webp',
       alt: 'Úvodní stránka Salty Road Meet s datem a místem druhého ročníku',
@@ -316,7 +317,7 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://belehrad76.cz/',
     summary:
       'E-shop se sběratelskou edicí k 50. výročí vítězství na mistrovství Evropy 1976. Od příběhu na úvodní stránce po platbu, dopravu a správu objednávek.',
-    image: '/screenshots/belehrad-76/uvod.webp',
+    image: '/screenshots/belehrad-76/karta.webp',
     cover: {
       src: '/screenshots/belehrad-76/uvod.webp',
       alt: 'Úvodní stránka edice Mistři Evropy, Bělehrad 1976 s boxem třinácti lahví',
@@ -448,7 +449,7 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://www.autoskola-falar.cz/',
     summary:
       'První web autoškoly z Vimperka. Zájemce na jedné stránce zjistí cenu i průběh kurzu a stáhne si přihlášku. O provoz a úpravy se staráme dál.',
-    image: '/screenshots/autoskola-falar/uvod.webp',
+    image: '/screenshots/autoskola-falar/karta.webp',
     cover: {
       src: '/screenshots/autoskola-falar/uvod.webp',
       alt: 'Úvodní stránka webu Autoškola Falář s tlačítky Začít kurz a Více informací',
@@ -514,7 +515,7 @@ export const caseStudies: CaseStudy[] = [
     partners: [{ name: 'Západočeská univerzita v Plzni', logo: '/logos/zcu.svg', height: 52 }],
     summary:
       'Web studentského spolku pro místní i zahraniční studenty. Články, fotky, partnery i nové vedení si členové mění sami, bez programátora.',
-    image: '/screenshots/esn-uwb/uvod.webp',
+    image: '/screenshots/esn-uwb/karta.webp',
     cover: {
       src: '/screenshots/esn-uwb/uvod.webp',
       alt: 'Úvodní stránka ESN UWB Pilsen s tlačítky pro místní a zahraniční studenty',
