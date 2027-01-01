@@ -11,6 +11,7 @@ import { ServiceLinkTile } from '@/components/ServiceLinkTile';
 import { Button } from '@/components/ui/Button';
 import { TermChip } from '@/components/TermChip';
 import { CaseChapters, CaseCover, CaseReplaces } from '@/components/CaseShowcase';
+import { OrderJourney } from '@/components/OrderJourney';
 import { PartnerLogos } from '@/components/PartnerLogos';
 import { FinalCta } from '@/components/FinalCta';
 import { JsonLd } from '@/components/JsonLd';
@@ -119,7 +120,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
               <p key={p}>{p}</p>
             ))}
           </Block>
-          {!d.replaces && (
+          {!d.replaces && !d.journey && (
             <Block label="Co jsme postavili">
               {d.solution.map((p) => (
                 <p key={p}>{p}</p>
@@ -140,6 +141,8 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
       </div>
 
       {d.replaces && <CaseReplaces replaces={d.replaces} text={d.solution} />}
+
+      {d.journey && <OrderJourney journey={d.journey} text={d.solution} />}
 
       {d.chapters && <CaseChapters chapters={d.chapters} note={d.chaptersNote} />}
 

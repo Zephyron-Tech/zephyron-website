@@ -14,10 +14,15 @@ export interface CaseScreen {
 export interface CaseChapter {
   title: string;
   text: string[];
-  /** 'phones' stands phone screens beside the text; otherwise screens fill the width below it. */
-  layout?: 'phones';
+  /**
+   * 'phones' stands phone screens beside the text, 'side' one computer screen;
+   * otherwise screens fill the width below it.
+   */
+  layout?: 'phones' | 'side';
   screens: CaseScreen[];
 }
+
+export type JourneyIcon = 'cart' | 'card' | 'pack' | 'pickup' | 'courier' | 'person';
 
 export interface CaseStudy {
   slug: string;
@@ -60,6 +65,12 @@ export interface CaseStudy {
       logo: { src: string; alt: string; width: number; height: number };
       /** `icon` is a file in public/logos/tools/; without it the row stands for paper. */
       rows: { what: string; before: string; icon?: string; after: string }[];
+    };
+    /** One order's way through the system: shared steps, then the places it can end (at most three). */
+    journey?: {
+      title: string;
+      steps: { icon: JourneyIcon; title: string; text: string }[];
+      ends: { icon: JourneyIcon; title: string; text: string }[];
     };
     /** The system shown screen by screen. */
     chapters?: CaseChapter[];
@@ -261,7 +272,12 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://belehrad76.cz/',
     summary:
       'E-shop se sběratelskou edicí k 50. výročí vítězství na mistrovství Evropy 1976. Od příběhu na úvodní stránce po platbu, dopravu a správu objednávek.',
-    image: '/screenshots/belehrad76.webp',
+    image: '/screenshots/belehrad-76/uvod.webp',
+    cover: {
+      src: '/screenshots/belehrad-76/uvod.webp',
+      alt: 'Úvodní stránka edice Mistři Evropy, Bělehrad 1976 s boxem třinácti lahví',
+      phone: '/screenshots/belehrad-76/uvod-mobil.webp',
+    },
     tags: ['E-shop', 'Platební brána', 'Zásilkovna'],
     facts: [{ value: '100', label: 'prodaných sběratelských boxů za 24 dní' }],
     detail: {
@@ -270,10 +286,102 @@ export const caseStudies: CaseStudy[] = [
         'Prodej alkoholu má navíc vlastní pravidla: ověření věku při nákupu i při předání zásilky. A z omezené edice se nesmí prodat víc kusů, než kolik jich existuje.',
       ],
       solution: [
-        'Postavili jsme úvodní stránku s příběhem edice a e-shop na míru, který jsme s klientem průběžně ladili. Zákazník koupí celý box, nebo lahev jednoho hráče.',
-        'Platí se online přes GoPay. Dopravu e-shop spočítá podle obsahu košíku a jednotlivé lahve posílá Zásilkovnou na výdejní místa, která ověří věk.',
-        'Box se zákazníkovi rezervuje už při objednávce a po nezaplacení se vrátí do prodeje. Objednávky, štítky pro Zásilkovnu a exporty pro účetní řeší klient v administraci.',
+        'Postavili jsme web s příběhem edice, e-shop i administraci na míru a s klientem je průběžně ladili. Každá objednávka jde stejnou cestou, rozdělí se až podle toho, co si zákazník koupil a kam to chce.',
       ],
+      journey: {
+        title: 'Cesta jedné objednávky od košíku až k předání',
+        steps: [
+          {
+            icon: 'cart',
+            title: 'Košík',
+            text: 'Zákazník potvrdí, že je mu 18, a vybere celý box, nebo lahev jednoho hráče.',
+          },
+          {
+            icon: 'card',
+            title: 'Platba přes GoPay',
+            text: 'Kartou, mobilem nebo převodem. Zaplacená objednávka se označí sama.',
+          },
+          {
+            icon: 'pack',
+            title: 'Balení',
+            text: 'Obsluha odškrtne obsah krabice a systém ji vede až k odeslání.',
+          },
+        ],
+        ends: [
+          {
+            icon: 'pickup',
+            title: 'Zásilkovna',
+            text: 'Lahve jdou na výdejní místo s obsluhou, která ověří věk.',
+          },
+          { icon: 'courier', title: 'Kurýr', text: 'Box přiveze až domů a předá ho proti PINu.' },
+          { icon: 'person', title: 'Osobní převzetí', text: 'Zdarma v Praze, také proti PINu.' },
+        ],
+      },
+      chapters: [
+        {
+          title: 'Pokladna, která zná pravidla',
+          text: [
+            'Nabídne jen dopravu, která jde k obsahu košíku. U Zásilkovny vynechá Z-BOXy, protože ty věk neověří, a cenu spočítá podle hmotnosti.',
+            'Box se rezervuje hned při objednání, takže se z limitované edice neprodá víc, než kolik zbývá. Kdo platbu v GoPay nedokončí, dostane e-mailem QR kód k převodu.',
+          ],
+          screens: [
+            {
+              src: '/screenshots/belehrad-76/eshop.webp',
+              alt: 'E-shop s boxem Mistři Evropy, cenou a počtem zbývajících kusů',
+              width: 1720,
+              height: 1291,
+              mobile: { src: '/screenshots/belehrad-76/eshop-mobil.webp', width: 900, height: 1200 },
+            },
+            {
+              src: '/screenshots/belehrad-76/pokladna.webp',
+              alt: 'Pokladna s výběrem dopravy Zásilkovnou a platbou přes GoPay nebo převodem',
+              width: 1720,
+              height: 1291,
+              mobile: { src: '/screenshots/belehrad-76/pokladna-mobil.webp', width: 900, height: 1200 },
+            },
+          ],
+        },
+        {
+          title: 'Balení, ve kterém se nic nesplete',
+          text: [
+            'Každá zaplacená objednávka má svou kartu. Barva hned ukazuje, jestli jde na Zásilkovnu, ke kurýrovi, nebo k osobnímu převzetí.',
+            'Obsluha odškrtne obsah krabice a systém ji vede dál. Zásilku v Zásilkovně založí jedním tlačítkem a štítek dostane rovnou k tisku.',
+          ],
+          layout: 'side',
+          screens: [
+            {
+              src: '/screenshots/belehrad-76/expedice.webp',
+              alt: 'Expedice: karty objednávek pro Zásilkovnu a kurýra s kroky od kontroly obsahu po předání',
+              width: 1600,
+              height: 856,
+              mobile: { src: '/screenshots/belehrad-76/expedice-mobil.webp', width: 900, height: 1183 },
+            },
+          ],
+        },
+        {
+          title: 'Kurýr předá zásilku proti PINu',
+          text: [
+            'Kurýr má na telefonu vlastní přehled: co veze, komu a kam. Zbytek administrace nevidí.',
+            'Při předání zadá PIN, který zákazník dostal e-mailem. Systém mu ukáže obsah objednávky a připomene kontrolu věku. Když zákazníkovi není 18, zásilku nevydá.',
+          ],
+          layout: 'phones',
+          screens: [
+            {
+              src: '/screenshots/belehrad-76/kuryr-mobil.webp',
+              alt: 'Přehled kurýra na telefonu: zásilky, které veze, s adresou a tlačítkem k předání',
+              width: 900,
+              height: 1948,
+            },
+            {
+              src: '/screenshots/belehrad-76/vydej-mobil.webp',
+              alt: 'Výdej objednávky na telefonu po ověření PINu s tlačítky Vydat objednávku a Nevydat',
+              width: 900,
+              height: 1948,
+            },
+          ],
+        },
+      ],
+      chaptersNote: 'Jména, kontakty a objednávky v administraci jsou ukázkové. Skutečné údaje zákazníků nezveřejňujeme.',
       stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'GoPay', 'Zásilkovna'],
       services: ['weby-a-aplikace', 'integrace-erp-crm-ucetnictvi'],
     },

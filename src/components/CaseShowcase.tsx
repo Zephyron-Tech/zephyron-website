@@ -59,7 +59,13 @@ export function CaseChapters({ chapters, note }: { chapters: CaseChapter[]; note
     <div className="container-page space-y-20 md:space-y-28">
       {chapters.map((c, i) => (
         <section key={c.title}>
-          {c.layout === 'phones' ? <PhonesChapter chapter={c} /> : <ScreensChapter chapter={c} />}
+          {c.layout === 'phones' ? (
+            <PhonesChapter chapter={c} />
+          ) : c.layout === 'side' ? (
+            <SideChapter chapter={c} />
+          ) : (
+            <ScreensChapter chapter={c} />
+          )}
           {note && i === chapters.length - 1 && <p className="mt-5 text-sm text-muted">{note}</p>}
         </section>
       ))}
@@ -83,6 +89,24 @@ function ScreensChapter({ chapter: c }: { chapter: CaseChapter }) {
         ))}
       </div>
     </>
+  );
+}
+
+// Phones and tablets read the text first; on wide screens the picture stands on
+// the left, so it alternates with the phone chapters.
+function SideChapter({ chapter: c }: { chapter: CaseChapter }) {
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-14">
+      <div className="lg:order-2">
+        <h2 className="text-3xl text-ink sm:text-4xl">{c.title}</h2>
+        <div className="mt-4">
+          <Text paragraphs={c.text} />
+        </div>
+      </div>
+      <div className="rounded-3xl bg-card p-2.5 sm:p-3">
+        <Screen screen={c.screens[0]} sizes="(min-width: 1200px) 640px, 100vw" />
+      </div>
+    </div>
   );
 }
 

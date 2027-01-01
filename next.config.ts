@@ -27,7 +27,11 @@ const csp = [
   ...(isDev ? [] : ['upgrade-insecure-requests']),
 ].join('; ');
 
+// Test deployments (the dev branch and its domain) stay out of search engines.
+const isPreview = process.env.VERCEL_ENV === 'preview';
+
 const securityHeaders = [
+  ...(isPreview ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
   { key: 'Content-Security-Policy', value: csp },
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
