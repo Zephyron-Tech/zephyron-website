@@ -281,7 +281,10 @@ export const caseStudies: CaseStudy[] = [
       phone: '/screenshots/belehrad-76/uvod-mobil.webp',
     },
     tags: ['E-shop', 'Platební brána', 'Zásilkovna'],
-    facts: [{ value: '100', label: 'prodaných sběratelských boxů za 24 dní' }],
+    facts: [
+      { value: '100', label: 'prodaných sběratelských boxů za 24 dní' },
+      { value: '2', label: 'lidé se starají o všechny objednávky' },
+    ],
     detail: {
       problem: [
         'K výročí fotbalového triumfu z Bělehradu vznikla limitovaná edice 152 číslovaných boxů slivovice. Klient neměl web ani e-shop, přes který by ji prodal.',
@@ -384,6 +387,9 @@ export const caseStudies: CaseStudy[] = [
         },
       ],
       chaptersNote: 'Jména, kontakty a objednávky v administraci jsou ukázkové. Skutečné údaje zákazníků nezveřejňujeme.',
+      result: [
+        'Prodej začínal od nuly: předtím nebyl e-shop, web ani přehled objednávek. Teď má klient všechno na jednom místě, od košíku po předání zásilky.',
+      ],
       stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'GoPay', 'Zásilkovna'],
       services: ['weby-a-aplikace', 'integrace-erp-crm-ucetnictvi'],
     },
