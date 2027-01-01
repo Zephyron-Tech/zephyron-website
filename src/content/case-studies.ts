@@ -445,7 +445,7 @@ export const caseStudies: CaseStudy[] = [
         log: [
           { when: 'Leden 2026', what: 'Poslední úpravy po schůzce s klientem a dokončení webu' },
           { when: 'Září 2026', what: 'Nová adresa a úprava názvu autoškoly' },
-          { when: 'Prosinec 2026', what: 'Roční údržba: bezpečnostní aktualizace, lehčí úvodní fotka a hezčí náhled při sdílení odkazu' },
+          { when: 'Prosinec 2026', what: 'Roční údržba: bezpečnostní aktualizace, optimalizace úvodní fotky a náhledu při sdílení odkazu' },
         ],
       },
       stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
