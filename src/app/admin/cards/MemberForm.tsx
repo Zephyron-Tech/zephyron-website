@@ -123,7 +123,7 @@ export default function MemberForm({ member, isAdmin, photoUrl = null, initials 
                     ].map(([value, text]) => (
                       <label
                         key={value}
-                        className="cursor-pointer rounded-full bg-paper px-4 py-2.5 text-sm text-ink-2 transition-colors duration-150 hover:bg-accent-soft hover:text-ink has-[:checked]:bg-accent has-[:checked]:font-medium has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+                        className="cursor-pointer rounded-full bg-paper px-4 py-2.5 text-sm text-ink-2 transition-colors duration-150 hover-edge hover:text-ink has-[:checked]:bg-accent has-[:checked]:font-medium has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
                       >
                         <input
                           type="radio"

@@ -48,7 +48,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const s = getService(slug);
   if (!s) notFound();
 
-  const related = caseStudies.filter((c) => s.relatedCases.includes(c.slug));
+  const related = s.relatedCases
+    .map((x) => caseStudies.find((c) => c.slug === x))
+    .filter((c) => c !== undefined);
   const others = listedServices.filter((o) => o.slug !== s.slug);
   const local = s.localSlug ? getService(s.localSlug) : undefined;
   const topics = (s.topicSlugs ?? []).map((x) => getService(x)).filter((x) => x !== undefined);
@@ -88,25 +90,49 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <PageHero
         art={s.art}
         crumbs={[{ name: 'Služby', href: '/sluzby' }, { name: s.title }]}
-        title={s.heroTitle}
+        title={keepTogether(s.heroTitle)}
         lead={s.heroLead}
         updated={s.updated}
       >
-        {/* One action; work samples are a text link, as on the other pages. */}
+        {/* One action; the price is a text link. Work samples follow right below. */}
         <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-8">
           <Button href="/kontakt" size="lg" arrow track={`cta_service_${s.slug}`} className="w-full sm:w-auto">
             Domluvit konzultaci
           </Button>
-          {related.length > 0 && (
-            <a
-              href="#reference"
-              className="tap self-center text-[15px] font-medium text-ink underline sm:self-auto decoration-line-strong decoration-[1.5px] underline-offset-[6px] transition-colors hover:decoration-ink"
-            >
-              Ukázky práce
-            </a>
-          )}
+          <a
+            href="#cena"
+            className="tap self-center text-[15px] font-medium text-ink underline sm:self-auto decoration-line-strong decoration-[1.5px] underline-offset-[6px] transition-colors hover:decoration-ink"
+          >
+            {s.priceHint ?? 'Jak se počítá cena'}
+          </a>
         </div>
       </PageHero>
+
+      {related.length > 0 && (
+        <section id="reference" className="section-y scroll-mt-20">
+          <div className="container-page">
+            <SectionHeader title="Na čem jsme to už dělali" />
+            <div className="mt-10 sm:mt-14 max-md:[&>div>*:nth-child(n+4)]:hidden">
+              <CaseCards items={related} />
+            </div>
+            {/* Four long cards in a row are too much on a phone: three, and a way to the rest. */}
+            <div className="mt-6 md:hidden">
+              <Button href="/reference" variant="secondary" arrow className="w-full">
+                Všechny reference
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {s.inHouse && (
+        <section className="section-y">
+          <div className="container-page grid gap-8 sm:gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <SectionHeader title={s.inHouse.title} />
+            <p className="rounded-2xl bg-card p-6 text-pretty leading-relaxed text-ink-2 sm:p-8">{s.inHouse.text}</p>
+          </div>
+        </section>
+      )}
 
       <section className="section-y">
         <div className="container-page grid gap-8 sm:gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -154,34 +180,25 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       <section className="section-y">
         <div className="container-page">
-          <SectionHeader
-            title="S kým budete mluvit"
-            lead="Žádní obchodníci. Kdo s vámi probírá zadání, ten ho i dělá. Klidně zavolejte rovnou."
-          />
-          <div className="mt-10 sm:mt-14">
-            <TeamCards first={s.leadPerson} />
-          </div>
-        </div>
-      </section>
-
-      <section className="section-y">
-        <div className="container-page">
           <SectionHeader title="Co od nás dostanete" />
           <div className="mt-10 sm:mt-14">
             <PainCarousel pains={s.deliverables} label="Co od nás dostanete" />
           </div>
 
-          <div className="mt-6 rounded-2xl bg-card p-6 sm:mt-3 sm:p-8">
-            <h3 className="text-lg font-medium text-ink">Typické zakázky</h3>
-            <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {s.examples.map((e) => (
-                <li key={e} className="flex items-start gap-3 text-ink">
-                  <CheckBubble />
-                  <span className="text-pretty pt-1">{e}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Where the solution tiles follow, they say the same in more detail. */}
+          {solutionsHere.length === 0 && (
+            <div className="mt-6 rounded-2xl bg-card p-6 sm:mt-3 sm:p-8">
+              <h3 className="text-lg font-medium text-ink">Typické zakázky</h3>
+              <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {s.examples.map((e) => (
+                  <li key={e} className="flex items-start gap-3 text-ink">
+                    <CheckBubble />
+                    <span className="text-pretty pt-1">{e}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
@@ -198,20 +215,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      <Process {...(s.process ?? {})} />
-
       {s.pricing && s.pricing.length > 0 && (
         <section id="cena" className="section-y scroll-mt-20">
           <div className="container-page">
             <SectionHeader
               title="Orientační ceny"
-              lead="Přesnou cenu stanovíme po úvodní konzultaci a analýze, vždy předem."
+              lead="Přesnou cenu znáte vždy dřív, než začneme."
             />
             <div className="mt-10 sm:mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {s.pricing.map((p) => (
                 <div key={p.title} className="rounded-2xl bg-card p-7">
                   <h3 className="text-lg text-ink">{p.title}</h3>
-                  <div className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">{p.price}</div>
+                  <div className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink">{p.price}</div>
                   {p.note && <p className="mt-2 text-sm text-muted">{p.note}</p>}
                 </div>
               ))}
@@ -233,27 +248,19 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      {related.length > 0 && (
-        <section id="reference" className="section-y scroll-mt-20">
-          <div className="container-page">
-            <SectionHeader title="Na čem jsme to už dělali" />
-            <div className="mt-10 sm:mt-14">
-              <CaseCards items={related} />
-            </div>
-          </div>
-        </section>
-      )}
+      <Process {...(s.process ?? {})} />
 
-      {s.inHouse && (
-        <section className="section-y">
-          <div className="container-page">
-            <div className="max-w-[68ch] rounded-2xl bg-card p-6 sm:p-8">
-              <h2 className="text-2xl text-ink">{s.inHouse.title}</h2>
-              <p className="mt-3 text-pretty leading-relaxed text-ink-2">{s.inHouse.text}</p>
-            </div>
+      <section className="section-y">
+        <div className="container-page">
+          <SectionHeader
+            title="S kým budete mluvit"
+            lead="Žádní obchodníci. Kdo s vámi probírá zadání, ten ho i dělá. Klidně zavolejte rovnou."
+          />
+          <div className="mt-10 sm:mt-14">
+            <TeamCards first={s.leadPerson} />
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       <Faq items={s.faq} />
 
@@ -265,29 +272,26 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               <ServiceLinkTile key={o.slug} service={o} />
             ))}
           </div>
+          {terms.length > 0 && (
+            <>
+              <h2 className="mt-12 text-2xl text-ink">Pojmy, které se k tomu hodí</h2>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {terms.map((t) => (
+                  <li key={t.slug}>
+                    <Link
+                      href={`/slovnik/${t.slug}`}
+                      title={t.short}
+                      className="inline-flex min-h-10 items-center rounded-full bg-card px-4 text-[15px] text-ink transition-colors duration-200 hover:bg-accent hover:text-white pointer-coarse:min-h-11"
+                    >
+                      {t.term}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
-
-      {terms.length > 0 && (
-        <section className="section-y">
-          <div className="container-page">
-            <h2 className="text-2xl text-ink">Pojmy, které se k tomu hodí</h2>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {terms.map((t) => (
-                <li key={t.slug}>
-                  <Link
-                    href={`/slovnik/${t.slug}`}
-                    title={t.short}
-                    className="inline-flex min-h-10 items-center rounded-full bg-card px-4 text-[15px] text-ink transition-colors duration-200 hover:bg-accent hover:text-white pointer-coarse:min-h-11"
-                  >
-                    {t.term}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       <FinalCta {...(s.finalCta ?? {})} />
     </>
@@ -300,6 +304,19 @@ const DEV_PRICE = [
   'Po analýze dostanete přesnou cenu a termín první etapy. Každou další etapu naceníme předem, takže nikdy nečekáte fakturu, o které nevíte.',
   'Cena záleží hlavně na tom, kolik systémů propojujeme, kolik výjimek proces má a kolik obrazovek je potřeba. Když se investice nevrátí v rozumném čase, řekneme vám to rovnou.',
 ]
+
+// A browser may break a line at the hyphen of "e-shop"; the word stays whole.
+function keepTogether(title: string) {
+  return title.split(/(e-shop\S*)/).map((part) =>
+    part.startsWith('e-shop') ? (
+      <span key={part} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
 
 // The accent check in a soft bubble used for every list of points on the site.
 function CheckBubble() {

@@ -249,7 +249,7 @@ export function PhotoInput({
               type="button"
               aria-label="Oddálit"
               onClick={() => zoomTo(crop.zoom / 1.2)}
-              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-paper text-ink hover:bg-accent-soft pointer-coarse:size-11"
+              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-paper text-ink hover-edge pointer-coarse:size-11"
             >
               <Minus size={16} aria-hidden />
             </button>
@@ -267,7 +267,7 @@ export function PhotoInput({
               type="button"
               aria-label="Přiblížit"
               onClick={() => zoomTo(crop.zoom * 1.2)}
-              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-paper text-ink hover:bg-accent-soft pointer-coarse:size-11"
+              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-paper text-ink hover-edge pointer-coarse:size-11"
             >
               <Plus size={16} aria-hidden />
             </button>

@@ -3,9 +3,6 @@ import { solutions } from '@/content/solutions';
 import { SectionHeader } from '../ui/SectionHeader';
 import { ServiceCards } from '../ServiceCards';
 
-// The lead offer first, then websites: the easiest first job to start with.
-const order = ['interni-systemy', 'weby-a-aplikace', 'automatizace-procesu', 'it-podpora'];
-
 export function Services() {
   return (
     <section className="section-y">
@@ -15,7 +12,7 @@ export function Services() {
           lead="Začínáme tam, kde vás to stojí nejvíc hodin. Často to není nový systém, ale propojení těch, které už máte."
         />
         <div className="mt-10 sm:mt-14">
-          <ServiceCards order={order} />
+          <ServiceCards />
         </div>
         {/* The concrete problems, each with its own page; described in full on /sluzby. */}
         <h3 className="mt-10 text-xl text-ink">S čím konkrétně pomůžeme</h3>

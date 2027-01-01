@@ -68,7 +68,8 @@ export function CopyEmail({ tone = 'light', className = '' }: CopyEmailProps) {
         </span>
         <span
           aria-hidden
-          className={`inline-flex shrink-0 transition-[transform,opacity] duration-150 ease-out ${
+          // The same bottom padding as the text, which keeps room there for its underline.
+          className={`inline-flex shrink-0 pb-3 transition-[transform,opacity] duration-150 ease-out ${
             icon === 'out' ? 'scale-75 opacity-0' : 'scale-100 opacity-100'
           }`}
         >

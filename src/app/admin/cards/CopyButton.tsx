@@ -24,7 +24,7 @@ export function CopyButton({ value }: { value: string }) {
         type="button"
         onClick={copy}
         className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 pointer-coarse:min-h-11 text-[13px] font-medium transition-colors duration-200 ${
-          copied ? 'bg-ok text-white' : 'bg-card text-ink hover:bg-accent-soft'
+          copied ? 'bg-ok text-white' : 'bg-card text-ink hover-edge'
         }`}
       >
         {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}

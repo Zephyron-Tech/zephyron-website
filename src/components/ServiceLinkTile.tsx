@@ -9,7 +9,7 @@ export function ServiceLinkTile({ service: s }: { service: Service }) {
   return (
     <Link
       href={`/sluzby/${s.slug}`}
-      className="group flex items-center gap-4 rounded-2xl bg-card px-5 py-4 no-underline transition-colors duration-200 hover:bg-accent-soft"
+      className="group flex items-center gap-4 rounded-2xl bg-card px-5 py-4 no-underline transition-colors duration-200 hover-edge"
     >
       <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-paper text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
         <ServiceIcon name={s.icon} size={18} />

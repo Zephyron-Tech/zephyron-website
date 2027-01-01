@@ -33,6 +33,8 @@ export interface Service {
    *   { title: 'Úvodní audit', price: 'od 9 900 Kč', note: 'Jednorázově' }
    */
   pricing?: { title: string; price: string; note?: string }[];
+  /** Price said right in the page header, next to the button; links to the prices. */
+  priceHint?: string;
   /** Last content change (ISO date), shown on the page and in the sitemap. */
   updated: string;
   /**
@@ -87,6 +89,7 @@ const IN_HOUSE_INVOICES = {
 };
 
 const UPDATED = '2026-11-05';
+const REVISED_3 = '2027-01-01';
 // The pages for Plzeň were added after the Search Console review of December 2026.
 const REVISED = '2026-12-04';
 // Service pages revised after the customer-persona review.
@@ -330,18 +333,18 @@ export const services: Service[] = [
     icon: 'web',
     art: 'radio',
     short:
-      'Firemní weby, které se rychle načítají, jsou dohledatelné na Googlu a dají se spravovat bez programátora.',
-    metaTitle: 'Weby a webové aplikace na míru',
+      'Firemní weby od 20 000 Kč bez DPH, e-shopy a webové aplikace. Rychle se načtou na mobilu a obsah si upravíte sami.',
+    metaTitle: 'Tvorba webových stránek Plzeň od 20 000 Kč',
     metaDescription:
-      'Firemní weby a webové aplikace na míru v Next.js: rychlé načítání, technické SEO, obsah si spravujete sami přes CMS, hosting a údržba. Bez šablon.',
-    heroTitle: 'Web, který pro firmu pracuje.',
+      'Tvorba webových stránek a e-shopů pro firmy z Plzně i celé ČR. Firemní web od 20 000 Kč bez DPH, rychlý na mobilu, s obsahem, který si upravíte sami.',
+    heroTitle: 'Tvorba webových stránek a e-shopů v Plzni',
     heroLead:
-      'Navrhneme a postavíme web nebo webovou aplikaci bez šablon. Rychlé načítání, technické SEO, obsah, který si upravíte sami, a provoz, o který se nemusíte starat.',
+      'Navrhneme a postavíme web na míru, který se rychle načte na mobilu a dá se najít na Googlu. Texty a fotky si pak měníte sami. Pracujeme pro firmy z Plzně i celé republiky.',
     intro: {
-      title: 'Co je web na míru?',
+      title: 'Kolik stojí a co zahrnuje tvorba webových stránek?',
       body: [
-        'Web na míru je firemní web navržený a postavený bez šablony, podle vaší značky a toho, co má pro firmu dělat. Stavíme ho v Next.js, takže se stránky načtou rychle i na mobilu. Technické SEO řešíme od začátku: strukturovaná data, sitemapu, rychlost a napojení na Google Search Console.',
-        'Webová aplikace jde dál než prezentace: přihlášky, rezervace, klientská zóna nebo napojení na interní systém. Stavíme ji na stejném základu, takže web i aplikace můžou růst spolu.',
+        'Jednoduchý firemní web stavíme od 20 000 Kč bez DPH. Zahrnuje návrh podle vaší značky, zobrazení na mobilu, poptávkový formulář, základní nastavení pro Google a spuštění. Přesnou cenu znáte dřív, než začneme.',
+        'Když web potřebuje víc, přidáme e-shop, přihlášky, rezervace nebo klientskou zónu. Web i aplikace stojí na stejném základu, takže můžete začít malým webem a rozšířit ho později.',
       ],
     },
     pains: [
@@ -352,20 +355,20 @@ export const services: Service[] = [
     ],
     deliverables: [
       {
-        title: 'Návrh a vývoj',
-        text: 'Design podle vaší značky, bez šablon. Postavené na Next.js, takže se stránky načtou hned.',
+        title: 'Návrh na míru',
+        text: 'Vzhled podle vaší značky, bez šablony. Uvidíte ho dřív, než web začneme stavět.',
       },
       {
-        title: 'Správa obsahu',
-        text: 'Texty, fotky a aktuality upravíte sami v jednoduchém CMS.',
+        title: 'Obsah ve vašich rukou',
+        text: 'Texty, fotky a aktuality upravíte sami v jednoduché administraci.',
       },
       {
-        title: 'SEO a měření',
-        text: 'Technické SEO, strukturovaná data, Google Search Console a analytika.',
+        title: 'Připravený pro Google',
+        text: 'Rychlé stránky, správné nadpisy a popisy, mapa webu, Search Console a měření návštěvnosti.',
       },
       {
-        title: 'Formuláře a napojení',
-        text: 'Poptávky rovnou do e-mailu nebo CRM, rezervace, platby.',
+        title: 'E-shop, přihlášky a formuláře',
+        text: 'Poptávky rovnou do e-mailu nebo CRM, objednávky, rezervace a platby.',
       },
       {
         title: 'Hosting a údržba',
@@ -373,23 +376,70 @@ export const services: Service[] = [
       },
     ],
     examples: [
-      'Firemní prezentace s poptávkovým formulářem.',
-      'Web s přihláškami nebo rezervacemi.',
-      'Webová aplikace pro zákazníky, napojená na interní systém.',
+      'Firemní web s poptávkovým formulářem.',
+      'E-shop s jedním produktem i celou nabídkou.',
+      'Web s přihláškami nebo rezervacemi, napojený na interní systém.',
     ],
     faq: [
       {
+        q: 'Kolik stojí tvorba webových stránek?',
+        a: 'Jednoduchý firemní web stavíme od 20 000 Kč bez DPH. E-shop, přihlášky nebo napojení na další systémy naceníme podle rozsahu. Cenu vždy znáte předem.',
+      },
+      {
         q: 'Jak dlouho trvá nový web?',
-        a: 'Firemní prezentace typicky několik týdnů. Nejvíc záleží na tom, jak rychle máme texty a podklady.',
+        a: 'Firemní web typicky několik týdnů. Nejvíc záleží na tom, jak rychle máme texty a podklady.',
       },
       {
         q: 'Můžeme si web upravovat sami?',
-        a: 'Ano. Obsah spravujete přes CMS. Programátora potřebujete jen na nové funkce.',
+        a: 'Ano. Texty, fotky a aktuality měníte v administraci. Programátora potřebujete jen na nové funkce.',
+      },
+      {
+        q: 'Předěláte náš starý web?',
+        a: 'Ano. Obsah, který má smysl, převedeme a staré adresy přesměrujeme na nové, aby lidé z Googlu neskončili na chybové stránce.',
+      },
+      {
+        q: 'Co se děje po spuštění?',
+        a: 'Když chcete, staráme se o web dál: hosting, zálohy, aktualizace a úpravy. Rozsah i cenu domluvíme předem.',
+      },
+      {
+        q: 'Děláte weby jen pro firmy z Plzně?',
+        a: 'Ne, pracujeme pro celou Českou republiku. V Plzni sídlíme, takže se tu snadno potkáme osobně. Jinde se domluvíme po telefonu nebo přes video.',
       },
     ],
-    relatedCases: ['belehrad-76', 'salty-road-meet', 'autoskola-falar', 'esn-uwb'],
-    pricing: [], // TODO(Jan): orientační ceny
-    updated: UPDATED,
+    relatedCases: ['salty-road-meet', 'belehrad-76', 'autoskola-falar', 'esn-uwb'],
+    process: {
+      title: 'Jak vznikne váš web',
+      lead: 'V každém kroku víte, co se děje a co vás to bude stát.',
+      steps: [
+        { title: 'Úvodní hovor', text: 'Zdarma. Řeknete, co má web umět a pro koho je. My řekneme, kolik by to zhruba stálo.' },
+        { title: 'Návrh', text: 'Domluvíme obsah, přesnou cenu a termín. Vzhled uvidíte dřív, než začneme stavět.' },
+        { title: 'Stavba', text: 'Web průběžně vidíte na zkušební adrese a můžete ho připomínkovat.' },
+        { title: 'Spuštění a péče', text: 'Web spustíme a ukážeme vám, jak ho upravovat. Když chcete, staráme se o něj dál.' },
+      ],
+    },
+    finalCta: {
+      title: 'Potřebujete nový web?',
+      lead: 'Napište nám, co má umět a pro koho je. Na konzultaci zdarma probereme rozsah a řekneme, kolik by to zhruba stálo.',
+    },
+    pricing: [
+      {
+        title: 'Firemní web',
+        price: 'od 20 000 Kč',
+        note: 'Bez DPH. Návrh, zobrazení na mobilu, poptávkový formulář, základní nastavení pro Google a spuštění.',
+      },
+      {
+        title: 'E-shop nebo web s přihláškami',
+        price: 'podle rozsahu',
+        note: 'Záleží na počtu produktů, platbách, dopravě a napojení na další systémy.',
+      },
+      {
+        title: 'Provoz a údržba',
+        price: 'podle domluvy',
+        note: 'Hosting, zálohy, aktualizace a drobné úpravy. Nepovinné.',
+      },
+    ],
+    priceHint: 'Firemní web od 20 000 Kč bez DPH',
+    updated: REVISED_3,
   },
   {
     slug: 'automatizace-procesu-plzen',
@@ -837,7 +887,12 @@ export const services: Service[] = [
 ];
 
 /** The services shown as cards, in menus and in the footer. */
-export const listedServices = services.filter((s) => !s.unlisted);
+// The order on cards, in the footer and in llms.txt: the lead offer first, then
+// websites, the easiest first job to start with.
+const ORDER = ['interni-systemy', 'weby-a-aplikace', 'automatizace-procesu', 'it-podpora'];
+export const listedServices = services
+  .filter((s) => !s.unlisted)
+  .sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);

@@ -144,7 +144,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
                     <Link
                       key={c.slug}
                       href={c.detail ? `/reference/${c.slug}` : '/reference'}
-                      className="group flex items-center gap-4 rounded-2xl bg-card px-5 py-4 transition-colors duration-200 hover:bg-accent-soft"
+                      className="group flex items-center gap-4 rounded-2xl bg-card px-5 py-4 transition-colors duration-200 hover-edge"
                     >
                       <span className="min-w-0 flex-1">
                         <span className="block font-medium text-ink">{c.name}</span>

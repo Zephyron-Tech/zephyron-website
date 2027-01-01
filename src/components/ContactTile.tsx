@@ -52,14 +52,14 @@ export function ContactTile({ label, value, icon: Icon, href, tone = 'paper', li
   );
 
   if (!href) {
-    return <div className={`flex min-w-0 items-start gap-3 rounded-2xl ${ground} ${pad}`}>{body}</div>;
+    return <div className={`flex min-w-0 ${lines ? 'items-start' : 'items-center'} gap-3 rounded-2xl ${ground} ${pad}`}>{body}</div>;
   }
 
   return (
     <CopyLink
       href={href}
       value={value}
-      className={`group flex min-w-0 ${tone === 'paper' ? 'rounded-xl' : 'rounded-2xl'} ${ground} ${pad} transition-colors duration-300 ease-[var(--ease-out)] hover:bg-accent-soft [&>span:first-child]:flex [&>span:first-child]:min-w-0 [&>span:first-child]:flex-1 [&>span:first-child]:items-center [&>span:first-child]:gap-3`}
+      className={`group flex min-w-0 ${tone === 'paper' ? 'rounded-xl' : 'rounded-2xl'} ${ground} ${pad} transition-colors duration-300 ease-[var(--ease-out)] hover-edge [&>span:first-child]:flex [&>span:first-child]:min-w-0 [&>span:first-child]:flex-1 [&>span:first-child]:items-center [&>span:first-child]:gap-3`}
     >
       {body}
     </CopyLink>

@@ -48,7 +48,7 @@ export default async function EditMemberPage({
 
   const cardUrl = `${SITE_URL}/v/${member.slug}`;
   const photoUrl = member.photoUpdatedAt ? `/v/${member.slug}/photo?v=${member.photoUpdatedAt.getTime()}` : null;
-  const download = 'inline-flex items-center gap-2 rounded-xl bg-paper px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-soft';
+  const download = 'inline-flex items-center gap-2 rounded-xl bg-paper px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover-edge';
 
   return (
     <div>

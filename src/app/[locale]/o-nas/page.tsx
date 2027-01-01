@@ -94,7 +94,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="section-y">
+      <section className="section-y pb-0!">
         <div className="container-page">
           <SectionHeader
             title="S čím pracujeme"
@@ -119,25 +119,26 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="section-y">
+      {/* Small print of the page: closer to its neighbours than a full section. */}
+      <section className="pb-6 pt-12 md:pt-16">
         <div className="container-page">
           <h2 className="text-2xl text-ink">Fakturační údaje</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Columns as wide as what they hold, so the address fits one line and every tile has two. */}
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-[repeat(4,auto)]">
             <ContactTile tone="card" icon={Building2} label="Firma" value={SITE.legalName} />
             <ContactTile tone="card" icon={Hash} label="IČO" value={SITE.ico} />
             <ContactTile
               tone="card"
               icon={MapPin}
               label="Sídlo"
-              value={SITE.address.street}
-              lines={[`${SITE.address.zip} ${SITE.address.city}`]}
+              value={`${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}`}
             />
             <ContactTile tone="card" icon={Mail} label="E-mail" value={SITE.email} href={`mailto:${SITE.email}`} />
           </div>
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta close />
     </>
   );
 }

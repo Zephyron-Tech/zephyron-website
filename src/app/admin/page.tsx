@@ -69,7 +69,7 @@ export default async function AdminHome() {
 
       <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {stats.map((s) => (
-          <Link key={s.label} href={s.href} className="group rounded-2xl bg-card p-5 transition-colors duration-150 hover:bg-card/70">
+          <Link key={s.label} href={s.href} className="group rounded-2xl bg-card p-5 transition-colors duration-150 hover-edge">
             <dt className="text-sm text-ink-2">{s.label}</dt>
             <dd className="mt-1 flex items-center gap-2 font-display text-3xl font-semibold tabular-nums text-ink">
               {s.value}

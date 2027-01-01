@@ -24,7 +24,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Choice pills for topic and company size: a tone, the chosen one in accent.
 const pill = (on: boolean) =>
   `inline-flex cursor-pointer items-center rounded-full px-3.5 py-2 text-sm pointer-coarse:min-h-11 transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-    on ? 'bg-accent font-medium text-white' : 'bg-paper text-ink-2 hover:bg-accent-soft hover:text-ink'
+    on ? 'bg-accent font-medium text-white' : 'bg-paper text-ink-2 hover-edge hover:text-ink'
   }`;
 
 export function ContactForm({

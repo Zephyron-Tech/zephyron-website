@@ -74,7 +74,8 @@ export function PageHero({ title, lead, crumbs = [], art, updated, aside, media,
           </div>
         ) : (
         <div className={art ? 'grid items-center gap-10 md:grid-cols-[1fr_auto]' : undefined}>
-          <div>
+          {/* Starts at the top even beside a taller picture, so the heading sits at the same height on every page. */}
+          <div className="self-start">
             <SectionHeader as="h1" title={title} lead={lead} className="rise" />
             {children && <div className="rise rise-2 mt-9">{children}</div>}
             <TrustRow className="rise rise-2 mt-6" />

@@ -72,7 +72,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
                     <li key={t.slug}>
                       <Link
                         href={`/slovnik/${t.slug}`}
-                        className="group flex h-full flex-col rounded-2xl bg-card px-5 py-4 transition-colors duration-200 hover:bg-accent-soft sm:p-6"
+                        className="group flex h-full flex-col rounded-2xl bg-card px-5 py-4 transition-colors duration-200 hover-edge sm:p-6"
                       >
                         <div className="flex items-center justify-between gap-4">
                           <h3 className="text-lg text-ink sm:text-xl">{t.term}</h3>

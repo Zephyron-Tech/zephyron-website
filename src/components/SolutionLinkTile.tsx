@@ -8,7 +8,7 @@ export function SolutionLinkTile({ solution: s, compact }: { solution: Solution;
   return (
     <Link
       href={`/reseni/${s.slug}`}
-      className="group flex items-center gap-4 rounded-2xl bg-card px-5 py-4 no-underline transition-colors duration-200 hover:bg-accent-soft"
+      className="group flex items-center gap-4 rounded-2xl bg-card px-5 py-4 no-underline transition-colors duration-200 hover-edge"
     >
       <span className="min-w-0 flex-1">
         <span className="block font-medium text-ink">{s.name}</span>

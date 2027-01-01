@@ -44,7 +44,7 @@ export function ShareButton({ title, path, compact }: { title: string; /** Defau
           aria-label={state === 'copied' ? 'Odkaz zkopírován' : `Sdílet: ${title}`}
           title={state === 'copied' ? 'Odkaz zkopírován' : 'Sdílet'}
           className={`grid size-9 cursor-pointer place-items-center rounded-full transition-colors duration-150 pointer-coarse:size-11 ${
-            state === 'copied' ? 'bg-ok text-white' : 'bg-paper text-ink-2 hover:bg-accent-soft hover:text-accent'
+            state === 'copied' ? 'bg-ok text-white' : 'bg-paper text-ink-2 hover-edge hover:text-accent'
           }`}
         >
           {state === 'copied' ? <Check size={16} aria-hidden /> : <Share2 size={16} aria-hidden />}

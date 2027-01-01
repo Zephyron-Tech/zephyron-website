@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     entry('/', 1, 'monthly', '2027-01-01'),
-    entry('/sluzby', 0.9),
+    entry('/sluzby', 0.9, 'monthly', '2027-01-01'),
     ...services.map((s) => entry(`/sluzby/${s.slug}`, 0.9, 'monthly', s.updated)),
     ...solutions.map((s) => entry(`/reseni/${s.slug}`, 0.8, 'monthly', s.updated)),
     entry('/reference', 0.8, 'monthly', '2027-01-01'),
