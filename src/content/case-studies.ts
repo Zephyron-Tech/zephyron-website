@@ -283,6 +283,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ['E-shop', 'Platební brána', 'Zásilkovna'],
     facts: [
       { value: '100', label: 'prodaných sběratelských boxů za 24 dní' },
+      { value: '5 dní', label: 'od objednání po doručení, včetně výroby' },
       { value: '2', label: 'lidé se starají o všechny objednávky' },
     ],
     detail: {
