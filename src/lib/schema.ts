@@ -82,9 +82,10 @@ export function webSiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
     url: SITE.url,
-    // Google's site name in results: short brand first, full names as alternates.
-    name: 'Zephyron',
-    alternateName: [SITE.name, SITE.legalName],
+    // Google's site name in results. The same wording as og:site_name and the
+    // home page title, so nothing argues for showing the bare domain instead.
+    name: SITE.name,
+    alternateName: ['Zephyron', SITE.legalName],
     inLanguage: 'cs',
     publisher: { '@id': `${SITE.url}/#organization` },
   };

@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   title: 'Zephyron Tech: automatizace a interní systémy pro firmy',
   absoluteTitle: true,
   description:
-    'Softwarové studio z Plzně. Automatizujeme ruční práci, stavíme interní systémy a staráme se o IT firmám, které přerostly Excel, ale nepotřebují ERP za miliony.',
+    'Softwarové studio z Plzně. Stavíme interní systémy, automatizujeme ruční práci a děláme weby pro firmy, kterým už nestačí Excel.',
   path: '/',
 });
 
@@ -31,9 +31,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <JsonLd data={faqSchema(homeFaq)} />
       <Hero />
       <TrustStrip />
+      <CaseStudies />
       <PainPoints />
       <Services />
-      <CaseStudies />
       <Comparison />
       <Process />
       <StartupTeaser />

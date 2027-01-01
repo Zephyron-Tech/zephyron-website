@@ -24,12 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    entry('/', 1),
+    entry('/', 1, 'monthly', '2027-01-01'),
     entry('/sluzby', 0.9),
     ...services.map((s) => entry(`/sluzby/${s.slug}`, 0.9, 'monthly', s.updated)),
     ...solutions.map((s) => entry(`/reseni/${s.slug}`, 0.8, 'monthly', s.updated)),
-    entry('/reference', 0.8),
-    ...detailedCaseStudies.map((c) => entry(`/reference/${c.slug}`, 0.7)),
+    entry('/reference', 0.8, 'monthly', '2027-01-01'),
+    ...detailedCaseStudies.map((c) => entry(`/reference/${c.slug}`, 0.7, 'monthly', c.updated)),
     entry('/startup-support', 0.8),
     entry('/o-nas', 0.6),
     entry('/kontakt', 0.7),

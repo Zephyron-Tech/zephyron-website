@@ -18,7 +18,7 @@ export const SITE = {
   // Public profiles that belong to the company (LinkedIn, Firmy.cz, GitHub...).
   // Feeds `sameAs` in the Organization schema; add URLs once the profiles exist.
   sameAs: [
-    'https://www.firmy.cz/neoverena-firma/113896444-zephyron-tech-plzen.html',
+    'https://www.firmy.cz/detail/14088569-zephyron-tech-plzen-jizni-predmesti.html',
     'https://github.com/Zephyron-Tech',
     'https://www.linkedin.com/company/145354009',
   ] as string[],

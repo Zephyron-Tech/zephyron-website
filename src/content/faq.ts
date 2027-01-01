@@ -17,15 +17,7 @@ export const homeFaq: FaqItem[] = [
     a: 'Ne. Napojíme se na to, co už máte, a doplníme, co chybí. Výměnu doporučíme jen tam, kde vás současný nástroj opravdu brzdí.',
   },
   {
-    q: 'Jak rychle uvidíme výsledek?',
-    a: 'Dodáváme po etapách. První část, která šetří čas, obvykle používáte v řádu týdnů, ne měsíců.',
-  },
-  {
     q: 'Co když zadání ještě nemáme promyšlené?',
     a: 'To je běžné. Proto začínáme konzultacemi a analýzou. Zadání s vámi doladíme dřív, než začne vývoj, aby výsledek odpovídal tomu, co opravdu potřebujete.',
-  },
-  {
-    q: 'Staráte se o systém i po dodání?',
-    a: 'Ano. Po spuštění hlídáme provoz, opravujeme chyby, aktualizujeme a systém rozšiřujeme podle toho, jak se firma mění. Rozsah podpory domluvíme podle vašich potřeb.',
   },
 ];

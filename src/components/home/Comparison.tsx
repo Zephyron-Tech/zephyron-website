@@ -7,8 +7,6 @@ const rows: { label: string; values: [string, string, string] }[] = [
   { label: 'Přizpůsobení', values: ['Vy se přizpůsobíte jemu', 'Na míru', 'Na míru, po částech'] },
   { label: 'Cena', values: ['Licence napořád', 'Často miliony', 'Po etapách, známá předem'] },
   { label: 'První výsledek', values: ['Hned, s kompromisy', 'Za měsíce', 'Za týdny'] },
-  { label: 'S kým mluvíte', values: ['S helpdeskem', 'S account manažerem', 'S tím, kdo to staví'] },
-  { label: 'Po spuštění', values: ['Čekáte na další verzi', 'Servisní fronta požadavků', 'Podpora a rozvoj od těch, kdo to postavili'] },
 ];
 
 export function Comparison() {

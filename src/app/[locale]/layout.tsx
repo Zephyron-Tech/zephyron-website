@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     manifest: '/site.webmanifest',
     openGraph: {
-      siteName: 'Zephyron',
+      siteName: SITE.name,
       type: 'website',
       locale: 'cs_CZ',
     },

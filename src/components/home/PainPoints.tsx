@@ -13,20 +13,8 @@ const pains = [
     text: 'Která verze platí, ví jen ten, kdo ji naposledy upravoval.',
   },
   {
-    title: 'Krabice umí jen půlku',
-    text: 'Hotový systém nepokryje, jak pracujete vy. Zbytek se řeší bokem.',
-  },
-  {
     title: 'Přehled je jen v jedné hlavě',
     text: 'Kdo na čem dělá a co hoří, ví jeden člověk. Jeho dovolená je pro firmu riziko.',
-  },
-  {
-    title: 'IT dělá ten, kdo zrovna může',
-    text: 'Účty, zálohy a hesla řeší kolega, který tomu trochu rozumí. Vedle své práce.',
-  },
-  {
-    title: 'Velký dodavatel chce milion',
-    text: 'A rok času. Za systém, ze kterého využijete pětinu.',
   },
 ];
 
@@ -40,8 +28,8 @@ export function PainPoints() {
             lead="Když firma roste, přibývají lidé, zakázky i pobočky. A to, co fungovalo na začátku, najednou brzdí."
           />
           <PrintObject
-            name="macintosh"
-            sizes="(min-width: 1024px) 260px, (min-width: 640px) 160px, 70px"
+            name="hourglass"
+            sizes="(min-width: 1024px) 140px, (min-width: 640px) 100px, 45px"
             className="-mb-2 h-24 w-auto justify-self-end sm:-mb-4 sm:h-44 md:h-56 lg:h-[300px]"
           />
         </div>

@@ -3,10 +3,12 @@ import { Link } from '@/navigation';
 import { listedServices } from '@/content/services';
 import { ServiceIcon } from './ui/ServiceIcon';
 
-export function ServiceCards() {
+/** `order` lists service slugs; without it the cards keep the order of the content file. */
+export function ServiceCards({ order }: { order?: string[] }) {
+  const items = order ? order.map((slug) => listedServices.find((s) => s.slug === slug)!) : listedServices;
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {listedServices.map((s) => (
+      {items.map((s) => (
         <Link
           key={s.slug}
           href={`/sluzby/${s.slug}`}

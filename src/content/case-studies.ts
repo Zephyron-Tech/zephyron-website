@@ -51,6 +51,8 @@ export interface CaseStudy {
   facts?: { value: string; label: string }[];
   /** A client's own words, with their consent. */
   quote?: { text: string; name: string; role: string };
+  /** When the case page last changed (YYYY-MM-DD); feeds the sitemap. */
+  updated?: string;
   /** Projects without detail content render as a card only (no /reference/[slug] page). */
   detail?: {
     problem: string[];
@@ -153,6 +155,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'salty-road-meet',
+    updated: '2027-01-01',
     name: 'Salty Road Meet',
     client: 'Salty Road Meet, Prachatice',
     kicker: 'Web a systém pro pořádání autosrazu',
@@ -266,6 +269,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'belehrad-76',
+    updated: '2027-01-01',
     name: 'Bělehrad 76',
     client: 'CATEVIO s.r.o.',
     kicker: 'E-shop s limitovanou edicí slivovice',
@@ -397,6 +401,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'autoskola-falar',
+    updated: '2027-01-01',
     name: 'Autoškola Falář',
     client: 'Autoškola Falář, Vimperk',
     kicker: 'První web autoškoly a péče o něj',
@@ -461,6 +466,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'esn-uwb',
+    updated: '2027-01-01',
     name: 'ESN UWB Pilsen',
     client: 'Erasmus Student Network UWB Pilsen',
     kicker: 'Web, který si spolek spravuje sám',
