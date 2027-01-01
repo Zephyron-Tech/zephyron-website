@@ -2,8 +2,8 @@ import { solutions } from '@/content/solutions';
 import { SectionHeader } from '../ui/SectionHeader';
 import { SolutionLinkTile } from '../SolutionLinkTile';
 
-// The concrete problems we solve, each with its own page. The pain points
-// above say what hurts; these tiles say where to read what changes.
+// The concrete problems we solve, each with its own page. The home page only
+// names them under the services; here each says what changes.
 export function Solutions() {
   return (
     <section className="section-y">

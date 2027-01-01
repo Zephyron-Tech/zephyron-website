@@ -113,7 +113,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         // Set in a white card, as the picture on every case card is.
         <div className="container-page">
           <div className="rounded-3xl bg-card p-2.5 sm:p-3">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-paper-2">
+            <div className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-paper-2">
               <Image
                 src={c.image}
                 alt={`${c.name}: ukázka`}

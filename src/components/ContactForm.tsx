@@ -6,13 +6,15 @@ import { track } from '@vercel/analytics';
 import { ArrowRight, Check } from 'lucide-react';
 import { Link } from '@/navigation';
 import { Button } from './ui/Button';
+import { SITE } from '@/content/site';
 import { sendContact, type ContactResult } from '@/app/actions/contact';
 import { COMPANY_SIZES, CONTACT_FROM_KEY, TOPICS, type Topic } from '@/lib/contact-options';
 
-// Fields are a tone inside the white card, not boxes drawn with lines; focus
-// lifts them to the card colour with a single accent border.
+// Fields are a tone inside the white card with a thin outline, so their edges
+// stay visible to everyone; focus lifts them to the card colour and turns the
+// outline accent.
 const field =
-  'mt-1.5 w-full rounded-xl border border-transparent bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-[background-color,border-color,box-shadow] duration-150 focus:border-accent focus:bg-card focus:outline-none';
+  'mt-1.5 w-full rounded-xl border border-field bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-muted transition-[background-color,border-color,box-shadow] duration-150 focus:border-accent focus:bg-card focus:outline-none';
 const fieldErr = 'border-err! bg-card!';
 const label = 'block text-sm font-medium text-ink';
 
@@ -26,15 +28,16 @@ const pill = (on: boolean) =>
   }`;
 
 export function ContactForm({
-  defaultTopic = 'automatizace',
+  defaultTopic,
   termNames = {},
 }: {
+  /** Preselected topic. Left out, nothing is chosen for the visitor. */
   defaultTopic?: Topic;
   /** Glossary slug → term name (from termNames()), passed in so the glossary stays out of the bundle. */
   termNames?: Record<string, string>;
 }) {
   const t = useTranslations('form');
-  const [topic, setTopic] = useState<Topic>(defaultTopic);
+  const [topic, setTopic] = useState<Topic | ''>(defaultTopic ?? '');
   const [size, setSize] = useState<string>(defaultTopic === 'startup' ? 'startup' : '');
   const [status, setStatus] = useState<'idle' | 'sent' | 'invalid' | 'error'>('idle');
   const [pending, startTransition] = useTransition();
@@ -96,6 +99,12 @@ export function ContactForm({
     };
   }
 
+  // A mistyped address is worth saying right away; an empty field is not.
+  function checkEmail(e: React.FocusEvent<HTMLInputElement>) {
+    const v = e.currentTarget.value.trim();
+    if (v && !EMAIL.test(v)) setErrors((prev) => ({ ...prev, email: t('emailInvalid') }));
+  }
+
   function errorText(name: FieldName) {
     return errors[name] ? (
       <span id={`${name}-error`} className="mt-1.5 block text-[13px] font-normal text-err">
@@ -134,7 +143,7 @@ export function ContactForm({
         return { success: false, error: 'send' };
       });
       if (res.success) {
-        track('contact_form_sent', { topic });
+        track('contact_form_sent', { topic: topic || 'jine' });
         setStatus('sent');
       } else {
         setStatus(res.error === 'invalid' ? 'invalid' : 'error');
@@ -176,6 +185,7 @@ export function ContactForm({
                 onChange={() => {
                   setTopic(tp);
                   if (tp === 'startup') setSize('startup');
+                  else if (size === 'startup') setSize('');
                 }}
                 className="sr-only"
               />
@@ -195,6 +205,7 @@ export function ContactForm({
           {t('email')}
           <input
             {...fieldProps('email')}
+            onBlur={checkEmail}
             type="email"
             autoComplete="email"
             className={`${field} ${errors.email ? fieldErr : ''}`}
@@ -249,7 +260,15 @@ export function ContactForm({
 
       {(status === 'invalid' || status === 'error') && (
         <p role="alert" className="mt-5 rounded-xl bg-err-soft px-4 py-3 text-sm text-err">
-          {status === 'invalid' ? t('invalid') : t('error')}
+          {status === 'invalid'
+            ? t('invalid')
+            : t.rich('error', {
+                mail: (chunks) => (
+                  <a href={`mailto:${SITE.email}`} className="font-medium underline underline-offset-2">
+                    {chunks}
+                  </a>
+                ),
+              })}
         </p>
       )}
 

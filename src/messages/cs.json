@@ -37,8 +37,8 @@
     "name": "Jméno a příjmení",
     "email": "E-mail",
     "phone": "Telefon (nepovinné)",
-    "company": "Firma",
-    "companySize": "Velikost firmy",
+    "company": "Firma (nepovinné)",
+    "companySize": "Velikost firmy (nepovinné)",
     "sizes": {
       "1-9": "1–9 lidí",
       "10-49": "10–49 lidí",
@@ -46,7 +46,7 @@
       "250+": "250 a více",
       "startup": "Startup / zatím jen nápad"
     },
-    "topic": "S čím potřebujete pomoct?",
+    "topic": "S čím potřebujete pomoct? (nepovinné)",
     "topics": {
       "automatizace": "Automatizace procesů",
       "system": "Interní systém / aplikace",
@@ -64,7 +64,7 @@
     "successTitle": "Díky, máme to.",
     "successBody": "Ozveme se obvykle do jednoho pracovního dne.",
     "successNext": "Mezitím se podívejte na reference",
-    "error": "Odeslání se nepovedlo. Napište nám prosím přímo na hello@zephyron.tech.",
+    "error": "Odeslání se nepovedlo. Napište nám prosím přímo na <mail>hello@zephyron.tech</mail>.",
     "invalid": "Vyplňte prosím jméno, platný e-mail a popis situace.",
     "required": "Tohle pole prosím vyplňte.",
     "emailInvalid": "Zkontrolujte prosím e-mail, něco v něm chybí.",
@@ -73,6 +73,7 @@
   "notFound": {
     "title": "Tahle stránka neexistuje.",
     "body": "Odkaz je špatně, nebo jsme stránku přesunuli.",
-    "back": "Zpět na úvod"
+    "back": "Zpět na úvod",
+    "links": "Možná hledáte"
   }
 }

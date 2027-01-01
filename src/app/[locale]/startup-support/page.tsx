@@ -107,7 +107,7 @@ export default async function StartupSupportPage({ params }: { params: Promise<{
         <div className="container-page">
           <SectionHeader title="S kým se právě rozjíždíme" />
           <div className="mt-10 sm:mt-14">
-            <CaseCards items={startups} showMeta={false} />
+            <CaseCards items={startups} showStatus />
           </div>
         </div>
       </section>

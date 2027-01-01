@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import { PageHero } from '@/components/PageHero';
 import { ServiceCards } from '@/components/ServiceCards';
+import { Solutions } from '@/components/home/Solutions';
 import { Process } from '@/components/Process';
 import { FinalCta } from '@/components/FinalCta';
 import { Button } from '@/components/ui/Button';
@@ -32,9 +33,11 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
       </PageHero>
       <section className="section-y">
         <div className="container-page">
+          <h2 className="sr-only">Přehled služeb</h2>
           <ServiceCards />
         </div>
       </section>
+      <Solutions />
       <Process />
       <FinalCta />
     </>

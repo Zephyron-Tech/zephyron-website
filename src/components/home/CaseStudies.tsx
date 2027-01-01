@@ -15,17 +15,23 @@ export function CaseStudies() {
             title="Co už běží"
             lead="Od systému pro pořadatele akce přes e-shop po web autoškoly. Celé od návrhu po provoz."
           />
-          <Button href="/reference" variant="secondary" arrow className="hidden shrink-0 md:inline-flex">
+          {/* Hidden through a wrapper: the button's own display class would win over `hidden`. */}
+          <div className="hidden shrink-0 md:block">
+            <Button href="/reference" variant="secondary" arrow>
+              Všechny reference
+            </Button>
+          </div>
+        </div>
+        {/* Two cases are enough on a phone; the button below leads to the rest. */}
+        <div className="mt-10 md:mt-14 max-md:[&>div>*:nth-child(n+3)]:hidden">
+          <CaseCards items={items} featuredFirst />
+        </div>
+        {/* On a phone the way on comes after the cards, not before them. */}
+        <div className="mt-6 md:hidden">
+          <Button href="/reference" variant="secondary" arrow className="w-full">
             Všechny reference
           </Button>
         </div>
-        <div className="mt-10 md:mt-14">
-          <CaseCards items={items} featuredFirst showMeta={false} />
-        </div>
-        {/* On a phone the way on comes after the cards, not before them. */}
-        <Button href="/reference" variant="secondary" arrow className="mt-6 w-full md:hidden">
-          Všechny reference
-        </Button>
       </div>
     </section>
   );

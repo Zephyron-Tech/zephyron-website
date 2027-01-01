@@ -28,14 +28,14 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
       <PageHero
         art="key"
         crumbs={[{ name: 'Reference' }]}
-        title="Projekty, které už běží"
+        title="Co jsme postavili a co právě stavíme"
         lead="Systémy pro klienty, vlastní produkty i startupy, kterým děláme technického partnera. U každého popisujeme, s čím zadavatel přišel a co jsme postavili."
       />
       <section className="section-y">
         <div className="container-page">
           <SectionHeader title="Pro klienty" lead="Systémy, e-shopy a weby, které jsme dodali a které běží." />
           <div className="mt-12">
-            <CaseCards items={clientWork} showMeta={false} />
+            <CaseCards items={clientWork} showStatus />
           </div>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
             lead="Systémy, které vyvíjíme sami nebo ve spolupráci s partnery z veřejné správy a výzkumu."
           />
           <div className="mt-12">
-            <CaseCards items={ownWork} featuredFirst showMeta={false} />
+            <CaseCards items={ownWork} showStatus />
           </div>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
             </Link>
           </div>
           <div className="mt-12">
-            <CaseCards items={startups} showMeta={false} />
+            <CaseCards items={startups} showStatus />
           </div>
         </div>
       </section>

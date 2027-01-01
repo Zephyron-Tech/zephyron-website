@@ -8,28 +8,28 @@ interface CaseCardsProps {
   items: CaseStudy[];
   /** First item spans the row, picture beside its text. */
   featuredFirst?: boolean;
-  /** Category and status line; the landing page leaves it out. */
-  showMeta?: boolean;
+  /** Running, in development or in preparation; for lists that mix them. */
+  showStatus?: boolean;
 }
 
 // Each case is its own white card one tone step above the page, the picture
 // inset in it, so neighbouring projects never run together.
-export function CaseCards({ items, featuredFirst = false, showMeta = true }: CaseCardsProps) {
+export function CaseCards({ items, featuredFirst = false, showStatus = false }: CaseCardsProps) {
   return (
     <div className="grid gap-5 md:grid-cols-2">
       {items.map((c, i) => (
-        <CaseCard key={c.slug} item={c} wide={featuredFirst && i === 0} showMeta={showMeta} />
+        <CaseCard key={c.slug} item={c} wide={featuredFirst && i === 0} showStatus={showStatus} />
       ))}
     </div>
   );
 }
 
-function CaseCard({ item, wide, showMeta }: { item: CaseStudy; wide: boolean; showMeta: boolean }) {
+function CaseCard({ item, wide, showStatus }: { item: CaseStudy; wide: boolean; showStatus: boolean }) {
   const body = (
     <>
-      <div
-        className={`relative aspect-[16/10] overflow-hidden rounded-2xl bg-paper-2 ${wide ? 'md:aspect-auto md:min-h-[360px]' : ''}`}
-      >
+      {/* The proportions of the website screenshots: no logo or menu is cut at the
+          sides. Taller pictures lose a strip at the bottom instead. */}
+      <div className={`relative aspect-[2/1] overflow-hidden rounded-2xl bg-paper-2 ${wide ? 'md:self-center' : ''}`}>
         {item.image ? (
           <Image
             src={item.image}
@@ -54,15 +54,15 @@ function CaseCard({ item, wide, showMeta }: { item: CaseStudy; wide: boolean; sh
         )}
       </div>
       <div className={`px-3 pb-4 pt-5 sm:px-4 ${wide ? 'md:self-center md:py-6 md:pl-6 md:pr-4' : ''}`}>
-        {showMeta && (
-          <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
-            <span>{item.category}</span>
-            <span aria-hidden>·</span>
-            <span className={item.status === 'V provozu' ? 'text-ok' : ''}>{item.status}</span>
-          </div>
-        )}
         <h3 className={`text-ink transition-colors duration-300 group-hover:text-accent ${wide ? 'text-3xl' : 'text-2xl'}`}>{item.name}</h3>
         <p className="mt-1 text-sm text-muted">{item.kicker}</p>
+        {showStatus && (
+          <p
+            className={`mt-3 inline-flex rounded-full bg-paper px-3 py-1 text-[13px] font-medium ${item.status === 'V provozu' ? 'text-ok' : 'text-ink-2'}`}
+          >
+            {item.status}
+          </p>
+        )}
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-2">{item.summary}</p>
         {/* The first measured outcome, when the case has one. */}
         {item.facts?.[0] && (

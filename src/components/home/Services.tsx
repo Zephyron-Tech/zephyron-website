@@ -1,3 +1,5 @@
+import { Link } from '@/navigation';
+import { solutions } from '@/content/solutions';
 import { SectionHeader } from '../ui/SectionHeader';
 import { ServiceCards } from '../ServiceCards';
 
@@ -12,6 +14,20 @@ export function Services() {
         <div className="mt-10 sm:mt-14">
           <ServiceCards />
         </div>
+        {/* The concrete problems, each with its own page; described in full on /sluzby. */}
+        <h3 className="mt-10 text-xl text-ink">Nejčastěji řešíme</h3>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {solutions.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/reseni/${s.slug}`}
+                className="inline-flex min-h-10 items-center rounded-full bg-card px-4 text-[15px] text-ink transition-colors duration-200 hover:bg-accent hover:text-white pointer-coarse:min-h-11"
+              >
+                {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

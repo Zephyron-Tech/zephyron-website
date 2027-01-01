@@ -16,17 +16,22 @@ export function Team() {
               </>
             }
           />
-          <Button href="/o-nas" variant="secondary" arrow className="hidden shrink-0 md:inline-flex">
-            Více o nás
-          </Button>
+          {/* Hidden through a wrapper: the button's own display class would win over `hidden`. */}
+          <div className="hidden shrink-0 md:block">
+            <Button href="/o-nas" variant="secondary" arrow>
+              Více o nás
+            </Button>
+          </div>
         </div>
         <div className="mt-10 md:mt-14">
           <TeamCards />
         </div>
         {/* On a phone the way on comes after the cards, not before them. */}
-        <Button href="/o-nas" variant="secondary" arrow className="mt-6 w-full md:hidden">
-          Více o nás
-        </Button>
+        <div className="mt-6 md:hidden">
+          <Button href="/o-nas" variant="secondary" arrow className="w-full">
+            Více o nás
+          </Button>
+        </div>
       </div>
     </section>
   );

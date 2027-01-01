@@ -10,7 +10,17 @@ interface Pain {
 // On a phone a set of short cards (the pains, a service's deliverables) is a
 // swipe row: one card and the edge of the next, snapping card by card, with a
 // quiet position marker below. From sm up the same list is a grid, so nothing
-// is duplicated for screen readers.
+// is duplicated for screen readers. The last row always fills the width: six
+// tracks under three columns let a leftover pair take half each.
+function spans(i: number, n: number) {
+  const two = n % 2 === 1 && i === n - 1 ? 'sm:max-lg:col-span-2' : '';
+  const rest = n % 3;
+  const inRest = i >= n - rest;
+  const three = !inRest ? 'lg:col-span-2' : rest === 2 ? 'lg:col-span-3' : 'lg:col-span-6';
+  // Four read better as two and two than as three and a wide one.
+  return `${two} ${n === 4 ? 'lg:col-span-3' : three}`;
+}
+
 export function PainCarousel({ pains, label }: { pains: Pain[]; label: string }) {
   const list = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
@@ -41,10 +51,13 @@ export function PainCarousel({ pains, label }: { pains: Pain[]; label: string })
         ref={list}
         tabIndex={0}
         aria-label={label}
-        className="bleed-x flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        className="bleed-x flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden"
       >
-        {pains.map((p) => (
-          <li key={p.title} className="w-[82%] shrink-0 snap-start rounded-2xl bg-card p-6 sm:w-auto sm:p-7">
+        {pains.map((p, i) => (
+          <li
+            key={p.title}
+            className={`w-[82%] shrink-0 snap-start rounded-2xl bg-card p-6 sm:w-auto sm:p-7 ${spans(i, pains.length)}`}
+          >
             <h3 className="text-xl text-ink">{p.title}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{p.text}</p>
           </li>

@@ -78,6 +78,15 @@ export function CopyEmail({ tone = 'light', className = '' }: CopyEmailProps) {
       <p aria-live="polite" className={`mt-2.5 text-[13px] ${onAccent ? 'text-white/85' : 'text-muted'}`}>
         {icon === 'checked' ? 'Zkopírováno do schránky' : 'Kliknutím zkopírujete e-mail'}
       </p>
+      {/* Phones and tablets: copying alone leaves you to find the mail app, so offer it too. */}
+      <a
+        href={`mailto:${SITE.email}`}
+        className={`mt-1 hidden min-h-11 items-center text-[15px] font-medium underline underline-offset-4 pointer-coarse:inline-flex ${
+          onAccent ? 'text-white decoration-white/40' : 'text-ink decoration-line-strong'
+        }`}
+      >
+        Otevřít v poště
+      </a>
     </div>
   );
 }

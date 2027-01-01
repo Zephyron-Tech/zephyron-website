@@ -8,9 +8,9 @@ const promises = ['Úvodní konzultace zdarma', 'Pevná cena za každou etapu', 
 export function Hero() {
   return (
     <section data-hero className="relative overflow-hidden">
-      <div className="container-page relative grid items-center gap-10 pb-10 pt-8 sm:pt-12 md:pb-14 md:pt-16 [@media(max-height:500px)]:pt-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12 lg:pb-16 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)] xl:gap-16">
+      <div className="container-page relative grid items-center gap-10 pb-10 pt-8 sm:pt-12 md:pb-14 md:pt-16 [@media(max-height:500px)]:pt-6 md:grid-cols-[minmax(0,1fr)_230px] lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12 lg:pb-16 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)] xl:gap-16">
         <div>
-          <h1 className="text-[clamp(32px,min(8.4vw,11svh),60px)] leading-[1.04] text-ink lg:text-[clamp(40px,3.9vw,56px)]">
+          <h1 className="text-[clamp(32px,min(8.4vw,11svh),60px)] leading-[1.04] text-ink md:text-[clamp(32px,min(5.4vw,11svh),52px)] lg:text-[clamp(40px,3.9vw,56px)]">
             <span className="block text-balance">Zvládnete víc zakázek se stejným týmem.</span>{' '}
             <span className="block text-balance text-accent">Ruční práci za vás převezme software na míru.</span>
           </h1>
@@ -24,7 +24,7 @@ export function Hero() {
             </Button>
             <Link
               href="/reference"
-              className="tap self-center text-[15px] sm:self-auto font-medium text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-[6px] transition-colors hover:decoration-ink"
+              className="tap self-center whitespace-nowrap text-[15px] sm:self-auto font-medium text-ink underline decoration-line-strong decoration-[1.5px] underline-offset-[6px] transition-colors hover:decoration-ink"
             >
               Podívat se na reference
             </Link>
@@ -40,7 +40,7 @@ export function Hero() {
         </div>
 
         {/* The typewriter: the manual work the headline hands over to software, printed in the site's ink. */}
-        <PrintObject name="typewriter" sizes="(min-width: 1280px) 420px, 340px" className="rise rise-3 hidden h-auto w-full lg:block" />
+        <PrintObject name="typewriter" sizes="(min-width: 1280px) 420px, (min-width: 1024px) 340px, (min-width: 768px) 230px, 0px" className="rise rise-3 hidden h-auto w-full md:block" />
       </div>
     </section>
   );

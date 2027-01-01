@@ -26,7 +26,7 @@ export function StartupTeaser() {
             Vybraným startupům děláme dlouhodobého technického partnera. Podmínky přizpůsobujeme fázi projektu.
           </p>
 
-          <ul className="mt-8 max-w-xl space-y-4 rounded-2xl bg-night-2 p-6 sm:p-7">
+          <ul className="mt-8 max-w-xl space-y-4 max-sm:hidden rounded-2xl bg-night-2 p-6 sm:p-7">
             {offers.map((o) => (
               <li key={o} className="flex items-start gap-4">
                 <span

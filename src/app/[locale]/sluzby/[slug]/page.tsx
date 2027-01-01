@@ -26,6 +26,10 @@ import { pageMetadata } from '@/lib/seo';
 
 type Params = { locale: string; slug: string };
 
+// Links inside running text: coloured and underlined, so they do not read as plain words.
+const TEXT_LINK =
+  'text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent';
+
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => services.map((s) => ({ locale, slug: s.slug })));
 }
@@ -113,7 +117,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             ))}
             {local && (
               <p>
-                Sídlíme v Plzni. <Link href={`/sluzby/${local.slug}`}>{local.title}</Link>: jak to vypadá pro firmy z Plzně a okolí.
+                Sídlíme v Plzni. <Link href={`/sluzby/${local.slug}`} className={TEXT_LINK}>{local.title}</Link>: jak to vypadá pro firmy z Plzně a okolí.
               </p>
             )}
             {topics.length > 0 && (
@@ -122,7 +126,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 {topics.map((tp, i) => (
                   <span key={tp.slug}>
                     {i > 0 && ', '}
-                    <Link href={`/sluzby/${tp.slug}`}>{tp.title}</Link>
+                    <Link href={`/sluzby/${tp.slug}`} className={TEXT_LINK}>
+                      {tp.title}
+                    </Link>
                   </span>
                 ))}
                 .
@@ -232,7 +238,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <div className="container-page">
             <SectionHeader title="Na čem jsme to už dělali" />
             <div className="mt-10 sm:mt-14">
-              <CaseCards items={related} showMeta={false} />
+              <CaseCards items={related} showStatus />
             </div>
           </div>
         </section>

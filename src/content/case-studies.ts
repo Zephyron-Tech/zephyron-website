@@ -210,7 +210,6 @@ export const caseStudies: CaseStudy[] = [
       'Web pro místní i zahraniční studenty s aktualitami, galerií a partnery. Spravuje ho tým, který se každý rok mění.',
     image: '/screenshots/esnuwb.webp',
     tags: ['Web', 'CMS'],
-    facts: [{ value: 'Desítky', label: 'úprav obsahu zvládl tým sám, bez programátora' }],
     detail: {
       problem: [
         'Původní web byl zastaralý a jeho autor nedostupný, takže ho neměl kdo upravit.',
@@ -221,6 +220,7 @@ export const caseStudies: CaseStudy[] = [
         'Anglický web se samostatnými cestami pro místní a zahraniční studenty, s aktualitami, galerií a partnery.',
         'Obsah upravují členové spolku přes CMS bez znalosti programování.',
       ],
+      result: ['Desítky úprav obsahu zvládl tým sám, bez programátora.'],
       stack: ['Next.js', 'TypeScript', 'CMS', 'Vercel'],
       services: ['weby-a-aplikace'],
     },

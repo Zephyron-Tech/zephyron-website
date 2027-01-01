@@ -42,6 +42,10 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         }
       >
         <CopyEmail />
+        {/* Until the aside stands beside the form (lg), the number sits up here, not under it. */}
+        <div className="mt-5 max-w-sm lg:hidden">
+          <PhoneTile />
+        </div>
       </PageHero>
 
       <section className="section-y">
@@ -122,17 +126,25 @@ function NextSteps() {
   );
 }
 
+function PhoneTile() {
+  return (
+    <ContactTile
+      tone="card"
+      icon={Phone}
+      label="Telefon"
+      value={SITE.phone}
+      href={`tel:${SITE.phone.replace(/\s/g, '')}`}
+    />
+  );
+}
+
 // The e-mail is large in the header already; here the phone and the company.
 function DirectContact() {
   return (
     <div className="grid gap-3">
-      <ContactTile
-        tone="card"
-        icon={Phone}
-        label="Telefon"
-        value={SITE.phone}
-        href={`tel:${SITE.phone.replace(/\s/g, '')}`}
-      />
+      <div className="max-lg:hidden">
+        <PhoneTile />
+      </div>
       <ContactTile
         tone="card"
         icon={MapPin}
