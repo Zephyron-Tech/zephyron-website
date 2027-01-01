@@ -265,7 +265,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'belehrad-76',
     name: 'Bělehrad 76',
-    client: 'PAM Services, s.r.o.',
+    client: 'CATEVIO s.r.o.',
     kicker: 'E-shop s limitovanou edicí slivovice',
     category: 'Pro klienta',
     status: 'V provozu',
