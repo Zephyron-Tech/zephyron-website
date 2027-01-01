@@ -333,18 +333,18 @@ export const services: Service[] = [
     icon: 'web',
     art: 'radio',
     short:
-      'Firemní weby od 20 000 Kč bez DPH, e-shopy a webové aplikace. Rychle se načtou na mobilu a obsah si upravíte sami.',
+      'Firemní weby od 20 000 Kč bez DPH, e-shopy a webové aplikace. Rychle se načtou na mobilu a dají se najít na Googlu.',
     metaTitle: 'Tvorba webových stránek Plzeň od 20 000 Kč',
     metaDescription:
-      'Tvorba webových stránek a e-shopů pro firmy z Plzně i celé ČR. Firemní web od 20 000 Kč bez DPH, rychlý na mobilu, s obsahem, který si upravíte sami.',
+      'Tvorba webových stránek a e-shopů pro firmy z Plzně i celé ČR. Firemní web od 20 000 Kč bez DPH, rychlý na mobilu a připravený pro Google. Konzultace zdarma.',
     heroTitle: 'Tvorba webových stránek a e-shopů v Plzni',
     heroLead:
-      'Navrhneme a postavíme web na míru, který se rychle načte na mobilu a dá se najít na Googlu. Texty a fotky si pak měníte sami. Pracujeme pro firmy z Plzně i celé republiky.',
+      'Navrhneme a postavíme web na míru, který se rychle načte na mobilu a dá se najít na Googlu. Na přání přidáme administraci, ve které si texty a fotky měníte sami. Pracujeme pro firmy z Plzně i celé republiky.',
     intro: {
       title: 'Kolik stojí a co zahrnuje tvorba webových stránek?',
       body: [
         'Jednoduchý firemní web stavíme od 20 000 Kč bez DPH. Zahrnuje návrh podle vaší značky, zobrazení na mobilu, poptávkový formulář, základní nastavení pro Google a spuštění. Přesnou cenu znáte dřív, než začneme.',
-        'Když web potřebuje víc, přidáme e-shop, přihlášky, rezervace nebo klientskou zónu. Web i aplikace stojí na stejném základu, takže můžete začít malým webem a rozšířit ho později.',
+        'Když web potřebuje víc, přidáme administraci pro vlastní úpravy, e-shop, přihlášky, rezervace nebo klientskou zónu. Cenu znáte vždy předem. Web i aplikace stojí na stejném základu, takže můžete začít malým webem a rozšířit ho později.',
       ],
     },
     pains: [
@@ -360,7 +360,7 @@ export const services: Service[] = [
       },
       {
         title: 'Obsah ve vašich rukou',
-        text: 'Texty, fotky a aktuality upravíte sami v jednoduché administraci.',
+        text: 'Na přání přidáme jednoduchou administraci (CMS), ve které texty, fotky a aktuality upravíte sami.',
       },
       {
         title: 'Připravený pro Google',
@@ -383,7 +383,7 @@ export const services: Service[] = [
     faq: [
       {
         q: 'Kolik stojí tvorba webových stránek?',
-        a: 'Jednoduchý firemní web stavíme od 20 000 Kč bez DPH. E-shop, přihlášky nebo napojení na další systémy naceníme podle rozsahu. Cenu vždy znáte předem.',
+        a: 'Jednoduchý firemní web stavíme od 20 000 Kč bez DPH. Administraci (CMS), e-shop, přihlášky nebo napojení na další systémy naceníme podle rozsahu. Cenu vždy znáte předem.',
       },
       {
         q: 'Jak dlouho trvá nový web?',
@@ -391,7 +391,7 @@ export const services: Service[] = [
       },
       {
         q: 'Můžeme si web upravovat sami?',
-        a: 'Ano. Texty, fotky a aktuality měníte v administraci. Programátora potřebujete jen na nové funkce.',
+        a: 'Ano, když k webu přidáme administraci (CMS). V základní ceně není, naceníme ji podle toho, co chcete měnit. Bez ní úpravy uděláme za vás podle domluvy.',
       },
       {
         q: 'Předěláte náš starý web?',
@@ -414,7 +414,7 @@ export const services: Service[] = [
         { title: 'Úvodní hovor', text: 'Zdarma. Řeknete, co má web umět a pro koho je. My řekneme, kolik by to zhruba stálo.' },
         { title: 'Návrh', text: 'Domluvíme obsah, přesnou cenu a termín. Vzhled uvidíte dřív, než začneme stavět.' },
         { title: 'Stavba', text: 'Web průběžně vidíte na zkušební adrese a můžete ho připomínkovat.' },
-        { title: 'Spuštění a péče', text: 'Web spustíme a ukážeme vám, jak ho upravovat. Když chcete, staráme se o něj dál.' },
+        { title: 'Spuštění a péče', text: 'Web spustíme a zkontrolujeme, že vše funguje. Když chcete, staráme se o něj dál.' },
       ],
     },
     finalCta: {
@@ -428,9 +428,9 @@ export const services: Service[] = [
         note: 'Bez DPH. Návrh, zobrazení na mobilu, poptávkový formulář, základní nastavení pro Google a spuštění.',
       },
       {
-        title: 'E-shop nebo web s přihláškami',
+        title: 'E-shop, přihlášky nebo administrace',
         price: 'podle rozsahu',
-        note: 'Záleží na počtu produktů, platbách, dopravě a napojení na další systémy.',
+        note: 'Administrace (CMS) pro vlastní úpravy, počet produktů, platby, doprava a napojení na další systémy.',
       },
       {
         title: 'Provoz a údržba',
