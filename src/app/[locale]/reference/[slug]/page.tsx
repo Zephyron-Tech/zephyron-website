@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '@/navigation';
 import { detailedCaseStudies, getCaseStudy } from '@/content/case-studies';
 import { getService } from '@/content/services';
 import { routing } from '@/i18n/routing';
 import { PageHero } from '@/components/PageHero';
 import { ServiceLinkTile } from '@/components/ServiceLinkTile';
+import { Button } from '@/components/ui/Button';
 import { TermChip } from '@/components/TermChip';
+import { CaseChapters, CaseCover, CaseReplaces } from '@/components/CaseShowcase';
 import { PartnerLogos } from '@/components/PartnerLogos';
 import { FinalCta } from '@/components/FinalCta';
 import { JsonLd } from '@/components/JsonLd';
@@ -67,94 +68,89 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         ])}
       />
       <JsonLd data={caseStudySchema(c)} />
-      <PageHero crumbs={[{ name: 'Reference', href: '/reference' }, { name: c.name }]} title={c.name} lead={c.summary}>
-        <dl className="grid max-w-3xl gap-5 rounded-2xl bg-card p-5 sm:grid-cols-[1fr_auto_1.4fr] sm:gap-8 sm:p-6">
-          <div>
-            <dt className="text-xs text-muted">Klient</dt>
-            <dd className="mt-1 font-medium text-ink">{c.client}</dd>
+      <PageHero
+        crumbs={[{ name: 'Reference', href: '/reference' }, { name: c.name }]}
+        title={c.name}
+        lead={c.summary}
+        media={<CaseCover study={c} />}
+        aside={
+          <div className="flex flex-col gap-5 rounded-2xl bg-card p-5 sm:max-lg:flex-row sm:max-lg:items-center sm:max-lg:justify-between sm:p-6">
+            <dl className="flex flex-col gap-4 sm:max-lg:flex-row sm:max-lg:gap-10">
+              <div>
+                <dt className="text-xs text-muted">Klient</dt>
+                <dd className="mt-1 font-medium text-ink">{c.client}</dd>
+              </div>
+              {/* Said only when the project does not run yet; a running one has the link. */}
+              {c.status !== 'V provozu' && (
+                <div>
+                  <dt className="text-xs text-muted">Stav</dt>
+                  <dd className="mt-1 font-medium text-ink">{c.status}</dd>
+                </div>
+              )}
+              <div>
+                <dt className="text-xs text-muted">Oblast</dt>
+                <dd className="mt-1.5 flex flex-wrap gap-1.5">
+                  {c.tags.map((t) => (
+                    <TermChip key={t} label={t} tone="paper" />
+                  ))}
+                </dd>
+              </div>
+            </dl>
+            {c.url && (
+              <Button href={c.url} arrow className="shrink-0">
+                Navštívit {new URL(c.url).hostname.replace(/^www\./, '')}
+              </Button>
+            )}
           </div>
-          <div>
-            <dt className="text-xs text-muted">Stav</dt>
-            <dd className={`mt-1 font-medium ${c.status === 'V provozu' ? 'text-ok' : 'text-ink'}`}>{c.status}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-muted">Oblast</dt>
-            <dd className="mt-1.5 flex flex-wrap gap-1.5">
-              {c.tags.map((t) => (
-                <TermChip key={t} label={t} tone="paper" />
-              ))}
-            </dd>
-          </div>
-        </dl>
-        {c.url && (
-          <a
-            href={c.url}
-            target="_blank"
-            rel="noopener"
-            className="group mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-accent"
-          >
-            Navštívit web {new URL(c.url).hostname.replace(/^www\./, '')}
-            <ArrowUpRight
-              size={16}
-              aria-hidden
-              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </a>
-        )}
+        }
+      >
         {c.partners && (
-          <div className="mt-8">
+          <div>
             <div className="text-sm font-medium text-ink-2">Ve spolupráci s</div>
             <PartnerLogos partners={c.partners} className="mt-4" />
           </div>
         )}
       </PageHero>
 
-      {c.image && (
-        // Set in a white card, as the picture on every case card is.
-        <div className="container-page">
-          <div className="rounded-3xl bg-card p-2.5 sm:p-3">
-            <div className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-paper-2">
-              <Image
-                src={c.image}
-                alt={`${c.name}: ukázka`}
-                fill
-                priority
-                sizes="(min-width: 1200px) 1120px, 100vw"
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="container-page section-y">
+      <div className="container-page pt-6 md:pt-10">
         <div className="prose-z">
           <Block label="Výchozí situace">
             {d.problem.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </Block>
-          <Block label="Co jsme postavili">
-            {d.solution.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            {d.pipeline && (
-              <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {d.pipeline.map((st) => (
-                  <li key={st.title} className="rounded-2xl bg-card p-5">
-                    <div className="font-display text-base font-semibold leading-snug text-ink">{st.title}</div>
-                    <div className="mt-1 text-[13px] text-muted">{st.sub}</div>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </Block>
+          {!d.replaces && (
+            <Block label="Co jsme postavili">
+              {d.solution.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              {d.pipeline && (
+                <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {d.pipeline.map((st) => (
+                    <li key={st.title} className="rounded-2xl bg-card p-5">
+                      <div className="font-display text-base font-semibold leading-snug text-ink">{st.title}</div>
+                      <div className="mt-1 text-[13px] text-muted">{st.sub}</div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </Block>
+          )}
+        </div>
+      </div>
+
+      {d.replaces && <CaseReplaces replaces={d.replaces} text={d.solution} />}
+
+      {d.chapters && <CaseChapters chapters={d.chapters} note={d.chaptersNote} />}
+
+      <div className={`container-page pb-4 md:pb-6 ${d.chapters ? 'pt-8 md:pt-12' : ''}`}>
+        <div className="prose-z">
           {c.facts && c.facts.length > 0 && (
             <Block label="V číslech">
               <dl className="not-prose grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {c.facts.map((f) => (
                   // Label first for screen readers, number first on screen.
-                  <div key={f.label} className="flex flex-col-reverse rounded-2xl bg-card p-6">
+                  <div key={f.label} className="flex flex-col-reverse justify-end rounded-2xl bg-card p-6">
                     <dt className="mt-2 text-sm text-ink-2">{f.label}</dt>
                     <dd className="font-display text-4xl font-semibold tracking-tight text-accent">{f.value}</dd>
                   </div>
@@ -201,7 +197,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
       </div>
 
       {next && next.slug !== c.slug && (
-        <div className="container-page pb-4">
+        <div className="container-page">
           <Link
             href={`/reference/${next.slug}`}
             className={
@@ -223,7 +219,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         </div>
       )}
 
-      <FinalCta title="Řešíte něco podobného?" />
+      <FinalCta title="Řešíte něco podobného?" close />
     </>
   );
 }

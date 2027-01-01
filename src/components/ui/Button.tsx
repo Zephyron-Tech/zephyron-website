@@ -70,8 +70,15 @@ export function Button({
 
   if (plain) {
     return (
-      <a href={href} className={cls} data-track={track}>
+      <a
+        href={href}
+        className={cls}
+        data-track={track}
+        // Another website opens beside ours, never in its place.
+        {...(external && { target: '_blank', rel: 'noopener' })}
+      >
         {content}
+        {external && <span className="sr-only">(otevře se v novém okně)</span>}
       </a>
     );
   }

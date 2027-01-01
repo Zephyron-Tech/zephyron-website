@@ -14,13 +14,17 @@ interface PageHeroProps {
   art?: PrintArtKey;
   /** ISO date of the last content change, shown as "Aktualizováno …". */
   updated?: string;
+  /** Facts beside the heading on wide screens, under the picture on the rest. */
+  aside?: React.ReactNode;
+  /** Large picture right under the heading, so it shows without scrolling. */
+  media?: React.ReactNode;
   children?: React.ReactNode;
 }
 
-export function PageHero({ title, lead, crumbs = [], art, updated, children }: PageHeroProps) {
+export function PageHero({ title, lead, crumbs = [], art, updated, aside, media, children }: PageHeroProps) {
   return (
     <section data-hero className="page-hero relative overflow-hidden">
-      <div className="container-page relative pb-16 pt-10 md:pb-24 md:pt-14">
+      <div className={`container-page relative ${media ? 'pb-6 pt-8 md:pt-10' : 'pb-16 pt-10 md:pb-24 md:pt-14'}`}>
         {/* Phones: the page's printed object rides on the breadcrumb row, small,
             so the heading below keeps its full width. From md it stands beside the heading. */}
         {art && (
@@ -35,7 +39,7 @@ export function PageHero({ title, lead, crumbs = [], art, updated, children }: P
         {crumbs.length > 0 && (
           <nav
             aria-label="Drobečková navigace"
-            className={`mb-10 flex flex-wrap items-center gap-1.5 text-sm text-muted ${art ? 'max-md:min-h-[72px] max-md:pr-32' : ''}`}
+            className={`${media ? 'mb-6' : 'mb-10'} flex flex-wrap items-center gap-1.5 text-sm text-muted ${art ? 'max-md:min-h-[72px] max-md:pr-32' : ''}`}
           >
             <Link href="/" className="tap hover:text-ink">
               Úvod
@@ -58,6 +62,17 @@ export function PageHero({ title, lead, crumbs = [], art, updated, children }: P
             ))}
           </nav>
         )}
+        {media ? (
+          <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[1fr_380px]">
+            <div className="lg:self-center">
+              <SectionHeader as="h1" title={title} lead={lead} className="rise" />
+              <TrustRow className="rise rise-2 mt-6" />
+            </div>
+            <div className="rise rise-2 lg:order-last lg:col-span-2">{media}</div>
+            {aside && <div className="rise rise-2">{aside}</div>}
+            {children && <div className="lg:order-last lg:col-span-2">{children}</div>}
+          </div>
+        ) : (
         <div className={art ? 'grid items-center gap-10 md:grid-cols-[1fr_auto]' : undefined}>
           <div>
             <SectionHeader as="h1" title={title} lead={lead} className="rise" />
@@ -91,6 +106,7 @@ export function PageHero({ title, lead, crumbs = [], art, updated, children }: P
             )
           )}
         </div>
+        )}
       </div>
     </section>
   );

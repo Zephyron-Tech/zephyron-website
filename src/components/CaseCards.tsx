@@ -8,23 +8,23 @@ interface CaseCardsProps {
   items: CaseStudy[];
   /** First item spans the row, picture beside its text. */
   featuredFirst?: boolean;
-  /** Running, in development or in preparation; for lists that mix them. */
-  showStatus?: boolean;
+  /** The list starts near the top of the page: its first row loads right away. */
+  eager?: boolean;
 }
 
 // Each case is its own white card one tone step above the page, the picture
 // inset in it, so neighbouring projects never run together.
-export function CaseCards({ items, featuredFirst = false, showStatus = false }: CaseCardsProps) {
+export function CaseCards({ items, featuredFirst = false, eager = false }: CaseCardsProps) {
   return (
     <div className="grid gap-5 md:grid-cols-2">
       {items.map((c, i) => (
-        <CaseCard key={c.slug} item={c} wide={featuredFirst && i === 0} showStatus={showStatus} />
+        <CaseCard key={c.slug} item={c} wide={featuredFirst && i === 0} eager={eager && i < 2} />
       ))}
     </div>
   );
 }
 
-function CaseCard({ item, wide, showStatus }: { item: CaseStudy; wide: boolean; showStatus: boolean }) {
+function CaseCard({ item, wide, eager }: { item: CaseStudy; wide: boolean; eager: boolean }) {
   const body = (
     <>
       {/* The proportions of the website screenshots: no logo or menu is cut at the
@@ -35,6 +35,7 @@ function CaseCard({ item, wide, showStatus }: { item: CaseStudy; wide: boolean; 
             src={item.image}
             alt={`${item.name}: ukázka`}
             fill
+            loading={eager ? 'eager' : 'lazy'}
             sizes={wide ? '(min-width: 768px) 700px, 100vw' : '(min-width: 768px) 560px, 100vw'}
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
           />
@@ -54,28 +55,34 @@ function CaseCard({ item, wide, showStatus }: { item: CaseStudy; wide: boolean; 
         )}
       </div>
       <div className={`px-3 pb-4 pt-5 sm:px-4 ${wide ? 'md:self-center md:py-6 md:pl-6 md:pr-4' : ''}`}>
-        <h3 className={`text-ink transition-colors duration-300 group-hover:text-accent ${wide ? 'text-3xl' : 'text-2xl'}`}>{item.name}</h3>
-        <p className="mt-1 text-sm text-muted">{item.kicker}</p>
-        {showStatus && (
-          <p
-            className={`mt-3 inline-flex rounded-full bg-paper px-3 py-1 text-[13px] font-medium ${item.status === 'V provozu' ? 'text-ok' : 'text-ink-2'}`}
-          >
-            {item.status}
-          </p>
-        )}
-        <p className="mt-3 max-w-2xl leading-relaxed text-ink-2">{item.summary}</p>
-        {/* The first measured outcome, when the case has one. */}
-        {item.facts?.[0] && (
-          <p className="mt-4 flex items-baseline gap-2">
+        <div className="flex items-center justify-between gap-5">
+          <div>
+            <h3
+              className={`text-ink transition-colors duration-300 group-hover:text-accent ${wide ? 'text-3xl' : 'text-2xl'}`}
+            >
+              {item.name}
+            </h3>
+            <p className="mt-1 text-ink-2">
+              {item.kicker}
+              {/* Said only when the project does not run yet. */}
+              {item.status !== 'V provozu' && <span className="text-muted"> · {item.status.toLowerCase()}</span>}
+            </p>
+          </div>
+          {item.detail && !wide && <CardArrow />}
+        </div>
+        {/* The picture speaks for a case with its own page; the rest is told there.
+            The wide card has the room, and a card that leads nowhere has to say it here. */}
+        {(wide || !item.detail) && <p className="mt-4 max-w-2xl leading-relaxed text-ink-2">{item.summary}</p>}
+        {wide && item.facts?.[0] && (
+          <p className="mt-5 flex items-baseline gap-2">
             <span className="font-display text-2xl font-semibold tracking-tight text-accent">{item.facts[0].value}</span>
             <span className="text-sm text-ink-2">{item.facts[0].label}</span>
           </p>
         )}
-        {item.detail && (
-          <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-300 group-hover:text-accent">
-            Celá případová studie
-            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-          </span>
+        {item.detail && wide && (
+          <div className="mt-6">
+            <CardArrow />
+          </div>
         )}
         {/* A project without its own case study page links out to its own website. */}
         {!item.detail && item.url && (
@@ -111,5 +118,16 @@ function CaseCard({ item, wide, showStatus }: { item: CaseStudy; wide: boolean; 
     </Link>
   ) : (
     <div className={cls}>{body}</div>
+  );
+}
+
+function CardArrow() {
+  return (
+    <span
+      aria-hidden
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-paper text-ink transition-colors duration-300 group-hover:bg-accent group-hover:text-white"
+    >
+      <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+    </span>
   );
 }

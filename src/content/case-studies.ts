@@ -2,6 +2,23 @@ import type { PrintArtKey } from './print-art';
 
 export type CaseCategory = 'Pro klienta' | 'Vlastní produkt' | 'Startup Support';
 
+/** A screenshot; `mobile` is the same screen on a phone, shown to phones instead. */
+export interface CaseScreen {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  mobile?: { src: string; width: number; height: number };
+}
+
+export interface CaseChapter {
+  title: string;
+  text: string[];
+  /** 'phones' stands phone screens beside the text; otherwise screens fill the width below it. */
+  layout?: 'phones';
+  screens: CaseScreen[];
+}
+
 export interface CaseStudy {
   slug: string;
   name: string;
@@ -19,6 +36,8 @@ export interface CaseStudy {
   /** Search snippet when the summary is too long or short for one (140–160 chars). */
   metaDescription?: string;
   image?: string;
+  /** Opening picture of the case page; without it the page uses `image`. */
+  cover?: { src: string; alt: string; phone?: string };
   tags: string[];
   /**
    * Measured outcomes shown as big numbers ("6 týdnů" / "od zadání po provoz").
@@ -34,6 +53,18 @@ export interface CaseStudy {
     /** Optional measurable outcome. Leave out rather than invent numbers. */
     result?: string[];
     pipeline?: { title: string; sub: string }[];
+    /** Separate tools the client would need without the system, against the system itself. */
+    replaces?: {
+      title: string;
+      /** The system's side: the client's logo (black, turned white on the dark card). */
+      logo: { src: string; alt: string; width: number; height: number };
+      /** `icon` is a file in public/logos/tools/; without it the row stands for paper. */
+      rows: { what: string; before: string; icon?: string; after: string }[];
+    };
+    /** The system shown screen by screen. */
+    chapters?: CaseChapter[];
+    /** Small print under the screens, e.g. that the data in them is made up. */
+    chaptersNote?: string;
     stack: string[];
     services: string[];
   };
@@ -117,30 +148,104 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://www.saltyroad.cz/',
     summary:
       'Online registrace vozů, schvalování, odbavení při příjezdu i e-shop s merchem. Pořadatelé řídí celý sraz z jedné administrace.',
-    image: '/screenshots/saltyroad.webp',
+    image: '/screenshots/salty-road/uvod.webp',
+    cover: {
+      src: '/screenshots/salty-road/uvod.webp',
+      alt: 'Úvodní stránka Salty Road Meet s datem a místem druhého ročníku',
+      phone: '/screenshots/salty-road/uvod-mobil.webp',
+    },
     tags: ['Interní systém', 'E-shop', 'Web'],
     facts: [
+      { value: '100+', label: 'přihlášek vyřízených přes systém' },
       { value: '90+', label: 'vystavených vozů na prvním ročníku' },
       { value: '24', label: 'partnerů akce' },
     ],
     detail: {
       problem: [
-        'Na začátku byl jen nápad uspořádat v Prachaticích sraz upravených aut. Pořadatelé potřebovali místo, kde se vystavovatelé i návštěvníci dozví všechno podstatné.',
-        'Hlavně ale potřebovali zvládnout přihlášky: vybrat vozy podle fotek, dát vystavovatelům vědět a v den akce je rychle odbavit.',
+        'Na začátku byl jen nápad uspořádat v Prachaticích sraz upravených aut. Přidali jsme se ještě před organizací prvního ročníku, takže systém vznikal společně s akcí.',
+        'Pořadatelé potřebovali zvládnout přihlášky: vybrat vozy podle fotek, dát vystavovatelům vědět, pohlídat platby a v den akce všechny rychle odbavit.',
       ],
       solution: [
-        'Vystavovatel vyplní registraci na webu, přidá údaje o voze, fotky a Instagram. Pořadatel ji v administraci schválí nebo zamítne a systém pošle e-mail i s QR kódem k platbě.',
-        'Při příjezdu posádka na bráně odbavuje vystavovatele na vlastní obrazovce chráněné PINem.',
-        'V administraci pořadatelé spravují také ročníky, galerii, šablony automatických e-mailů, zprávy z formuláře, e-shop s merchem, objednávky a slevové kupony.',
+        'Web, registrace, administrace, odbavení i e-shop na míru. Každou změnu a návrh jsme s pořadateli průběžně probírali, aby jim co nejvíc usnadnil organizaci.',
       ],
+      replaces: {
+        title: 'Jeden systém místo formulářů, tabulek a ručních e-mailů',
+        logo: { src: '/logos/salty-road.png', alt: 'Salty Road', width: 714, height: 176 },
+        rows: [
+          { what: 'Přihlášky', before: 'Google Forms', icon: 'google-forms', after: 'Registrace přímo na webu' },
+          { what: 'Fotky aut', before: 'Google Disk', icon: 'google-drive', after: 'Fotky u každé přihlášky' },
+          { what: 'Platby', before: 'Excel', icon: 'excel', after: 'Přehled, kdo už zaplatil' },
+          { what: 'Zprávy vystavovatelům', before: 'Gmail', icon: 'gmail', after: 'E-mail s QR platbou odejde sám' },
+          { what: 'Příjezd na místo', before: 'Vytištěný seznam', after: 'Odbavení na telefonu' },
+        ],
+      },
+      chapters: [
+        {
+          title: 'O každém voze rozhodnou na jedné obrazovce',
+          text: [
+            'Vystavovatel vyplní na webu údaje o voze a přidá fotky. Pořadatel vidí všechno pohromadě a přihlášku jedním kliknutím přijme, nebo zamítne.',
+            'Systém pak sám pošle e-mail, při schválení i s QR kódem k platbě.',
+          ],
+          screens: [
+            {
+              src: '/screenshots/salty-road/registrace-detail.webp',
+              alt: 'Přihláška v administraci: fotky vozu, údaje, stav schválení a platby a tlačítka Přijmout a Zamítnout',
+              width: 2400,
+              height: 1019,
+              mobile: { src: '/screenshots/salty-road/registrace-mobil.webp', width: 900, height: 1638 },
+            },
+          ],
+        },
+        {
+          title: 'Na bráně stačí telefon',
+          text: [
+            'Posádka u vjezdu otevře na telefonu obrazovku chráněnou PINem, najde jméno nebo auto a klepne na „Přijel“. Hned také vidí, kdo ještě nezaplatil.',
+            'Celá administrace funguje i na mobilu, takže pořadatelé nemusejí kvůli přihlášce k počítači.',
+          ],
+          layout: 'phones',
+          screens: [
+            {
+              src: '/screenshots/salty-road/vjezd-mobil.webp',
+              alt: 'Odbavení u vjezdu na telefonu: seznam vystavovatelů se stavem platby a tlačítkem Přijel',
+              width: 900,
+              height: 1948,
+            },
+            {
+              src: '/screenshots/salty-road/registrace-mobil.webp',
+              alt: 'Detail přihlášky v administraci na telefonu',
+              width: 900,
+              height: 1638,
+            },
+          ],
+        },
+        {
+          title: 'E-shop s merchem ve stejné administraci',
+          text: [
+            'Trička, mikiny a čepice se prodávají přímo na webu srazu. Objednávky, sklad i slevové kupony pořadatelé spravují tam, kde přihlášky.',
+            'Ze stejného místa řídí také ročníky, galerii, šablony e-mailů a zprávy z formuláře.',
+          ],
+          screens: [
+            {
+              src: '/screenshots/salty-road/eshop.webp',
+              alt: 'E-shop Salty Road s tričkem, mikinou a čepicí',
+              width: 1720,
+              height: 1290,
+              mobile: { src: '/screenshots/salty-road/eshop-mobil.webp', width: 900, height: 1200 },
+            },
+            {
+              src: '/screenshots/salty-road/objednavky.webp',
+              alt: 'Přehled objednávek v administraci s položkami, stavem platby a fakturou',
+              width: 1720,
+              height: 1290,
+              mobile: { src: '/screenshots/salty-road/objednavky-mobil.webp', width: 900, height: 1200 },
+            },
+          ],
+        },
+      ],
+      chaptersNote: 'Jména, kontakty a objednávky v administraci jsou ukázkové. Skutečné údaje vystavovatelů nezveřejňujeme.',
       result: [
-        'První ročník proběhl 25. července 2026 na Velkém náměstí v Prachaticích. Na stejném systému se připravuje druhý. Akci jsme podpořili jako sponzor.',
-      ],
-      pipeline: [
-        { title: 'Registrace', sub: 'Údaje o voze a fotky' },
-        { title: 'Schválení', sub: 'Administrace pořadatelů' },
-        { title: 'E-mail a platba', sub: 'Automaticky, s QR kódem' },
-        { title: 'Odbavení', sub: 'Na místě při příjezdu' },
+        'První ročník proběhl 25. července 2026 na Velkém náměstí v Prachaticích. Podpořili jsme ho i jako sponzor.',
+        'Spolupráce pokračuje: společně připravujeme druhý ročník a podle potřeby přidáváme další funkce.',
       ],
       stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Vercel'],
       services: ['interni-systemy', 'weby-a-aplikace'],

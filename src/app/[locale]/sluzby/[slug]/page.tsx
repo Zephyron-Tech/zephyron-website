@@ -238,7 +238,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <div className="container-page">
             <SectionHeader title="Na čem jsme to už dělali" />
             <div className="mt-10 sm:mt-14">
-              <CaseCards items={related} showStatus />
+              <CaseCards items={related} />
             </div>
           </div>
         </section>

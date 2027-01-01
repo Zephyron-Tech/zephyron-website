@@ -31,7 +31,7 @@ const surgena = localFont({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="cs" className={`${sora.variable} ${poppins.variable} ${surgena.variable}`}>
+    <html lang="cs" data-scroll-behavior="smooth" className={`${sora.variable} ${poppins.variable} ${surgena.variable}`}>
       <body>
         {children}
         <Analytics />

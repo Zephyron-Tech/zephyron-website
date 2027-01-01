@@ -11,96 +11,91 @@ export async function Footer() {
   const tn = await getTranslations('nav');
 
   const heading = 'text-sm font-medium text-white';
-  // Footer list links: a block with its own padding, so links that wrap to two
-// lines on a phone still keep a full hit area without crowding the next one.
-  const link = 'block py-1 text-white/80 transition-colors hover:text-white pointer-coarse:py-3';
+  // A block with its own padding, so a link that wraps to two lines on a phone
+  // keeps a comfortable hit area without pushing the list apart.
+  const link = 'block py-1 text-white/75 transition-colors hover:text-white pointer-coarse:py-2';
+  const small = 'inline-block hover:text-white pointer-coarse:py-1.5';
 
   return (
     <footer data-cta-zone className="bg-night text-white">
-      {/* Phones: the two link lists sit side by side under the brand, not three tall stacks. */}
-      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
-        <div className="col-span-2 max-w-xs md:col-span-1">
-          <Logo dark height={30} />
-          <p className="mt-5 text-sm leading-relaxed text-white/60">{t('tagline')}</p>
-          <CopyLink href={`mailto:${SITE.email}`} value={SITE.email} tone="dark" className={`mt-3 text-sm ${link}`}>
-            {SITE.email}
-          </CopyLink>
-        </div>
+      <div className="container-page pb-[max(20px,env(safe-area-inset-bottom))] pt-9 md:pt-12">
+        <div className="grid grid-cols-[1.35fr_1fr] gap-x-6 gap-y-7 text-sm md:grid-cols-3 md:gap-x-8 lg:grid-cols-[1fr_1.05fr_2.35fr_0.7fr]">
+          <div className="max-lg:col-span-full max-lg:flex max-lg:items-center max-lg:justify-between max-lg:gap-4">
+            <Logo dark height={28} />
+            <div className="lg:mt-4">
+              <CopyLink href={`mailto:${SITE.email}`} value={SITE.email} tone="dark" className={link}>
+                {SITE.email}
+              </CopyLink>
+              <CopyLink href={`tel:${SITE.phone.replace(/\s/g, '')}`} value={SITE.phone} tone="dark" className={link}>
+                {SITE.phone}
+              </CopyLink>
+            </div>
+          </div>
 
-        <div>
-          <h2 className={heading}>{t('services')}</h2>
-          <ul className="mt-3 text-sm">
-            {listedServices.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/sluzby/${s.slug}`} className={link}>
-                  {s.title}
+          <div>
+            <h2 className={heading}>{t('services')}</h2>
+            <ul className="mt-2">
+              {listedServices.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/sluzby/${s.slug}`} className={link}>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Left out on phones, where it doubled the footer: the home page and
+              /sluzby list the same links. */}
+          <div className="max-md:hidden">
+            <h2 className={heading}>Řešení</h2>
+            <ul className="mt-2 gap-x-6 lg:columns-2">
+              {solutions.map((s) => (
+                <li key={s.slug} className="break-inside-avoid">
+                  <Link href={`/reseni/${s.slug}`} className={link}>
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={heading}>{t('company')}</h2>
+            <ul className="mt-2">
+              {NAV.filter((n) => n.href !== '/sluzby').map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className={link}>
+                    {tn(n.key)}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/kontakt" className={link}>
+                  {tn('contact')}
                 </Link>
               </li>
-            ))}
-          </ul>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h2 className={heading}>Řešení</h2>
-          <ul className="mt-3 text-sm">
-            {solutions.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/reseni/${s.slug}`} className={link}>
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className={heading}>{t('company')}</h2>
-          <ul className="mt-3 text-sm">
-            {NAV.filter((n) => n.href !== '/sluzby').map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className={link}>
-                  {tn(n.key)}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/kontakt" className={link}>
-                {tn('contact')}
-              </Link>
-            </li>
-            <li>
-              <Link href="/slovnik" className={link}>
-                Slovník pojmů
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div className="bg-night-2">
-        <div className="container-page flex flex-col gap-3 pb-[max(24px,env(safe-area-inset-bottom))] pt-6 text-[13px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          {/* NAP block: brand, legal name, company ID, phone, e-mail and service area.
-              No street here: the company is a service-area business without a public office. */}
+        {/* With the e-mail and phone above, this completes the NAP block. No street:
+            the company is a service-area business without a public office. */}
+        <div className="mt-7 flex flex-col gap-x-8 gap-y-2 border-t border-night-line pt-5 text-[13px] text-white/60 lg:flex-row lg:justify-between">
           <span>
-            © {new Date().getFullYear()} Zephyron Tech · {t('copyright')} · {t('ico')} {SITE.ico} ·{' '}
-            <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="tap hover:text-white">
-              {SITE.phone}
-            </a>{' '}
-            ·{' '}
-            <a href={`mailto:${SITE.email}`} className="tap hover:text-white">
-              {SITE.email}
-            </a>{' '}
-            · {SITE.area}
+            © {new Date().getFullYear()} {t('copyright')} · {t('ico')} {SITE.ico} · {SITE.area}
           </span>
-          <div className="flex flex-wrap gap-x-5 gap-y-1">
-            <Link href="/ochrana-osobnich-udaju" className="tap hover:text-white">
+          <div className="flex flex-wrap gap-x-5">
+            <Link href="/slovnik" className={small}>
+              Slovník pojmů
+            </Link>
+            <Link href="/ochrana-osobnich-udaju" className={small}>
               {t('privacy')}
             </Link>
-            <Link href="/obchodni-podminky" className="tap hover:text-white">
+            <Link href="/obchodni-podminky" className={small}>
               {t('terms')}
             </Link>
-            <Link href="/zdroje-obrazku" className="tap hover:text-white">
+            <Link href="/zdroje-obrazku" className={small}>
               Zdroje obrázků
             </Link>
           </div>

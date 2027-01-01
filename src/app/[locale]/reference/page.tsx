@@ -35,7 +35,7 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
         <div className="container-page">
           <SectionHeader title="Pro klienty" lead="Systémy, e-shopy a weby, které jsme dodali a které běží." />
           <div className="mt-12">
-            <CaseCards items={clientWork} showStatus />
+            <CaseCards items={clientWork} eager />
           </div>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
             lead="Systémy, které vyvíjíme sami nebo ve spolupráci s partnery z veřejné správy a výzkumu."
           />
           <div className="mt-12">
-            <CaseCards items={ownWork} showStatus />
+            <CaseCards items={ownWork} />
           </div>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
             </Link>
           </div>
           <div className="mt-12">
-            <CaseCards items={startups} showStatus />
+            <CaseCards items={startups} />
           </div>
         </div>
       </section>

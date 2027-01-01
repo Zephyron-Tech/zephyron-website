@@ -227,6 +227,17 @@ section.section-y:not([class*='bg-']) + section.section-y:not([class*='bg-']),
   }
 }
 
+/* Case study comparison: a line runs from a tool to the point that replaces it,
+   and the point's tick answers when the line arrives. */
+@keyframes line-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.line-run { stroke-dasharray: 1; animation: line-run 550ms var(--ease-in-out) both; }
+@keyframes check-hit {
+  0%   { transform: none; box-shadow: 0 0 0 0 rgb(167 159 255 / 0.7); }
+  40%  { transform: scale(1.3); }
+  100% { transform: none; box-shadow: 0 0 0 12px rgb(167 159 255 / 0); }
+}
+.check-hit { animation: check-hit 500ms var(--ease-out) 430ms both; }
+
 /* Gust report: the edge of the current step in the architecture diagram. */
 @keyframes gust-dash { to { stroke-dashoffset: -26; } }
 .gust-flow { animation: gust-dash 900ms linear infinite; }
