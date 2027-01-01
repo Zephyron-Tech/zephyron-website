@@ -76,6 +76,8 @@ export interface CaseStudy {
     chapters?: CaseChapter[];
     /** Small print under the screens, e.g. that the data in them is made up. */
     chaptersNote?: string;
+    /** What happened with the system after launch, newest last. Only dated, documented work. */
+    care?: { title: string; text: string[]; log: { when: string; what: string }[] };
     stack: string[];
     services: string[];
   };
@@ -390,22 +392,62 @@ export const caseStudies: CaseStudy[] = [
     slug: 'autoskola-falar',
     name: 'Autoškola Falář',
     client: 'Autoškola Falář, Vimperk',
-    kicker: 'Web s přehledem kurzů, cenou a dokumenty k přihlášení',
+    kicker: 'První web autoškoly a péče o něj',
     category: 'Pro klienta',
     status: 'V provozu',
     url: 'https://www.autoskola-falar.cz/',
     summary:
-      'Web, na kterém zájemce na jedné stránce zjistí cenu, průběh kurzu i co potřebuje k přihlášení, a rovnou si stáhne dokumenty.',
-    image: '/screenshots/autoskola.webp',
+      'První web autoškoly z Vimperka. Zájemce na jedné stránce zjistí cenu i průběh kurzu a stáhne si přihlášku. O provoz a úpravy se staráme dál.',
+    image: '/screenshots/autoskola-falar/uvod.webp',
+    cover: {
+      src: '/screenshots/autoskola-falar/uvod.webp',
+      alt: 'Úvodní stránka webu Autoškola Falář s tlačítky Začít kurz a Více informací',
+      phone: '/screenshots/autoskola-falar/uvod-mobil.webp',
+    },
     tags: ['Web', 'Lokální SEO'],
     detail: {
       problem: [
-        'Autoškola potřebovala web, který srozumitelně představí kurzy, odpoví na časté otázky zájemců a ukáže jim, jak se přihlásit.',
+        'Autoškola dosud žádný web neměla. Na Prachaticku i přímo ve Vimperku přitom přibývalo konkurence a zájemci si autoškoly porovnávají na internetu.',
       ],
       solution: [
-        'Navrhli jsme a postavili web bez šablony: přehled kurzů s cenou, časté otázky, kontakt a přihlášku s lékařským posudkem ke stažení.',
-        'Titulek, popis i strukturovaná data míří na zájemce z Vimperka, Prachatic a Volar. Web běží na Vercelu, takže se načítá rychle a o provoz se nestará.',
+        'Web na míru, který odpoví na to, co zájemce řeší jako první: kolik kurz stojí, jak probíhá a co je potřeba k přihlášce.',
+        'Postarali jsme se o všechno od návrhu po spuštění, včetně domény a hostingu. Stránky jsme připravili tak, aby je Google uměl nabídnout lidem z Vimperka, Prachatic a Volar.',
       ],
+      chapters: [
+        {
+          title: 'Od ceny k přihlášce na jedné stránce',
+          text: [
+            'U každého kurzu je hned vidět, co obsahuje a kolik stojí. Přihlášku i lékařský posudek si zájemce stáhne o kousek níž.',
+            'Na to, na co se lidé ptají nejčastěji, odpovídá web sám: jak dlouho kurz trvá, kde se jezdí nebo jestli se dá přerušit.',
+          ],
+          layout: 'phones',
+          screens: [
+            {
+              src: '/screenshots/autoskola-falar/kurzy-mobil.webp',
+              alt: 'Kurz na skupinu B na telefonu: co obsahuje, cena a tlačítko Začít kurz',
+              width: 900,
+              height: 1948,
+            },
+            {
+              src: '/screenshots/autoskola-falar/prihlaska-mobil.webp',
+              alt: 'Přihláška a lékařský posudek ke stažení, pod nimi časté otázky',
+              width: 900,
+              height: 1948,
+            },
+          ],
+        },
+      ],
+      care: {
+        title: 'Po spuštění se o\u00a0web staráme dál',
+        text: [
+          'Autoškola u nás má roční správu: hosting, doménu, hlídání provozu, údržbu i drobné úpravy. Když potřebuje něco změnit, ozve se a do 48 hodin je to hotové.',
+        ],
+        log: [
+          { when: 'Leden 2026', what: 'Poslední úpravy po schůzce s klientem a dokončení webu' },
+          { when: 'Září 2026', what: 'Nová adresa a úprava názvu autoškoly' },
+          { when: 'Prosinec 2026', what: 'Roční údržba: bezpečnostní aktualizace, lehčí úvodní fotka a hezčí náhled při sdílení odkazu' },
+        ],
+      },
       stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
       services: ['weby-a-aplikace'],
     },

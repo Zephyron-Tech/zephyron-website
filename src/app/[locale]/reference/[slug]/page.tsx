@@ -10,7 +10,7 @@ import { PageHero } from '@/components/PageHero';
 import { ServiceLinkTile } from '@/components/ServiceLinkTile';
 import { Button } from '@/components/ui/Button';
 import { TermChip } from '@/components/TermChip';
-import { CaseChapters, CaseCover, CaseReplaces } from '@/components/CaseShowcase';
+import { CaseCare, CaseChapters, CaseCover, CaseReplaces } from '@/components/CaseShowcase';
 import { OrderJourney } from '@/components/OrderJourney';
 import { PartnerLogos } from '@/components/PartnerLogos';
 import { FinalCta } from '@/components/FinalCta';
@@ -145,6 +145,8 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
       {d.journey && <OrderJourney journey={d.journey} text={d.solution} />}
 
       {d.chapters && <CaseChapters chapters={d.chapters} note={d.chaptersNote} />}
+
+      {d.care && <CaseCare care={d.care} />}
 
       <div className={`container-page pb-4 md:pb-6 ${d.chapters ? 'pt-8 md:pt-12' : ''}`}>
         <div className="prose-z">

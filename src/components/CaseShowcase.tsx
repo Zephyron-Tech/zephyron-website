@@ -73,6 +73,28 @@ export function CaseChapters({ chapters, note }: { chapters: CaseChapter[]; note
   );
 }
 
+/** What we did for the client after launch. */
+export function CaseCare({ care: c }: { care: NonNullable<NonNullable<CaseStudy['detail']>['care']> }) {
+  return (
+    <section className="container-page grid gap-8 pt-20 md:grid-cols-2 md:gap-10 md:pt-28">
+      <div>
+        <h2 className="text-3xl text-ink sm:text-4xl">{c.title}</h2>
+        <div className="mt-4">
+          <Text paragraphs={c.text} />
+        </div>
+      </div>
+      <dl className="divide-y divide-line border-y border-line">
+        {c.log.map((l) => (
+          <div key={l.when} className="grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <dt className="font-medium text-ink">{l.when}</dt>
+            <dd className="text-pretty text-ink-2">{l.what}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function ScreensChapter({ chapter: c }: { chapter: CaseChapter }) {
   const pair = c.screens.length > 1;
   return (
