@@ -14,7 +14,7 @@ export function ServiceLinkTile({ service: s }: { service: Service }) {
       <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-paper text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
         <ServiceIcon name={s.icon} size={18} />
       </span>
-      <span className="flex-1 font-medium text-ink">{s.title}</span>
+      <span className="flex-1 font-medium text-ink">{s.title.replaceAll('e-mail', 'e-\u2060mail')}</span>
       <ArrowRight
         size={16}
         aria-hidden

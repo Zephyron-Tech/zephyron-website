@@ -10,6 +10,7 @@ import { PageHero } from '@/components/PageHero';
 import { ServiceLinkTile } from '@/components/ServiceLinkTile';
 import { Button } from '@/components/ui/Button';
 import { TermChip } from '@/components/TermChip';
+import { BillingCover, BillingStory } from '@/components/billing/BillingStory';
 import { CaseCare, CaseChapters, CaseCover, CaseReplaces } from '@/components/CaseShowcase';
 import { OrderJourney } from '@/components/OrderJourney';
 import { PartnerLogos } from '@/components/PartnerLogos';
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   // name and the kicker only while they fit.
   const full = `${c.name}: ${c.kicker}`;
   return pageMetadata({
-    title: full.length <= 45 ? full : c.name,
+    title: c.metaTitle ?? (full.length <= 45 ? full : c.name),
     description: c.metaDescription ?? c.summary,
     path: `/reference/${c.slug}`,
     type: 'article',
@@ -73,12 +74,12 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         crumbs={[{ name: 'Reference', href: '/reference' }, { name: c.name }]}
         title={c.name}
         lead={c.summary}
-        media={<CaseCover study={c} />}
+        media={c.custom === 'billing' ? <BillingCover /> : <CaseCover study={c} />}
         aside={
           <div className="flex flex-col gap-5 rounded-2xl bg-card p-5 sm:max-lg:flex-row sm:max-lg:items-center sm:max-lg:justify-between sm:p-6">
             <dl className="flex flex-col gap-4 sm:max-lg:flex-row sm:max-lg:gap-10">
               <div>
-                <dt className="text-xs text-muted">Klient</dt>
+                <dt className="text-xs text-muted">{c.category === 'Pro klienta' ? 'Klient' : 'Pro koho'}</dt>
                 <dd className="mt-1 font-medium text-ink">{c.client}</dd>
               </div>
               {/* Said only when the project does not run yet; a running one has the link. */}
@@ -120,7 +121,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
               <p key={p}>{p}</p>
             ))}
           </Block>
-          {!d.replaces && !d.journey && (
+          {!c.custom && !d.replaces && !d.journey && (
             <Block label="Co jsme postavili">
               {d.solution.map((p) => (
                 <p key={p}>{p}</p>
@@ -140,6 +141,8 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         </div>
       </div>
 
+      {c.custom === 'billing' && <BillingStory />}
+
       {d.replaces && <CaseReplaces replaces={d.replaces} text={d.solution} />}
 
       {d.journey && <OrderJourney journey={d.journey} text={d.solution} />}
@@ -148,7 +151,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
 
       {d.care && <CaseCare care={d.care} />}
 
-      <div className={`container-page pb-4 md:pb-6 ${d.chapters ? 'pt-8 md:pt-12' : ''}`}>
+      <div className={`container-page pb-4 md:pb-6 ${d.chapters || c.custom ? 'pt-8 md:pt-12' : ''}`}>
         <div className="prose-z">
           {c.facts && c.facts.length > 0 && (
             <Block label="V číslech">

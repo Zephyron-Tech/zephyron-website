@@ -46,6 +46,8 @@ const publicAssetCache = { key: 'Cache-Control', value: 'public, max-age=86400, 
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // 92 is for screenshots of applications: their small text turns soft at the usual 75.
+  images: { qualities: [75, 92] },
   // No experimental.inlineCss: it put the whole stylesheet (~80 kB) into every
   // HTML page twice (a <style> tag and the RSC payload) and into every
   // prefetched route, so nothing was cached between pages. A separate CSS file

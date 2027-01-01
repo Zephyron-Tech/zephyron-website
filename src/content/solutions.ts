@@ -280,6 +280,7 @@ export const solutions: Solution[] = [
     ],
     relatedTerms: ['vytezovani-dokumentu', 'umela-inteligence', 'api'],
     updated: UPDATED,
+    relatedCases: ['zephyron-billing'],
   },
   {
     slug: 'parovani-plateb-a-upominky',
@@ -338,6 +339,7 @@ export const solutions: Solution[] = [
     ],
     relatedTerms: ['integrace-systemu', 'api', 'webhook'],
     updated: UPDATED,
+    relatedCases: ['zephyron-billing'],
   },
   {
     slug: 'reporty-pro-vedeni',

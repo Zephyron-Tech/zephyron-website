@@ -40,6 +40,10 @@ export interface CaseStudy {
   summary: string;
   /** Search snippet when the summary is too long or short for one (140–160 chars). */
   metaDescription?: string;
+  /** Browser and search title, when the name and the kicker do not say it. */
+  metaTitle?: string;
+  /** Opening picture and story drawn by their own components (see the case page). */
+  custom?: 'billing';
   image?: string;
   /** Opening picture of the case page; without it the page uses `image`. */
   cover?: { src: string; alt: string; phone?: string };
@@ -86,6 +90,40 @@ export interface CaseStudy {
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'zephyron-billing',
+    updated: '2027-01-01',
+    name: 'Zephyron Billing',
+    client: 'Zephyron Tech, používáme sami',
+    kicker: 'Vlastní fakturace napojená na banku',
+    category: 'Vlastní produkt',
+    status: 'V provozu',
+    custom: 'billing',
+    metaTitle: 'Fakturační systém na míru napojený na banku',
+    metaDescription:
+      'Jak jsme si postavili vlastní fakturaci: páruje platby z banky, čte faktury z e-mailu a sama posílá opakované faktury. Ukázka interního systému na míru.',
+    summary:
+      'Fakturační systém, který jsme si postavili na míru. Páruje platby s bankou, přijaté faktury si bere z e-mailu a opakované posílá sám.',
+    image: '/screenshots/billing/nahled.webp',
+    tags: ['Interní systém', 'Integrace', 'Automatizace'],
+    facts: [
+      { value: '13 dní', label: 'od první verze po první vystavenou fakturu' },
+      { value: '0 Kč', label: 'za další uživatele, klienty a doklady' },
+      { value: '1 účet', label: 'pro přihlášení do všech interních systémů' },
+    ],
+    detail: {
+      problem: [
+        'Faktury jsme vystavovali v hotové službě. Přijaté doklady ale byly jinde, platby v bance a každá další potřeba znamenala vyšší tarif nebo ruční práci.',
+        'Chtěli jsme jedno místo, kde uvidíme příjmy i výdaje, které zapadne mezi naše ostatní systémy a bude vypadat jako my. Tak jsme si ho postavili.',
+      ],
+      solution: [],
+      result: [
+        'Fakturujeme, hlídáme platby a připravujeme podklady pro účetní na jednom místě. A když nám něco chybí, prostě to dopíšeme.',
+      ],
+      stack: ['Next.js', 'TypeScript', 'Hono', 'PostgreSQL', 'Docker', 'Authentik', 'MONETA API', 'Ollama'],
+      services: ['interni-systemy', 'automatizace-procesu', 'integrace-erp-crm-ucetnictvi', 'zpracovani-faktur-z-emailu'],
+    },
+  },
   {
     slug: 'clearway',
     name: 'ClearWay',

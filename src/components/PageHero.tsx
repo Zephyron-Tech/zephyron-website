@@ -23,7 +23,8 @@ interface PageHeroProps {
 
 export function PageHero({ title, lead, crumbs = [], art, updated, aside, media, children }: PageHeroProps) {
   return (
-    <section data-hero className="page-hero relative overflow-hidden">
+    // A large picture may cast its shadow below the section; only the sides are cut.
+    <section data-hero className={`page-hero relative ${media ? 'overflow-x-clip' : 'overflow-hidden'}`}>
       <div className={`container-page relative ${media ? 'pb-6 pt-8 md:pt-10' : 'pb-16 pt-10 md:pb-24 md:pt-14'}`}>
         {/* Phones: the page's printed object rides on the breadcrumb row, small,
             so the heading below keeps its full width. From md it stands beside the heading. */}

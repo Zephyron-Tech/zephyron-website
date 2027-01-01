@@ -7,6 +7,7 @@ export const dynamic = 'force-static';
 
 // Screenshots converted for the renderer (it reads JPEG and PNG, not WebP).
 const SHOTS: Record<string, string> = {
+  'zephyron-billing': 'billing',
   clearway: 'clearway',
   gridtime: 'gridtime',
   'autoskola-falar': 'autoskola',

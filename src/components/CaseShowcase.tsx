@@ -197,7 +197,7 @@ function Screen({ screen: s, sizes }: { screen: CaseScreen; sizes: string }) {
 
 // An iPhone drawn in CSS. Everything inside is sized in cqw (1cqw = 1% of the
 // phone's width), so it keeps its proportions at any size.
-function Phone({ screen: s, className = '' }: { screen: CaseScreen; className?: string }) {
+export function Phone({ screen: s, className = '' }: { screen: CaseScreen; className?: string }) {
   const key = 'absolute -z-10 w-[1.6cqw] bg-[#55565c]';
   return (
     <div className={`[container-type:inline-size] ${className}`}>
