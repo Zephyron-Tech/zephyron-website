@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const SHOTS: Record<string, string> = {
   'zephyron-billing': 'billing',
   clearway: 'clearway',
-  gridtime: 'gridtime',
+  depogp: 'depogp',
   'autoskola-falar': 'autoskola',
   'esn-uwb': 'esnuwb',
   'salty-road-meet': 'saltyroad',

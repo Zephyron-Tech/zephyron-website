@@ -89,6 +89,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/technologies', destination: '/o-nas', permanent: true },
       { source: '/privacy', destination: '/ochrana-osobnich-udaju', permanent: true },
+      // The product was renamed.
+      { source: '/reference/gridtime', destination: '/reference/depogp', permanent: true },
       { source: '/terms', destination: '/obchodni-podminky', permanent: true },
     ];
   },

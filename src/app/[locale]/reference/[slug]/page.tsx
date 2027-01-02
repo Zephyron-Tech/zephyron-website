@@ -11,6 +11,7 @@ import { ServiceLinkTile } from '@/components/ServiceLinkTile';
 import { Button } from '@/components/ui/Button';
 import { TermChip } from '@/components/TermChip';
 import { BillingCover, BillingStory } from '@/components/billing/BillingStory';
+import { DepoCover, DepoStory } from '@/components/depogp/DepoStory';
 import { CaseCare, CaseChapters, CaseCover, CaseReplaces } from '@/components/CaseShowcase';
 import { OrderJourney } from '@/components/OrderJourney';
 import { PartnerLogos } from '@/components/PartnerLogos';
@@ -57,6 +58,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
   const c = getCaseStudy(slug);
   if (!c?.detail) notFound();
   const d = c.detail;
+  const priced = d.priceOf ? getService(d.priceOf) : undefined;
 
   const idx = detailedCaseStudies.findIndex((x) => x.slug === c.slug);
   const next = detailedCaseStudies[(idx + 1) % detailedCaseStudies.length];
@@ -74,7 +76,9 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         crumbs={[{ name: 'Reference', href: '/reference' }, { name: c.name }]}
         title={c.name}
         lead={c.summary}
-        media={c.custom === 'billing' ? <BillingCover /> : <CaseCover study={c} />}
+        media={
+          c.custom === 'billing' ? <BillingCover /> : c.custom === 'depogp' ? <DepoCover /> : <CaseCover study={c} />
+        }
         aside={
           <div className="flex flex-col gap-5 rounded-2xl bg-card p-5 sm:max-lg:flex-row sm:max-lg:items-center sm:max-lg:justify-between sm:p-6">
             <dl className="flex flex-col gap-4 sm:max-lg:flex-row sm:max-lg:gap-10">
@@ -142,6 +146,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
       </div>
 
       {c.custom === 'billing' && <BillingStory />}
+      {c.custom === 'depogp' && <DepoStory />}
 
       {d.replaces && <CaseReplaces replaces={d.replaces} text={d.solution} />}
 
@@ -184,6 +189,26 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                   <span className="font-medium text-ink">{c.quote.name}</span>, {c.quote.role}
                 </figcaption>
               </figure>
+            </Block>
+          )}
+          {priced?.priceHint && (
+            <Block label="Cena">
+              <Link
+                href={`/sluzby/${priced.slug}#cena`}
+                className="group flex items-center justify-between gap-6 rounded-2xl bg-card p-6 no-underline transition-colors duration-200 hover-edge"
+              >
+                <span>
+                  <span className="block font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                    {priced.priceHint.replace(/(\d) (?=\d|Kč)/g, '$1\u00a0')}
+                  </span>
+                  <span className="mt-1 block text-sm text-ink-2">Co je v ceně a co se počítá zvlášť</span>
+                </span>
+                <ArrowRight
+                  size={20}
+                  aria-hidden
+                  className="shrink-0 text-ink-2 transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </Link>
             </Block>
           )}
           <Block label="Technologie">

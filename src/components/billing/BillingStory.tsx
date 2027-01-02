@@ -2,11 +2,44 @@ import Image from 'next/image';
 import { ArrowDown, BookOpen, Check, Cloud, FileText, Landmark, Mail, RefreshCw, Rocket, ScanText } from 'lucide-react';
 import { Phone } from '../CaseShowcase';
 import { CoverInvoice } from './CoverInvoice';
-import { InView } from './InView';
-import { InvoiceWay } from './InvoiceWay';
-import { ZoomPicture } from './ZoomPicture';
+import { InView } from '../InView';
+import { ScreenWay, type ScreenStep } from '../ScreenWay';
+import { ZoomPicture } from '../ZoomPicture';
 
 const DIR = '/screenshots/billing';
+
+const STEPS: ScreenStep[] = [
+  {
+    title: 'Píšu fakturu a rovnou ji vidím',
+    text: 'Při psaní se hned kreslí přesně to PDF, které klient dostane. Firmu podle IČO doplní ARES a opakované položky vložím z ceníku.',
+    img: 'editor',
+    alt: 'Editor faktury: vlevo formulář s odběratelem a daty, vpravo živý náhled hotové faktury',
+  },
+  {
+    title: 'Vystavím a pošlu',
+    text: 'Číslo přidělí systém až při vystavení, takže v řadě nevznikne mezera. E-mail je předvyplněný a PDF se přiloží samo.',
+    img: 'odeslani',
+    alt: 'Okno Odeslat e-mailem s předvyplněným příjemcem, předmětem a textem zprávy',
+  },
+  {
+    title: 'Klient otevře odkaz a zaplatí',
+    text: 'Bez přihlášení uvidí fakturu, QR platbu a PDF ke stažení. My vidíme, kdy ji otevřel.',
+    img: 'odkaz',
+    alt: 'Stránka faktury pro klienta s částkou, číslem účtu a QR kódem k platbě',
+  },
+  {
+    title: 'Banka ohlásí platbu',
+    text: 'Když sedí variabilní symbol i částka, faktura se sama označí jako uhrazená. V historii zůstane, co se s ní kdy stalo.',
+    img: 'uhrazeno',
+    alt: 'Detail uhrazené faktury s datem úhrady, otevřením klientem a historií',
+  },
+  {
+    title: 'Účetní dostane jeden balíček',
+    text: 'Vydané i přijaté doklady za měsíc, čtvrtletí nebo rok v jednom ZIPu: PDF, ISDOC pro účetní program a přehledy pro Excel.',
+    img: 'export',
+    alt: 'Export pro účetní: výběr období, tlačítko Stáhnout ZIP a seznam obsahu balíčku',
+  },
+];
 
 /** The opening picture: the app, with a real invoice and a phone laid over it. */
 export function BillingCover() {
@@ -42,7 +75,12 @@ export function BillingStory() {
   return (
     <>
       <div className="pt-10 md:pt-14">
-        <InvoiceWay />
+        <ScreenWay
+          title="Cesta jedné faktury"
+          lead="Od prvního řádku po podklady pro účetní. Nikde se nic neopisuje."
+          dir={DIR}
+          steps={STEPS}
+        />
       </div>
       <BankMatch />
       <BrandInvoice />

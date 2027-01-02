@@ -43,7 +43,7 @@ export interface CaseStudy {
   /** Browser and search title, when the name and the kicker do not say it. */
   metaTitle?: string;
   /** Opening picture and story drawn by their own components (see the case page). */
-  custom?: 'billing';
+  custom?: 'billing' | 'depogp';
   image?: string;
   /** Opening picture of the case page; without it the page uses `image`. */
   cover?: { src: string; alt: string; phone?: string };
@@ -53,6 +53,8 @@ export interface CaseStudy {
    * Only real, client-confirmed figures; leave out rather than estimate.
    */
   facts?: { value: string; label: string }[];
+  /** The one result its card shows in the overview; the same rules as for `facts`. */
+  outcome?: { value: string; label: string };
   /** A client's own words, with their consent. */
   quote?: { text: string; name: string; role: string };
   /** When the case page last changed (YYYY-MM-DD); feeds the sitemap. */
@@ -84,6 +86,8 @@ export interface CaseStudy {
     chaptersNote?: string;
     /** What happened with the system after launch, newest last. Only dated, documented work. */
     care?: { title: string; text: string[]; log: { when: string; what: string }[] };
+    /** Slug of a service whose starting price the page names (its `priceHint`). */
+    priceOf?: string;
     stack: string[];
     services: string[];
   };
@@ -106,6 +110,7 @@ export const caseStudies: CaseStudy[] = [
       'Fakturační systém, který jsme si postavili na míru. Páruje platby s bankou, přijaté faktury si bere z e-mailu a opakované posílá sám.',
     image: '/screenshots/billing/nahled.webp',
     tags: ['Interní systém', 'Integrace', 'Automatizace'],
+    outcome: { value: '0 Kč', label: 'za další uživatele a doklady' },
     facts: [
       { value: '13 dní', label: 'od první verze po první vystavenou fakturu' },
       { value: '0 Kč', label: 'za další uživatele, klienty a doklady' },
@@ -122,6 +127,41 @@ export const caseStudies: CaseStudy[] = [
       ],
       stack: ['Next.js', 'TypeScript', 'Hono', 'PostgreSQL', 'Docker', 'Authentik', 'MONETA API', 'Ollama'],
       services: ['interni-systemy', 'automatizace-procesu', 'integrace-erp-crm-ucetnictvi', 'zpracovani-faktur-z-emailu'],
+    },
+  },
+  {
+    slug: 'depogp',
+    updated: '2027-01-02',
+    name: 'DepoGP',
+    client: 'Vlastní produkt',
+    kicker: 'Kalendář motorsportu napříč sériemi',
+    category: 'Vlastní produkt',
+    status: 'Ve vývoji',
+    custom: 'depogp',
+    metaTitle: 'DepoGP: sběr dat z více zdrojů v jedné aplikaci',
+    metaDescription:
+      'Jak jsme spojili rozpisy F1, F2, F3 a MotoGP z několika zdrojů do jednoho kalendáře, který se sám aktualizuje a ukazuje časy v pásmu uživatele.',
+    summary:
+      'Formule 1, 2, 3 a MotoGP v jednom kalendáři. Rozpisy a výsledky si aplikace stahuje sama a časy ukazuje v pásmu toho, kdo se dívá.',
+    image: '/screenshots/depogp/karta-vlajka.webp',
+    tags: ['Sběr dat', 'Automatizace', 'Web'],
+    outcome: { value: '115 z 115', label: 'časů F1 sedí s\u00a0druhým zdrojem' },
+    facts: [
+      { value: '4 série', label: 'a 68 závodních víkendů sezony 2026 v jednom kalendáři' },
+      { value: '115 z 115', label: 'časů F1 v sezoně 2026 sedí s druhým, nezávislým zdrojem' },
+      { value: '12 hodin', label: 'je nejdelší doba mezi dvěma aktualizacemi všech dat' },
+    ],
+    detail: {
+      problem: [
+        'Kdo sleduje F1 i MotoGP, hledá rozpisy na několika webech. Každý vypadá jinak a čas závodu v Las Vegas nebo v Thajsku si musí ještě přepočítat.',
+        'Chtěli jsme jedno místo, kde je vidět, co se jede příště a kdy to začíná u nás. A hlavně takové, které nikdo nemusí ručně plnit.',
+      ],
+      solution: [],
+      result: [
+        'Celou sezonu 2026 si aplikace stáhla sama, včetně výsledků F1 a MotoGP. Veřejně zatím neběží, dál ji vyvíjíme. Stejný způsob sběru a kontroly dat umíme postavit i pro firmu.',
+      ],
+      stack: ['Next.js', 'TypeScript', 'FastAPI', 'Python', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+      services: ['automatizace-procesu', 'weby-a-aplikace'],
     },
   },
   {
@@ -142,6 +182,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     image: '/screenshots/clearway.webp',
     tags: ['GIS', 'Datová pipeline', 'Mobilní aplikace', 'Hardware'],
+    outcome: { value: 'Alfa test', label: 'připravujeme se SIT Port' },
     detail: {
       problem: [
         'Hasiči a záchranáři potřebují vědět, jestli jejich vozidlo ulicí projede. Skutečná průjezdná šířka se ale mění, třeba podle zaparkovaných aut.',
@@ -166,33 +207,6 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'gridtime',
-    name: 'GridTime',
-    client: 'Vlastní produkt',
-    kicker: 'Kalendář motorsportu napříč sériemi',
-    category: 'Vlastní produkt',
-    status: 'Ve vývoji',
-    summary:
-      'Rozpisy závodů z mnoha zdrojů v jednom kalendáři, automaticky přepočtené do vašeho časového pásma.',
-    metaDescription:
-      'GridTime sbírá rozpisy závodů různých motoristických sérií ze scraperů a API do jednoho kalendáře v časovém pásmu uživatele. Vlastní produkt Zephyron Tech.',
-    image: '/screenshots/gridtime-nahled.webp',
-    cover: { src: '/screenshots/gridtime.webp', alt: 'Kalendář závodů v GridTime s odpočtem do další Grand Prix' },
-    tags: ['Sběr dat', 'Web', 'Mobilní aplikace'],
-    detail: {
-      problem: [
-        'Kdo sleduje F1, MotoGP i vytrvalostní závody, má rozpis v pěti aplikacích a pokaždé v jiném časovém pásmu.',
-      ],
-      solution: [
-        'GridTime sbírá rozpisy ze scraperů a API jednotlivých sérií, sjednotí je a zobrazí v čase uživatele. Filtruje se podle sérií, data servíruje rychlé API.',
-        'Webová verze je ve vývoji, mobilní aplikace v Expo se připravuje.',
-        'Na vlastním produktu zkoušíme to, co pak dodáváme klientům: sběr dat z mnoha nesourodých zdrojů, jejich čištění a automatické zpracování.',
-      ],
-      stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Expo'],
-      services: ['automatizace-procesu', 'weby-a-aplikace'],
-    },
-  },
-  {
     slug: 'salty-road-meet',
     updated: '2027-01-01',
     name: 'Salty Road Meet',
@@ -203,13 +217,14 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://www.saltyroad.cz/',
     summary:
       'Online registrace vozů, schvalování, odbavení při příjezdu i e-shop s merchem. Pořadatelé řídí celý sraz z jedné administrace.',
-    image: '/screenshots/salty-road/karta.webp',
+    image: '/screenshots/salty-road/karta-svetla.webp',
     cover: {
       src: '/screenshots/salty-road/uvod.webp',
       alt: 'Úvodní stránka Salty Road Meet s datem a místem druhého ročníku',
       phone: '/screenshots/salty-road/uvod-mobil.webp',
     },
     tags: ['Interní systém', 'E-shop', 'Web'],
+    outcome: { value: '100+', label: 'přihlášek vyřízených přes systém' },
     facts: [
       { value: '100+', label: 'přihlášek vyřízených přes systém' },
       { value: '90+', label: 'vystavených vozů na prvním ročníku' },
@@ -324,6 +339,7 @@ export const caseStudies: CaseStudy[] = [
       phone: '/screenshots/belehrad-76/uvod-mobil.webp',
     },
     tags: ['E-shop', 'Platební brána', 'Zásilkovna'],
+    outcome: { value: '100 boxů', label: 'prodáno za 24\u00a0dní' },
     facts: [
       { value: '100', label: 'prodaných sběratelských boxů za 24 dní' },
       { value: '5 dní', label: 'od objednání po doručení, včetně výroby' },
@@ -440,7 +456,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'autoskola-falar',
-    updated: '2027-01-01',
+    updated: '2027-01-02',
     name: 'Autoškola Falář',
     client: 'Autoškola Falář, Vimperk',
     kicker: 'První web autoškoly a péče o něj',
@@ -449,13 +465,14 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://www.autoskola-falar.cz/',
     summary:
       'První web autoškoly z Vimperka. Zájemce na jedné stránce zjistí cenu i průběh kurzu a stáhne si přihlášku. O provoz a úpravy se staráme dál.',
-    image: '/screenshots/autoskola-falar/karta.webp',
+    image: '/screenshots/autoskola-falar/karta-kurz.webp',
     cover: {
       src: '/screenshots/autoskola-falar/uvod.webp',
       alt: 'Úvodní stránka webu Autoškola Falář s tlačítky Začít kurz a Více informací',
       phone: '/screenshots/autoskola-falar/uvod-mobil.webp',
     },
     tags: ['Web', 'Lokální SEO'],
+    outcome: { value: 'Do 48 hodin', label: 'je hotová každá drobná úprava' },
     detail: {
       problem: [
         'Autoškola dosud žádný web neměla. Na Prachaticku i přímo ve Vimperku přitom přibývalo konkurence a zájemci si autoškoly porovnávají na internetu.',
@@ -499,6 +516,7 @@ export const caseStudies: CaseStudy[] = [
           { when: 'Prosinec 2026', what: 'Roční údržba: bezpečnostní aktualizace, optimalizace úvodní fotky a náhledu při sdílení odkazu' },
         ],
       },
+      priceOf: 'weby-a-aplikace',
       stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
       services: ['weby-a-aplikace'],
     },
@@ -515,13 +533,14 @@ export const caseStudies: CaseStudy[] = [
     partners: [{ name: 'Západočeská univerzita v Plzni', logo: '/logos/zcu.svg', height: 52 }],
     summary:
       'Web studentského spolku pro místní i zahraniční studenty. Články, fotky, partnery i nové vedení si členové mění sami, bez programátora.',
-    image: '/screenshots/esn-uwb/karta.webp',
+    image: '/screenshots/esn-uwb/karta-modra.webp',
     cover: {
       src: '/screenshots/esn-uwb/uvod.webp',
       alt: 'Úvodní stránka ESN UWB Pilsen s tlačítky pro místní a zahraniční studenty',
       phone: '/screenshots/esn-uwb/uvod-mobil.webp',
     },
     tags: ['Web', 'CMS'],
+    outcome: { value: 'Desítky změn', label: 'bez programátora' },
     detail: {
       problem: [
         'Původní web byl zastaralý a jeho autor nedostupný, takže ho neměl kdo upravit. Spolek přitom každý rok mění členy i vedení a potřebuje web, který převezme kdokoliv z týmu.',

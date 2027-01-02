@@ -74,10 +74,14 @@ function CaseCard({ item, wide, eager }: { item: CaseStudy; wide: boolean; eager
         {/* The picture speaks for a case with its own page; the rest is told there.
             The wide card has the room, and a card that leads nowhere has to say it here. */}
         {(wide || !item.detail) && <p className="mt-4 max-w-2xl leading-relaxed text-ink-2">{item.summary}</p>}
-        {wide && item.facts?.[0] && (
-          <p className="mt-5 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-semibold tracking-tight text-accent">{item.facts[0].value}</span>
-            <span className="text-sm text-ink-2">{item.facts[0].label}</span>
+        {item.outcome && (
+          <p className={`flex flex-wrap items-baseline gap-x-2 ${wide ? 'mt-5' : 'mt-4 border-t border-line pt-4'}`}>
+            <span
+              className={`font-display font-semibold tracking-tight text-accent ${wide ? 'text-2xl' : 'text-xl'}`}
+            >
+              {item.outcome.value}
+            </span>
+            <span className="text-sm text-ink-2">{item.outcome.label}</span>
           </p>
         )}
         {item.detail && wide && (

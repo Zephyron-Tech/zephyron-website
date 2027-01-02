@@ -254,7 +254,7 @@ export const glossary: Term[] = [
     },
     related: {
       services: ['interni-systemy', 'weby-a-aplikace'],
-      cases: ['clearway', 'gridtime', 'inkluem'],
+      cases: ['clearway', 'depogp', 'inkluem'],
       terms: ['webova-aplikace'],
     },
     updated: UPDATED,
@@ -366,7 +366,7 @@ export const glossary: Term[] = [
     },
     related: {
       services: ['automatizace-procesu'],
-      cases: ['clearway', 'gridtime'],
+      cases: ['clearway', 'depogp'],
       terms: ['sber-dat', 'postgresql', 'gis'],
     },
     updated: UPDATED,
@@ -383,9 +383,9 @@ export const glossary: Term[] = [
       'Weby se mění, a scraper proto potřebuje dohled. Hlídáme, jestli data chodí v očekávané podobě, a při změně zdroje ho upravíme.',
     ],
     example: {
-      text: 'GridTime sbírá rozpisy závodů ze scraperů a API jednotlivých sérií a sjednocuje je do jednoho kalendáře.',
-      href: '/reference/gridtime',
-      label: 'GridTime',
+      text: 'DepoGP stahuje rozpisy závodů čtyř sérií z několika zdrojů a sjednocuje je do jednoho kalendáře.',
+      href: '/reference/depogp',
+      label: 'DepoGP',
     },
     cta: {
       topic: 'automatizace',
@@ -394,7 +394,7 @@ export const glossary: Term[] = [
     },
     related: {
       services: ['automatizace-procesu'],
-      cases: ['gridtime'],
+      cases: ['depogp'],
       terms: ['datova-pipeline', 'api'],
     },
     updated: UPDATED,
@@ -533,7 +533,7 @@ export const glossary: Term[] = [
     ],
     related: {
       services: ['interni-systemy'],
-      cases: ['clearway', 'gridtime'],
+      cases: ['clearway', 'depogp'],
       terms: ['postgis', 'fastapi'],
     },
     updated: UPDATED,
@@ -549,7 +549,7 @@ export const glossary: Term[] = [
       'Pro zadavatele to znamená hlavně srozumitelné a dobře popsané rozhraní, na které se dají později napojit i další nástroje.',
     ],
     related: {
-      cases: ['clearway', 'gridtime'],
+      cases: ['clearway', 'depogp'],
       terms: ['api', 'postgresql', 'datova-pipeline'],
     },
     updated: UPDATED,
@@ -572,7 +572,7 @@ export const glossary: Term[] = [
     },
     related: {
       services: ['weby-a-aplikace'],
-      cases: ['autoskola-falar', 'esn-uwb', 'gridtime'],
+      cases: ['autoskola-falar', 'esn-uwb', 'depogp'],
       terms: ['webova-aplikace', 'hosting', 'technicke-seo'],
     },
     updated: UPDATED,

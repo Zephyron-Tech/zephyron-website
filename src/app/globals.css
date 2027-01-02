@@ -286,6 +286,9 @@ html:has(:is(.zoom-dialog, .sheet-dialog)[open]) {
 @keyframes cursor-ring { 0%, 6% { opacity: 0; scale: 0.3; } 12% { opacity: 1; } 40%, 100% { opacity: 0; scale: 1.7; } }
 .cover-cursor[data-on]:not([data-follow]) .cover-cursor-hand { animation: cursor-tap 2400ms var(--ease-out) 1600ms 3; }
 .cover-cursor[data-on]:not([data-follow]) .cover-cursor-ring { animation: cursor-ring 2400ms var(--ease-out) 1600ms 3; }
+/* Countdown over the DepoGP cover: a digit that changed drops into its place. */
+@keyframes count-drop { from { opacity: 0; transform: translateY(-0.35em); } }
+.count-digit { animation: count-drop 320ms var(--ease-out); }
 @keyframes check-hit {
   0%   { transform: none; box-shadow: 0 0 0 0 rgb(167 159 255 / 0.7); }
   40%  { transform: scale(1.3); }
